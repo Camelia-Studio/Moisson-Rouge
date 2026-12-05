@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" ng-app="app">
+<html lang="fr">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,9 +27,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/theme.js"></script>
 </head>
 
-<body ng-controller="AppCtrl as appCtrl">
+<body>
     <!-- Sprite d'icônes -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
@@ -57,13 +60,13 @@
         </a>
 
         <div class="nav-end glass">
-            <button type="button" class="icon-btn" ng-click="appCtrl.openDialog('saveModal')" aria-label="Sauvegarde" title="Sauvegarde">
+            <button type="button" class="icon-btn" data-open-dialog="saveModal" aria-label="Sauvegarde" title="Sauvegarde">
                 <svg class="icon"><use href="#i-save"/></svg><span class="icon-btn-label">Sauvegarde</span>
             </button>
-            <button type="button" class="icon-btn" ng-click="appCtrl.openDialog('helpModal')" aria-label="Aide" title="Aide">
+            <button type="button" class="icon-btn" data-open-dialog="helpModal" aria-label="Aide" title="Aide">
                 <svg class="icon"><use href="#i-help"/></svg><span class="icon-btn-label">Aide</span>
             </button>
-            <button type="button" class="icon-btn" ng-click="appCtrl.openDialog('aboutModal')" aria-label="À propos" title="À propos">
+            <button type="button" class="icon-btn" data-open-dialog="aboutModal" aria-label="À propos" title="À propos">
                 <svg class="icon"><use href="#i-info"/></svg><span class="icon-btn-label">À propos</span>
             </button>
             <button type="button" class="theme-toggle" data-theme-toggle data-label-light="Passer en thème sombre" data-label-dark="Passer en thème clair" aria-label="Changer de thème">
@@ -84,18 +87,18 @@
                 <div class="hunts">
                     <span class="hunts-label" id="huntsLabel">Chasses simultanées</span>
                     <div class="stepper" role="group" aria-labelledby="huntsLabel">
-                        <button type="button" ng-click="appCtrl.changeSimultaneous(-1)" ng-disabled="appCtrl.simultaneous <= 1" aria-label="Une chasse de moins"><svg class="icon"><use href="#i-minus"/></svg></button>
-                        <input type="number" min="1" inputmode="numeric" ng-model="appCtrl.simultaneous" ng-change="appCtrl.saveSimultaneous()" aria-labelledby="huntsLabel">
-                        <button type="button" ng-click="appCtrl.changeSimultaneous(1)" aria-label="Une chasse de plus"><svg class="icon"><use href="#i-plus"/></svg></button>
+                        <button type="button" data-ref="huntsLess" aria-label="Une chasse de moins"><svg class="icon"><use href="#i-minus"/></svg></button>
+                        <input type="number" min="1" step="1" inputmode="numeric" value="1" data-ref="huntsInput" aria-labelledby="huntsLabel">
+                        <button type="button" data-ref="huntsMore" aria-label="Une chasse de plus"><svg class="icon"><use href="#i-plus"/></svg></button>
                     </div>
                 </div>
             </div>
 
             <div class="hero-total">
-                <div class="ring" style="--p: {{ appCtrl.ownedPercentage() }}" role="img" aria-label="Progression totale : {{ appCtrl.ownedPercentage() }} %">
+                <div class="ring" data-ref="ring" role="img" aria-label="Progression totale">
                     <div class="ring-inner">
-                        <span class="ring-value">{{ appCtrl.ownedPercentage() }}<small>%</small></span>
-                        <span class="ring-sub">{{ appCtrl.owned() }} / {{ appCtrl.adjustedTotal() }}</span>
+                        <span class="ring-value" data-ref="ringValue">0<small>%</small></span>
+                        <span class="ring-sub" data-ref="ringSub"></span>
                     </div>
                 </div>
             </div>
@@ -107,159 +110,120 @@
                     <span class="stat-icon stat-icon--boss"><svg class="icon"><use href="#i-crown"/></svg></span>
                     <span class="stat-label">Gardiens de donjon</span>
                 </div>
-                <p class="stat-value">{{ appCtrl.owned('boss') }}<span>/{{ appCtrl.total('boss') }}</span></p>
-                <div class="bar"><span style="width: {{ appCtrl.ownedPercentage('boss') }}%"></span></div>
+                <p class="stat-value" data-ref="bossValue"></p>
+                <div class="bar"><span data-ref="bossBar"></span></div>
             </article>
             <article class="stat">
                 <div class="stat-head">
                     <span class="stat-icon stat-icon--archi"><svg class="icon"><use href="#i-flame"/></svg></span>
                     <span class="stat-label">Archimonstres</span>
                 </div>
-                <p class="stat-value">{{ appCtrl.owned('archi') }}<span>/{{ appCtrl.total('archi') }}</span></p>
-                <div class="bar"><span style="width: {{ appCtrl.ownedPercentage('archi') }}%"></span></div>
+                <p class="stat-value" data-ref="archiValue"></p>
+                <div class="bar"><span data-ref="archiBar"></span></div>
             </article>
             <article class="stat">
                 <div class="stat-head">
                     <span class="stat-icon stat-icon--step"><svg class="icon"><use href="#i-check"/></svg></span>
                     <span class="stat-label">Étapes terminées</span>
                 </div>
-                <p class="stat-value">{{ appCtrl.completedSteps() }}<span>/{{ appCtrl.totalSteps() }}</span></p>
-                <div class="bar"><span style="width: {{ appCtrl.completedStepsPercentage() }}%"></span></div>
+                <p class="stat-value" data-ref="stepsValue"></p>
+                <div class="bar"><span data-ref="stepsBar"></span></div>
             </article>
         </section>
 
         <!-- Barre d'outils -->
-        <section class="toolbar">
+        <section class="toolbar" data-component="toolbar">
             <div class="segmented" role="tablist" aria-label="Affichage">
-                <button type="button" role="tab" ng-class="{active: appCtrl.sorting == 0}" aria-selected="{{ appCtrl.sorting == 0 }}" ng-click="appCtrl.chooseSorting(0)">A → Z</button>
-                <button type="button" role="tab" ng-class="{active: appCtrl.sorting == 1}" aria-selected="{{ appCtrl.sorting == 1 }}" ng-click="appCtrl.chooseSorting(1)">Zones</button>
-                <button type="button" role="tab" ng-class="{active: appCtrl.sorting == 2}" aria-selected="{{ appCtrl.sorting == 2 }}" ng-click="appCtrl.chooseSorting(2)">Étapes</button>
+                <button type="button" role="tab" data-action="view" data-view-tab="name">A → Z</button>
+                <button type="button" role="tab" data-action="view" data-view-tab="zone">Zones</button>
+                <button type="button" role="tab" data-action="view" data-view-tab="step">Étapes</button>
             </div>
 
             <label class="search">
                 <svg class="icon"><use href="#i-search"/></svg>
                 <span class="sr-only">Rechercher un monstre</span>
-                <input type="search" placeholder="Rechercher un monstre…" ng-model="appCtrl.query" autocomplete="off">
+                <input type="search" placeholder="Rechercher un monstre…" data-ref="query" autocomplete="off">
             </label>
 
-            <label class="search" ng-if="appCtrl.sorting == 1">
+            <label class="search" data-only-views="zone">
                 <svg class="icon"><use href="#i-search"/></svg>
                 <span class="sr-only">Rechercher une zone</span>
-                <input type="search" placeholder="Rechercher une zone…" ng-model="appCtrl.zoneQuery" autocomplete="off">
+                <input type="search" placeholder="Rechercher une zone…" data-ref="zoneQuery" autocomplete="off">
             </label>
 
-            <label class="switch" ng-if="appCtrl.sorting == 0">
-                <input type="checkbox" ng-model="appCtrl.displayOwnedMonsters" ng-change="appCtrl.toggleOwnedMonsters()">
+            <label class="switch" data-only-views="name">
+                <input type="checkbox" data-hide-completed="name">
                 <span class="switch-track" aria-hidden="true"></span>
                 Masquer les possédés
             </label>
-            <label class="switch" ng-if="appCtrl.sorting == 1">
-                <input type="checkbox" ng-model="appCtrl.displayFinishedZones" ng-change="appCtrl.toggleFinishedZones()">
+            <label class="switch" data-only-views="zone">
+                <input type="checkbox" data-hide-completed="zone">
                 <span class="switch-track" aria-hidden="true"></span>
                 Masquer les zones terminées
             </label>
-            <label class="switch" ng-if="appCtrl.sorting == 2">
-                <input type="checkbox" ng-model="appCtrl.displayFinishedSteps" ng-change="appCtrl.toggleFinishedSteps()">
+            <label class="switch" data-only-views="step">
+                <input type="checkbox" data-hide-completed="step">
                 <span class="switch-track" aria-hidden="true"></span>
                 Masquer les étapes terminées
             </label>
 
-            <div class="collapse-all" ng-if="appCtrl.sorting != 0">
-                <button type="button" class="pill-btn" ng-click="appCtrl.setAllCollapsed(true)">Tout replier</button>
-                <button type="button" class="pill-btn" ng-click="appCtrl.setAllCollapsed(false)">Tout déplier</button>
+            <div class="collapse-all" data-only-views="zone step">
+                <button type="button" class="pill-btn" data-action="collapseAll">Tout replier</button>
+                <button type="button" class="pill-btn" data-action="expandAll">Tout déplier</button>
             </div>
         </section>
 
-        <!-- Gabarit d'une ligne de monstre, réutilisé par les trois vues -->
-        <script type="text/ng-template" id="monster-row.html">
-            <div class="row-counter">
-                <button type="button" class="count-btn" ng-click="appCtrl.decrease(monster)" ng-disabled="!monster.owned" aria-label="Retirer une capture de {{ monster.name }}"><svg class="icon"><use href="#i-minus"/></svg></button>
-                <span class="count"><b>{{ monster.owned || 0 }}</b><small>/{{ appCtrl.simultaneous }}</small></span>
-                <button type="button" class="count-btn count-btn--add" ng-click="appCtrl.increase(monster)" aria-label="Ajouter une capture de {{ monster.name }}"><svg class="icon"><use href="#i-plus"/></svg></button>
-            </div>
-            <div class="row-main">
-                <span class="row-name">
-                    <span class="type-dot type-dot--{{ monster.type }}" title="{{ monster.type == 'boss' ? 'Gardien de donjon' : 'Archimonstre' }}">
-                        <svg class="icon"><use ng-attr-href="{{ monster.type == 'boss' ? '#i-crown' : '#i-flame' }}"/></svg>
+        <!-- Gabarits remplis par js/views/ : voir les data-ref utilisés par chaque vue -->
+        <template id="monster-row-template">
+            <li class="monster-row">
+                <div class="row-counter">
+                    <button type="button" class="count-btn" data-action="decrease" data-ref="decrease"><svg class="icon"><use href="#i-minus"/></svg></button>
+                    <span class="count"><b data-ref="count">0</b><small data-ref="target"></small></span>
+                    <button type="button" class="count-btn count-btn--add" data-action="increase" data-ref="increase"><svg class="icon"><use href="#i-plus"/></svg></button>
+                </div>
+                <div class="row-main">
+                    <span class="row-name">
+                        <span class="type-dot" data-ref="typeDot"><svg class="icon"><use data-ref="typeIcon"/></svg></span>
+                        <span data-ref="name"></span>
                     </span>
-                    {{ monster.name }}
-                </span>
-                <span class="row-tags">
-                    <span class="chip chip--step" ng-if="showStep">Étape {{ monster.step }}</span>
-                    <span class="chip chip--boss" ng-if="monster.type == 'boss'">Gardien</span>
-                    <span class="chip" ng-repeat="zone in monster.zones">{{ zone }}</span>
-                </span>
-            </div>
-        </script>
+                    <span class="row-tags" data-ref="tags"></span>
+                </div>
+            </li>
+        </template>
+
+        <template id="group-template">
+            <article class="group">
+                <header class="group-head">
+                    <h2 class="group-title">
+                        <button type="button" class="group-toggle" data-action="collapse" data-ref="toggle">
+                            <svg class="icon group-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+                            <span class="group-name" data-ref="name"></span>
+                            <span class="group-count" data-ref="count"></span>
+                        </button>
+                    </h2>
+                    <div class="bar bar--thin"><span data-ref="bar"></span></div>
+                    <button type="button" class="pill-btn" data-action="fill" data-ref="fill"></button>
+                </header>
+                <ul class="monster-list" data-ref="list"></ul>
+            </article>
+        </template>
+
+        <p class="empty" data-ref="startupError" hidden>Impossible de charger la liste des monstres. Recharge la page pour réessayer.</p>
 
         <!-- Vue alphabétique -->
-        <section ng-if="appCtrl.sorting == 0" class="list-card">
-            <ul class="monster-list">
-                <li class="monster-row"
-                    ng-repeat="monster in appCtrl.monsters | filter:appCtrl.matches | orderBy:'name' track by monster.id"
-                    ng-class="'is-' + appCtrl.monsterStatus(monster)"
-                    ng-hide="appCtrl.displayOwnedMonsters && appCtrl.isOwned(monster)"
-                    ng-init="showStep = true"
-                    ng-include="'monster-row.html'"></li>
-            </ul>
-            <p class="empty" ng-if="appCtrl.monsters && !(appCtrl.monsters | filter:appCtrl.matches).length">Aucun monstre ne correspond à « {{ appCtrl.query }} ».</p>
+        <section class="list-card" data-view="name" hidden>
+            <ul class="monster-list" data-ref="list"></ul>
+            <p class="empty" data-ref="empty" hidden></p>
         </section>
 
         <!-- Vue par zones -->
-        <section ng-if="appCtrl.sorting == 1" class="groups">
-            <article class="group" ng-repeat="(zone, monsters) in appCtrl.zones"
-                     ng-hide="!appCtrl.zoneMatches(zone) || (appCtrl.displayFinishedZones && appCtrl.zoneIsComplete(zone)) || !(monsters | filter:appCtrl.matches).length"
-                     ng-class="{'is-complete': appCtrl.zoneIsComplete(zone), 'is-collapsed': appCtrl.isCollapsed(zone)}">
-                <header class="group-head">
-                    <h2 class="group-title">
-                        <button type="button" class="group-toggle" ng-click="appCtrl.toggleCollapsed(zone)" aria-expanded="{{ !appCtrl.isCollapsed(zone) }}">
-                            <svg class="icon group-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
-                            <span class="group-name">{{ zone }}</span>
-                            <span class="group-count">{{ appCtrl.owned(false, zone) }}/{{ appCtrl.total(false, zone) }}</span>
-                        </button>
-                    </h2>
-                    <div class="bar bar--thin"><span style="width: {{ appCtrl.ownedPercentage(false, zone) }}%"></span></div>
-                    <button type="button" class="pill-btn" ng-click="appCtrl.toggleZone(zone)">
-                        Tout <span ng-if="appCtrl.owned(false, zone) == appCtrl.total(false, zone)">dé</span>cocher
-                    </button>
-                </header>
-                <ul class="monster-list">
-                    <li class="monster-row"
-                        ng-repeat="monster in monsters | filter:appCtrl.matches track by monster.id"
-                        ng-class="'is-' + appCtrl.monsterStatus(monster)"
-                        ng-init="showStep = true"
-                        ng-include="'monster-row.html'"></li>
-                </ul>
-            </article>
-            <p class="empty" ng-if="appCtrl.zones && appCtrl.zoneQuery && !appCtrl.hasZoneMatch()">Aucune zone ne correspond à « {{ appCtrl.zoneQuery }} ».</p>
+        <section class="groups" data-view="zone" hidden>
+            <p class="empty" data-ref="empty" hidden></p>
         </section>
 
         <!-- Vue par étapes -->
-        <section ng-if="appCtrl.sorting == 2" class="groups">
-            <article class="group" ng-repeat="(step, monsters) in appCtrl.steps"
-                     ng-hide="step == 0 || (appCtrl.displayFinishedSteps && appCtrl.stepIsComplete(step)) || !(monsters | filter:appCtrl.matches).length"
-                     ng-class="{'is-complete': appCtrl.stepIsComplete(step), 'is-collapsed': appCtrl.isCollapsed(step)}">
-                <header class="group-head">
-                    <h2 class="group-title">
-                        <button type="button" class="group-toggle" ng-click="appCtrl.toggleCollapsed(step)" aria-expanded="{{ !appCtrl.isCollapsed(step) }}">
-                            <svg class="icon group-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
-                            <span class="group-name"><span class="step-num">{{ step }}</span> Étape {{ step }}</span>
-                            <span class="group-count">{{ appCtrl.owned(false, false, step) }}/{{ appCtrl.total(false, false, step) }}</span>
-                        </button>
-                    </h2>
-                    <div class="bar bar--thin"><span style="width: {{ appCtrl.ownedPercentage(false, false, step) }}%"></span></div>
-                    <button type="button" class="pill-btn" ng-click="appCtrl.toggleStep(step)">
-                        Tout <span ng-if="appCtrl.owned(false, false, step) == appCtrl.total(false, false, step)">dé</span>cocher
-                    </button>
-                </header>
-                <ul class="monster-list">
-                    <li class="monster-row"
-                        ng-repeat="monster in monsters | filter:appCtrl.matches track by monster.id"
-                        ng-class="'is-' + appCtrl.monsterStatus(monster)"
-                        ng-init="showStep = false"
-                        ng-include="'monster-row.html'"></li>
-                </ul>
-            </article>
+        <section class="groups" data-view="step" hidden>
+            <p class="empty" data-ref="empty" hidden></p>
         </section>
     </main>
 
@@ -275,24 +239,25 @@
                 <p class="eyebrow">Données locales</p>
                 <h2 id="saveModalLabel">Gestion de la sauvegarde</h2>
             </div>
-            <button type="button" class="icon-btn dialog-close" ng-click="appCtrl.closeDialog($event)" aria-label="Fermer"><svg class="icon"><use href="#i-close"/></svg></button>
+            <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Fermer"><svg class="icon"><use href="#i-close"/></svg></button>
         </header>
         <div class="dialog-body">
             <div class="field">
                 <label for="inputSave">Sauvegarde actuelle</label>
                 <div class="field-row">
-                    <input type="text" id="inputSave" class="input" ng-model="appCtrl.saveData" readonly>
-                    <button type="button" class="btn btn--dark" ng-click="appCtrl.copySave()">{{ appCtrl.copied ? 'Copiée !' : 'Copier' }}</button>
+                    <input type="text" id="inputSave" class="input" data-ref="save" readonly>
+                    <button type="button" class="btn btn--dark" data-ref="copy">Copier</button>
                 </div>
             </div>
 
             <div class="field">
                 <label for="inputLoad">Charger une sauvegarde</label>
                 <div class="field-row">
-                    <input type="text" id="inputLoad" class="input" ng-model="appCtrl.loadData" placeholder="Colle ta sauvegarde ici">
-                    <button type="button" class="btn btn--rose" ng-click="appCtrl.load()" ng-disabled="!appCtrl.loadData.length">Charger</button>
+                    <input type="text" id="inputLoad" class="input" data-ref="load" placeholder="Colle ta sauvegarde ici" autocomplete="off">
+                    <button type="button" class="btn btn--rose" data-ref="loadButton" disabled>Charger</button>
                 </div>
-                <p class="field-hint field-hint--warn" ng-show="appCtrl.loadData.length">Attention ! Charger une sauvegarde effacera les données actuelles.</p>
+                <p class="field-hint field-hint--warn" data-ref="loadWarning" hidden>Attention ! Charger une sauvegarde effacera les données actuelles.</p>
+                <p class="field-hint" data-ref="loadHint" role="status" hidden></p>
             </div>
 
             <div class="field">
@@ -302,15 +267,13 @@
                     <li>Dans <b>Actions avancées</b>, clique sur <b>Exporter mes données</b>.</li>
                     <li>Sélectionne ici le fichier JSON téléchargé.</li>
                 </ol>
-                <input type="file" id="metamobFile" class="input input--file" accept=".json,application/json">
-                <div class="field-row" ng-show="appCtrl.metamob.quests.length">
-                    <select class="input" aria-label="Quête à importer" ng-model="appCtrl.metamob.selected"
-                            ng-options="quest as appCtrl.metamobQuestLabel(quest) for quest in appCtrl.metamob.quests"></select>
-                    <button type="button" class="btn btn--rose" ng-click="appCtrl.importMetamob()">Importer</button>
+                <input type="file" id="metamobFile" class="input input--file" data-ref="metamobFile" accept=".json,application/json">
+                <div class="field-row" data-ref="metamobChoice" hidden>
+                    <select class="input" aria-label="Quête à importer" data-ref="metamobQuest"></select>
+                    <button type="button" class="btn btn--rose" data-ref="metamobImport">Importer</button>
                 </div>
-                <p class="field-hint field-hint--warn" ng-show="appCtrl.metamob.quests.length">Attention ! L'import remplacera ta progression actuelle et le nombre de quêtes simultanées.</p>
-                <p class="field-hint field-hint--warn" ng-show="appCtrl.metamob.error">{{ appCtrl.metamob.error }}</p>
-                <p class="field-hint field-hint--ok" ng-show="appCtrl.metamob.result">{{ appCtrl.metamob.result }}</p>
+                <p class="field-hint field-hint--warn" data-ref="metamobWarning" hidden>Attention ! L'import remplacera ta progression actuelle et le nombre de quêtes simultanées.</p>
+                <p class="field-hint" data-ref="metamobHint" role="status" hidden></p>
             </div>
 
             <div class="danger-zone">
@@ -318,7 +281,7 @@
                     <strong>Zone de danger</strong>
                     <p>La remise à zéro efface toute ta progression.</p>
                 </div>
-                <button type="button" class="btn btn--danger" ng-click="appCtrl.resetAll()">Remise à zéro</button>
+                <button type="button" class="btn btn--danger" data-ref="reset">Remise à zéro</button>
             </div>
         </div>
     </dialog>
@@ -330,7 +293,7 @@
                 <p class="eyebrow">Mode d'emploi</p>
                 <h2 id="helpModalLabel">Aide</h2>
             </div>
-            <button type="button" class="icon-btn dialog-close" ng-click="appCtrl.closeDialog($event)" aria-label="Fermer"><svg class="icon"><use href="#i-close"/></svg></button>
+            <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Fermer"><svg class="icon"><use href="#i-close"/></svg></button>
         </header>
         <div class="dialog-body prose">
             <p>Cet outil permet de faciliter la gestion de la quête du Dofus Ocre ; <b>L'Éternelle Moisson</b>.</p>
@@ -359,11 +322,11 @@
                 <p class="eyebrow">Camélia Studio</p>
                 <h2 id="aboutModalLabel">À propos</h2>
             </div>
-            <button type="button" class="icon-btn dialog-close" ng-click="appCtrl.closeDialog($event)" aria-label="Fermer"><svg class="icon"><use href="#i-close"/></svg></button>
+            <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Fermer"><svg class="icon"><use href="#i-close"/></svg></button>
         </header>
         <div class="dialog-body prose">
             <p>Ce site est libre et open source sur <a href="https://git.crystalyx.net/camelia-studio/Moisson-Rouge" target="_blank" rel="noopener">Gitea</a>
-                et est écrit en AngularJS.</p>
+                et est écrit en JavaScript, sans framework.</p>
             <p>Les contributions sont les bienvenues.</p>
             <p>Le code source est distribué sous licence MIT, vous avez donc le droit de le copier/modifier/distribuer et de l'héberger vous même si vous préférez.</p>
             <p>Il s'agit d'un <i>Fork</i> du projet de <a href="https://github.com/Mopolo/Eternelle-Moisson" target="_blank" rel="noopener">Mopolo</a>.</p>
@@ -376,10 +339,5 @@
             </ul>
         </div>
     </dialog>
-
-    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.9/angular.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/angular.locker/2.0.4/angular-locker.min.js"></script>
-    <script src="theme.js"></script>
-    <script src="app.js"></script>
 </body>
 </html>

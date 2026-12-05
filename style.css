@@ -143,8 +143,8 @@ button:disabled {
     box-shadow: var(--focus-ring);
 }
 
-[ng-cloak],
-.ng-hide:not(.ng-hide-animate) {
+/* Les vues masquent par l'attribut hidden : il doit l'emporter sur les display des composants. */
+[hidden] {
     display: none !important;
 }
 
