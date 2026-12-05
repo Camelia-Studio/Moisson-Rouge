@@ -13,8 +13,11 @@ import { fetchFonts } from './fonts.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
-/** Tout ce que le site sert. Le reste du dépôt (tests, scripts, CI…) ne part pas. */
-export const SITE_FILES = ['index.html', 'favicon.ico', 'logo.png', 'monsters.json', 'css', 'js'];
+/**
+ * Tout ce que le site sert. Le reste du dépôt (tests, scripts, CI…) ne part pas.
+ * logo.png (500 px) ne sert qu'à l'aperçu de partage (og:image) ; la page affiche logo-80.png.
+ */
+export const SITE_FILES = ['index.html', 'favicon.png', 'logo.png', 'logo-80.png', 'monsters.json', 'css', 'js'];
 
 const output = process.argv[2] ?? join(ROOT, 'dist', 'moisson-rouge');
 
@@ -25,7 +28,7 @@ for (const file of SITE_FILES) {
 await fetchFonts(join(output, 'fonts'));
 
 // Garde-fou : la page doit trouver tout ce qu'elle charge au démarrage.
-for (const file of ['index.html', 'js/main.js', 'css/style.css', 'fonts/dm-sans-latin.woff2', 'fonts/fraunces-latin.woff2']) {
+for (const file of ['index.html', 'js/main.js', 'css/style.css', 'favicon.png', 'logo-80.png', 'fonts/dm-sans-latin.woff2', 'fonts/fraunces-latin.woff2']) {
     await stat(join(output, file));
 }
 console.log(`Site construit dans ${output}`);

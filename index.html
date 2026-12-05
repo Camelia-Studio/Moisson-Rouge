@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#fbf3ea">
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
+    <meta name="description" content="Suis tes captures de gardiens de donjon et d'archimonstres pour la quête du Dofus Ocre (L'Éternelle Moisson), étape par étape et zone par zone. Gratuit, sans compte.">
     <meta property="og:title" content="Moisson Rouge">
     <meta property="og:image" content="https://cila.camelia-studio.org/moisson-rouge/logo.png">
     <meta property="og:description" content="Projet destiné aux joueurs de Dofus du Zaap Sufokien, afin de leur faciliter le suivi de leur quête du Dofus Ocre (Éternelle Moisson).">
@@ -30,6 +31,20 @@
 
     <script type="module" src="js/main.js"></script>
     <script type="module" src="js/theme.js"></script>
+    <!-- Tous les modules demandés d'un coup, sans attendre de découvrir les imports en cascade.
+         tests/modules.test.mjs vérifie que cette liste couvre chaque fichier de js/. -->
+    <link rel="modulepreload" href="js/app.js">
+    <link rel="modulepreload" href="js/dialogs.js">
+    <link rel="modulepreload" href="js/dom.js">
+    <link rel="modulepreload" href="js/model.js">
+    <link rel="modulepreload" href="js/save.js">
+    <link rel="modulepreload" href="js/store.js">
+    <link rel="modulepreload" href="js/views/grouped-list.js">
+    <link rel="modulepreload" href="js/views/monster-list.js">
+    <link rel="modulepreload" href="js/views/monster-row.js">
+    <link rel="modulepreload" href="js/views/save-dialog.js">
+    <link rel="modulepreload" href="js/views/summary.js">
+    <link rel="modulepreload" href="js/views/toolbar.js">
 </head>
 
 <body>
@@ -54,8 +69,8 @@
 
     <!-- Navigation -->
     <header class="nav">
-        <a class="brand glass" href="./">
-            <img src="logo.png" alt="" width="40" height="40">
+        <a class="brand glass" href="./" aria-label="Moisson Rouge, accueil">
+            <img src="logo-80.png" alt="" width="40" height="40">
             <span>Moisson Rouge</span>
         </a>
 
