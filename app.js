@@ -2,12 +2,13 @@
 
     angular.module('app', ['angular-locker']);
 
-    AppCtrl.$inject = ['$http', 'locker'];
-    function AppCtrl($http, locker) {
+    AppCtrl.$inject = ['$http', '$timeout', 'locker'];
+    function AppCtrl($http, $timeout, locker) {
         var vm = this;
 
         vm.simultaneous = locker.get('simultaneous', 1);
-        vm.totalSteps = 17;
+        vm.query = '';
+        vm.copied = false;
         vm.sorting = locker.get('sorting', 0);
         vm.saveData = locker.get('save');
         vm.displayOwnedMonsters = locker.get('displayOwnedMonsters', true);
@@ -43,8 +44,57 @@
         };
 
         vm.saveSimultaneous = function () {
-            locker.put('simultaneous', vm.simultaneous)
+            if (!vm.simultaneous || vm.simultaneous < 1) return;
+            locker.put('simultaneous', vm.simultaneous);
+        };
+
+        vm.changeSimultaneous = function (delta) {
+            vm.simultaneous = Math.max(1, (+vm.simultaneous || 1) + delta);
+            vm.saveSimultaneous();
+        };
+
+        // Recherche par nom, insensible à la casse et aux accents.
+        function normalize(text) {
+            return String(text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
         }
+
+        vm.matches = function (monster) {
+            if (!vm.query) return true;
+            return normalize(monster.name).indexOf(normalize(vm.query)) >= 0;
+        };
+
+        vm.openDialog = function (id) {
+            var dialog = document.getElementById(id);
+            if (dialog && !dialog.open) dialog.showModal();
+        };
+
+        vm.closeDialog = function (event) {
+            var dialog = event.currentTarget.closest('dialog');
+            if (dialog && dialog.open) dialog.close();
+        };
+
+        vm.copySave = function () {
+            var input = document.getElementById('inputSave');
+            var done = function () {
+                vm.copied = true;
+                $timeout(function () { vm.copied = false; }, 1500);
+            };
+
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(input.value).then(function () { $timeout(done); });
+            } else {
+                input.select();
+                document.execCommand('copy');
+                done();
+            }
+        };
+
+        // Un clic sur le fond assombri ferme le dialogue.
+        Array.prototype.forEach.call(document.querySelectorAll('dialog'), function (dialog) {
+            dialog.addEventListener('click', function (event) {
+                if (event.target === dialog) dialog.close();
+            });
+        });
 
         vm.owned = function(type, zone, step) {
             if (!vm.monsters) return '?';
@@ -52,7 +102,7 @@
             return vm.monsters.reduce(function(total, monster) {
                 if (
                     (type && monster.type !== type) ||
-                    (zone && monster.zones.indexOf(zone) < 0) ||
+                    (zone && (monster.zones || []).indexOf(zone) < 0) ||
                     (step && monster.step !== +step)
                 ) {
                     return total;
@@ -75,7 +125,7 @@
 
             let base = vm.monsters.filter(function(monster) {
                 if (type && monster.type !== type) return false;
-                if (zone && !monster.zones.includes(zone)) return false;
+                if (zone && !(monster.zones || []).includes(zone)) return false;
                 if (step && monster.step !== +step) return false;
                 return true;
             });
@@ -100,7 +150,7 @@
             }
 
             vm.monsters.map(function(monster) {
-                if (monster.zones.indexOf(zone) >= 0) {
+                if ((monster.zones || []).indexOf(zone) >= 0) {
                     monster.owned = newVal ? vm.simultaneous : 0;
                     vm.saveMonster(monster);
                 }
@@ -136,8 +186,15 @@
             }).length;
         };
 
+        vm.totalSteps = function() {
+            if (!vm.steps) return '??';
+            return Object.keys(vm.steps).filter(function(step) { return +step > 0; }).length;
+        };
+
         vm.completedStepsPercentage = function() {
-            return Math.ceil(vm.completedSteps() * 100 / vm.totalSteps);
+            var total = vm.totalSteps();
+            if (typeof total !== 'number' || total === 0) return 0;
+            return Math.ceil(vm.completedSteps() * 100 / total);
         };
 
         vm.chooseSorting = function(sorting) {
@@ -215,7 +272,7 @@
                 vm.steps = [];
                 vm.monsters = [];
 
-                $('#saveModal').modal('hide');
+                document.getElementById('saveModal').close();
             }
         };
 
