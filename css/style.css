@@ -84,6 +84,8 @@
 html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: calc(var(--nav-h) + 5rem);
+    /* Place réservée à la barre de défilement : la page ne se décale pas quand la liste s'affiche. */
+    scrollbar-gutter: stable;
 }
 
 body {
@@ -324,6 +326,8 @@ button:disabled {
 
 .page {
     width: min(72rem, 100% - 2rem);
+    /* Le pied de page reste sous la ligne de flottaison le temps que la liste se charge. */
+    min-height: 100vh;
     margin: 0 auto;
     padding-top: calc(var(--nav-h) + 2.5rem);
 }
