@@ -2,7 +2,7 @@
  * Calculs sur les monstres de la quête, sans état ni accès au DOM.
  *
  * Un monstre vient tel quel de monsters.json :
- *   { id, dofusdbId, name, step, type: 'boss' | 'archi', zones?: string[] }
+ *   { id, dofusdbId, name, step, type: 'boss' | 'archi', level?: number, img?: string, zones?: string[] }
  * La progression est une Map « id du monstre -> nombre de captures ».
  * `simultaneous` est le nombre de quêtes menées en parallèle : un monstre est
  * complet quand il a été capturé autant de fois.
@@ -96,6 +96,25 @@ export function summarize(monsters, progress, simultaneous) {
         percent: total === 0 ? 0 : Math.ceil((owned * 100) / total),
         complete: total > 0 && owned === total,
     };
+}
+
+/**
+ * Pierres d'âme encore nécessaires pour un ensemble de monstres : une par
+ * capture manquante, d'une puissance au moins égale au niveau du plus fort
+ * monstre restant (`level` vaut null si aucun niveau n'est connu).
+ *
+ * @returns {{ count: number, level: number | null }}
+ */
+export function soulStonesNeeded(monsters, progress, simultaneous) {
+    let count = 0;
+    let level = null;
+    for (const monster of monsters) {
+        const missing = simultaneous - Math.min(countOf(progress, monster), simultaneous);
+        if (missing <= 0) continue;
+        count += missing;
+        if (Number.isFinite(monster.level)) level = Math.max(level ?? 0, monster.level);
+    }
+    return { count, level };
 }
 
 /** Nombre d'étapes terminées sur le total, et le pourcentage correspondant. */

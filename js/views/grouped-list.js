@@ -1,6 +1,17 @@
 import { cloneTemplate, element, onAction, refs } from '../dom.js';
-import { matches, summarize } from '../model.js';
+import { matches, soulStonesNeeded, summarize } from '../model.js';
 import { MonsterRow, bindRowActions } from './monster-row.js';
+
+/** « 12 pierres d'âme · niveau 120 min. », masqué quand le groupe est terminé. */
+function renderStones(target, { count, level }) {
+    target.hidden = count === 0;
+    if (!count) return;
+    const stones = `${count} pierre${count > 1 ? 's' : ''} d'âme`;
+    target.replaceChildren(
+        element('b', '', stones),
+        level === null ? '' : ` · niveau ${level} min.`,
+    );
+}
 
 /**
  * Comment présenter chaque regroupement. Ajouter une vue groupée revient à
@@ -28,7 +39,7 @@ class Group {
         this.ids = monsters.map((monster) => monster.id);
         this.element = cloneTemplate('group-template');
         this.element.dataset.key = key;
-        this.refs = refs(this.element, 'toggle', 'name', 'count', 'bar', 'fill', 'list');
+        this.refs = refs(this.element, 'toggle', 'name', 'count', 'percent', 'stones', 'bar', 'fill', 'list');
         this.rows = monsters.map((monster) => new MonsterRow(monster, { showStep: grouping.showStep }));
 
         grouping.renderName(this.refs.name, key);
@@ -98,6 +109,8 @@ export class GroupedList {
             group.element.classList.toggle('is-collapsed', collapsed);
             group.refs.toggle.setAttribute('aria-expanded', String(!collapsed));
             group.refs.count.textContent = `${summary.owned}/${summary.total}`;
+            group.refs.percent.textContent = `${summary.percent} %`;
+            renderStones(group.refs.stones, soulStonesNeeded(group.monsters, progress, simultaneous));
             group.refs.bar.style.width = `${summary.percent}%`;
             group.refs.fill.textContent = summary.complete ? 'Tout décocher' : 'Tout cocher';
         }

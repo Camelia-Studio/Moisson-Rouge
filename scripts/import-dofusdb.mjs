@@ -87,7 +87,8 @@ async function main() {
 
     // 2. Les fiches monstres et les noms des sous-zones.
     const monsters = await getByIds('/monsters', entries.map((e) => e.dofusdbId),
-        ['name', 'subareas', 'isBoss', 'isMiniBoss']);
+        // gfxId fait renvoyer à l'API l'URL de l'image (img) ; grades.level donne le niveau.
+        ['name', 'subareas', 'isBoss', 'isMiniBoss', 'gfxId', 'grades.level']);
     const subareas = await getByIds('/subareas',
         [...monsters.values()].flatMap((m) => m.subareas || []), ['name']);
 
@@ -113,6 +114,11 @@ async function main() {
         const type = monsterType(monster);
         const entry = { id, dofusdbId, name, step, type };
 
+        // Niveau du grade le plus haut : la pierre d'âme doit au moins l'atteindre.
+        const levels = (monster.grades || []).map((grade) => grade.level).filter(Number.isFinite);
+        if (levels.length) entry.level = Math.max(...levels);
+        if (monster.img) entry.img = monster.img;
+
         // Les zones ne sont affichées que pour les archimonstres (vue « par zone »).
         if (type === 'archi') {
             const zones = [...new Set((monster.subareas || []).map((s) => subareas.get(s).name.fr))];
@@ -120,6 +126,12 @@ async function main() {
         }
         return entry;
     });
+
+    const incomplete = result.filter((m) => !m.img || !m.level);
+    if (incomplete.length) {
+        console.warn(`Attention : ${incomplete.length} monstre(s) sans image ou niveau :`,
+            incomplete.map((m) => m.name).join(', '));
+    }
 
     // 4. Garde-fous et résumé.
     const others = result.filter((m) => m.type === 'monstre');

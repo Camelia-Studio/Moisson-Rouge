@@ -5,7 +5,10 @@ import {
     parseMetamobExport,
     parseSave,
     progressFromMetamob,
+    serializeMetamob,
 } from '../save.js';
+
+const METAMOB_FILE = 'moisson-rouge-metamob.csv';
 
 const COPIED_DELAY = 1500;
 
@@ -30,7 +33,7 @@ export class SaveDialog {
             'save', 'copy',
             'load', 'loadButton', 'loadWarning', 'loadHint',
             'metamobFile', 'metamobChoice', 'metamobQuest', 'metamobImport', 'metamobWarning', 'metamobHint',
-            'reset',
+            'metamobExport', 'reset',
         );
 
         const r = this.#refs;
@@ -39,7 +42,17 @@ export class SaveDialog {
         r.loadButton.addEventListener('click', () => this.#load());
         r.metamobFile.addEventListener('change', () => this.#readMetamob(r.metamobFile.files[0]));
         r.metamobImport.addEventListener('click', () => this.#importMetamob());
+        r.metamobExport.addEventListener('click', () => this.#exportMetamob());
         r.reset.addEventListener('click', () => this.#reset());
+    }
+
+    /** Télécharge la progression au format d'import de Metamob. */
+    #exportMetamob() {
+        const text = serializeMetamob(this.#monsters, this.#store.progress);
+        const url = URL.createObjectURL(new Blob([text + '\n'], { type: 'text/csv;charset=utf-8' }));
+        const link = Object.assign(document.createElement('a'), { href: url, download: METAMOB_FILE });
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 0);
     }
 
     update() {

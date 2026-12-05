@@ -229,8 +229,7 @@
                 </div>
                 <div class="row-main">
                     <span class="row-name">
-                        <span class="type-dot" data-ref="typeDot"><svg class="icon"><use data-ref="typeIcon"/></svg></span>
-                        <span data-ref="name"></span>
+                        <span class="type-dot" data-ref="typeDot"><svg class="icon"><use data-ref="typeIcon"/></svg></span>                        <span data-ref="name"></span>
                     </span>
                     <span class="row-tags" data-ref="tags"></span>
                 </div>
@@ -244,9 +243,10 @@
                         <button type="button" class="group-toggle" data-action="collapse" data-ref="toggle">
                             <svg class="icon group-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
                             <span class="group-name" data-ref="name"></span>
-                            <span class="group-count" data-ref="count"></span>
+                            <span class="group-count"><span data-ref="count"></span> · <span data-ref="percent"></span></span>
                         </button>
                     </h2>
+                    <p class="group-stones" data-ref="stones"></p>
                     <div class="bar bar--thin"><span data-ref="bar"></span></div>
                     <button type="button" class="pill-btn" data-action="fill" data-ref="fill"></button>
                 </header>
@@ -320,6 +320,14 @@
                 </div>
                 <p class="field-hint field-hint--warn" data-ref="metamobWarning" hidden>Attention ! L'import remplacera ta progression actuelle et le nombre de quêtes simultanées.</p>
                 <p class="field-hint" data-ref="metamobHint" role="status" hidden></p>
+            </div>
+
+            <div class="field">
+                <span class="field-label" id="metamobExportLabel">Exporter vers Metamob</span>
+                <p class="field-note" id="metamobExportNote">Une ligne par monstre au format <b>NOM,QUANTITÉ</b>, à importer dans ta quête sur Metamob.</p>
+                <div class="field-row">
+                    <button type="button" class="btn btn--dark" data-ref="metamobExport" aria-describedby="metamobExportLabel metamobExportNote">Télécharger l'export Metamob</button>
+                </div>
             </div>
 
             <div class="danger-zone">

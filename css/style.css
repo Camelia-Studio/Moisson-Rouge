@@ -872,6 +872,13 @@ button:disabled {
     font-weight: 700;
 }
 
+.row-img {
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    object-fit: contain;
+}
+
 .type-dot {
     display: inline-grid;
     flex-shrink: 0;
@@ -1026,6 +1033,19 @@ button:disabled {
     font-size: 0.875rem;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
+}
+
+.group-stones {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.group-stones b {
+    color: var(--ink);
+    font-weight: 800;
 }
 
 .group.is-complete .group-name {
@@ -1215,7 +1235,8 @@ button:disabled {
     gap: 0.5rem;
 }
 
-.field label {
+.field label,
+.field-label {
     font-size: 0.8rem;
     font-weight: 800;
     letter-spacing: 0.06em;
@@ -1267,8 +1288,14 @@ button:disabled {
     font-size: 0.875rem;
 }
 
-.steps-hint b {
+.steps-hint b,
+.field-note b {
     color: var(--ink);
+}
+
+.field-note {
+    color: var(--muted);
+    font-size: 0.875rem;
 }
 
 .input--file {
@@ -1376,7 +1403,7 @@ button:disabled {
 
     .group-head .pill-btn {
         justify-self: start;
-        grid-row: 3;
+        grid-row: 4;
     }
 }
 

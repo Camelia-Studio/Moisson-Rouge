@@ -8,6 +8,7 @@ import {
     monsterStatus,
     normalize,
     sortByName,
+    soulStonesNeeded,
     summarize,
     summarizeSteps,
     trackedMonsters,
@@ -92,6 +93,28 @@ describe('summarize', () => {
 
     it('un ensemble vide n\'est ni complet ni divisé par zéro', () => {
         assert.deepEqual(summarize([], new Map(), 1), { owned: 0, total: 0, percent: 0, complete: false });
+    });
+});
+
+describe('soulStonesNeeded', () => {
+    const leveled = [
+        { id: 1, name: 'A', level: 40 },
+        { id: 2, name: 'B', level: 120 },
+        { id: 3, name: 'C' },
+    ];
+
+    it('compte une pierre par capture manquante, au niveau du plus fort restant', () => {
+        const progress = new Map([[1, 1], [2, 2]]);
+        assert.deepEqual(soulStonesNeeded(leveled, progress, 2), { count: 3, level: 40 });
+    });
+
+    it('ne demande rien quand tout est capturé', () => {
+        const progress = new Map([[1, 1], [2, 3], [3, 1]]);
+        assert.deepEqual(soulStonesNeeded(leveled, progress, 1), { count: 0, level: null });
+    });
+
+    it('n\'invente pas de niveau quand il est inconnu', () => {
+        assert.deepEqual(soulStonesNeeded([leveled[2]], new Map(), 1), { count: 1, level: null });
     });
 });
 

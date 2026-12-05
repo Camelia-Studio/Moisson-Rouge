@@ -7,8 +7,21 @@ import {
     parseMetamobExport,
     parseSave,
     progressFromMetamob,
+    serializeMetamob,
     serializeSave,
 } from '../js/save.js';
+
+describe('export Metamob', () => {
+    it('écrit une ligne NOM,QUANTITÉ par monstre, sans en-tête', () => {
+        const monsters = [
+            { id: 1, name: 'Bouftou Royal' },
+            { id: 2, name: 'Arakne' },
+            { id: 3, name: 'Nom, bizarre' },
+        ];
+        const progress = new Map([[1, 2], [3, 1]]);
+        assert.equal(serializeMetamob(monsters, progress), 'Bouftou Royal,2\nArakne,0\nNom, bizarre;1');
+    });
+});
 
 describe('sauvegarde texte', () => {
     it('produit le même format que la version AngularJS', () => {

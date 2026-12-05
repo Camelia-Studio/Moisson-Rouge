@@ -32,6 +32,14 @@ export class MonsterRow {
         typeIcon.setAttribute('href', type.icon);
         name.textContent = monster.name;
 
+        if (monster.img) {
+            const image = element('img', 'row-img');
+            Object.assign(image, { src: monster.img, alt: '', width: 40, height: 40, loading: 'lazy', decoding: 'async' });
+            // Image indisponible (hors ligne, DofusDB injoignable) : on la retire plutôt que d'afficher un cadre cassé.
+            image.addEventListener('error', () => image.remove(), { once: true });
+            name.before(image);
+        }
+
         if (showStep) tags.append(element('span', 'chip chip--step', `Étape ${monster.step}`));
         if (monster.type === 'boss') tags.append(element('span', 'chip chip--boss', 'Gardien'));
         (monster.zones ?? []).forEach((zone) => tags.append(element('span', 'chip', zone)));

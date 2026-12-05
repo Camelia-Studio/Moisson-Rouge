@@ -60,6 +60,20 @@ export function parseMetamobExport(json) {
     return quests;
 }
 
+/**
+ * Export texte pour l'import de Metamob : une ligne « NOM,QUANTITÉ » par
+ * monstre, sans en-tête. Un nom contenant une virgule passerait au point-virgule,
+ * l'autre séparateur accepté par Metamob.
+ */
+export function serializeMetamob(monsters, progress) {
+    return monsters
+        .map((monster) => {
+            const separator = monster.name.includes(',') ? ';' : ',';
+            return `${monster.name}${separator}${progress.get(monster.id) ?? 0}`;
+        })
+        .join('\n');
+}
+
 /** Libellé d'une quête Metamob dans la liste de choix. */
 export function metamobQuestLabel(quest) {
     const owner = [quest.server, quest.character_name].filter(Boolean).join(' · ');
