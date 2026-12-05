@@ -8,13 +8,20 @@ import { Toolbar } from './views/toolbar.js';
 /**
  * Assemble les vues autour du store et les redessine à chaque changement.
  *
- * Les lignes de monstres sont créées une seule fois au démarrage ; une mise à
- * jour ne fait que changer textes, classes et attributs `hidden`. Seule la vue
- * affichée est mise à jour, les autres le sont quand on y revient.
+ * Chaque vue de la liste est construite la première fois qu'elle s'affiche :
+ * les trois réunies font plus de 20 000 éléments, inutile de les créer toutes
+ * au chargement. Une fois construite, une vue garde ses lignes ; une mise à jour
+ * ne change que textes, classes et attributs `hidden`. Seule la vue affichée est
+ * mise à jour, les autres le sont quand on y revient.
  */
 export class App {
     #store;
-    #views;
+    /** @type {Record<string, HTMLElement>} section de chaque vue */
+    #sections = {};
+    /** @type {Record<string, () => MonsterList | GroupedList>} */
+    #factories;
+    /** @type {Record<string, MonsterList | GroupedList>} vues déjà construites */
+    #views = {};
     #panels;
 
     /**
@@ -24,13 +31,15 @@ export class App {
      */
     constructor(doc, monsters, store) {
         this.#store = store;
-        const section = (view) => doc.querySelector(`[data-view="${view}"]`);
         const steps = groupMonsters(monsters, 'step');
 
-        this.#views = {
-            name: new MonsterList(section('name'), sortByName(monsters), store),
-            zone: new GroupedList(section('zone'), 'zone', groupMonsters(monsters, 'zone'), store),
-            step: new GroupedList(section('step'), 'step', steps, store),
+        for (const view of ['name', 'zone', 'step']) {
+            this.#sections[view] = doc.querySelector(`[data-view="${view}"]`);
+        }
+        this.#factories = {
+            name: () => new MonsterList(this.#sections.name, sortByName(monsters), store),
+            zone: () => new GroupedList(this.#sections.zone, 'zone', groupMonsters(monsters, 'zone'), store),
+            step: () => new GroupedList(this.#sections.step, 'step', steps, store),
         };
 
         this.#panels = [
@@ -47,14 +56,21 @@ export class App {
     update() {
         this.#panels.forEach((panel) => panel.update());
 
-        for (const [name, view] of Object.entries(this.#views)) {
-            view.root.hidden = name !== this.#store.view;
+        const current = this.#store.view;
+        for (const [name, section] of Object.entries(this.#sections)) {
+            section.hidden = name !== current;
         }
-        this.#views[this.#store.view].update();
+        this.#view(current).update();
+    }
+
+    /** La vue demandée, construite au premier appel. */
+    #view(name) {
+        this.#views[name] ??= this.#factories[name]();
+        return this.#views[name];
     }
 
     #collapseAll(collapse) {
-        const view = this.#views[this.#store.view];
+        const view = this.#view(this.#store.view);
         if (!(view instanceof GroupedList)) return;
         this.#store.setCollapsed(this.#store.view, collapse ? view.keys : []);
     }
