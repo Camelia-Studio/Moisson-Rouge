@@ -1,0 +1,55 @@
+name: import-dofusdb
+on:
+  schedule:
+    - cron: '0 4 * * 1' # chaque lundi à 4h
+  workflow_dispatch:
+
+env:
+  BRANCH: chore/import-dofusdb
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Import depuis DofusDB
+        run: node scripts/import-dofusdb.mjs | tee import.log
+
+      - name: Ouvrir ou mettre à jour la pull request
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          API: ${{ github.server_url }}/api/v1/repos/${{ github.repository }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          if git diff --quiet -- monsters.json; then
+            echo "monsters.json est déjà à jour."
+            exit 0
+          fi
+
+          git config user.name "moisson-bot"
+          git config user.email "moisson-bot@noreply.localhost"
+          git checkout -B "$BRANCH"
+          git add monsters.json
+          git commit -m "chore(data): mise à jour des monstres depuis DofusDB"
+          git push --force origin "$BRANCH"
+
+          body=$(jq -Rs '{
+            title: "chore(data): mise à jour des monstres depuis DofusDB",
+            head: env.BRANCH,
+            base: env.BASE,
+            body: ("Import automatique depuis l'\''API DofusDB.\n\n```\n" + . + "```")
+          }' import.log)
+
+          status=$(curl -sS -o response.json -w '%{http_code}' -X POST "$API/pulls" \
+            -H "Authorization: token $TOKEN" -H "Content-Type: application/json" -d "$body")
+
+          case "$status" in
+            201) echo "Pull request créée : $(jq -r .html_url response.json)" ;;
+            409|422) echo "Une pull request est déjà ouverte, branche mise à jour." ;;
+            *) cat response.json; exit 1 ;;
+          esac
