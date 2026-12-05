@@ -291,6 +291,39 @@
         };
 
 
+        // ---------- Repli des blocs (zones / étapes) ----------
+        // Un état mémorisé par vue ; une recherche en cours déplie tout pour montrer les résultats.
+        var collapsed = {
+            1: locker.get('collapsedZones', []),
+            2: locker.get('collapsedSteps', [])
+        };
+        var collapsedKeys = { 1: 'collapsedZones', 2: 'collapsedSteps' };
+
+        vm.isCollapsed = function(key) {
+            if (vm.query || !collapsed[vm.sorting]) return false;
+            return collapsed[vm.sorting].indexOf(String(key)) >= 0;
+        };
+
+        function saveCollapsed() {
+            locker.put(collapsedKeys[vm.sorting], collapsed[vm.sorting]);
+        }
+
+        vm.toggleCollapsed = function(key) {
+            var list = collapsed[vm.sorting];
+            if (!list) return;
+            key = String(key);
+            var index = list.indexOf(key);
+            if (index >= 0) list.splice(index, 1); else list.push(key);
+            saveCollapsed();
+        };
+
+        vm.setAllCollapsed = function(value) {
+            if (!collapsed[vm.sorting]) return;
+            var groups = vm.sorting == 1 ? vm.zones : vm.steps;
+            collapsed[vm.sorting] = value ? Object.keys(groups || {}) : [];
+            saveCollapsed();
+        };
+
         vm.toggleOwnedMonsters = function() {
             locker.put('displayOwnedMonsters', vm.displayOwnedMonsters);
         }
@@ -355,6 +388,8 @@
                 vm.displayOwnedMonsters = true;
                 vm.displayFinishedZones = true;
                 vm.displayFinishedSteps = true;
+                collapsed[1] = [];
+                collapsed[2] = [];
                 vm.zones = {};
                 vm.steps = [];
                 vm.monsters = [];
