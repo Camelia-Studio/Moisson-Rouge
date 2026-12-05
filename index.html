@@ -42,7 +42,8 @@
         <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
         <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
         <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-sun"viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
         <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
     </svg>
 
@@ -156,6 +157,11 @@
                 <span class="switch-track" aria-hidden="true"></span>
                 Masquer les étapes terminées
             </label>
+
+            <div class="collapse-all" ng-if="appCtrl.sorting != 0">
+                <button type="button" class="pill-btn" ng-click="appCtrl.setAllCollapsed(true)">Tout replier</button>
+                <button type="button" class="pill-btn" ng-click="appCtrl.setAllCollapsed(false)">Tout déplier</button>
+            </div>
         </section>
 
         <!-- Gabarit d'une ligne de monstre, réutilisé par les trois vues -->
@@ -197,12 +203,15 @@
         <section ng-if="appCtrl.sorting == 1" class="groups">
             <article class="group" ng-repeat="(zone, monsters) in appCtrl.zones"
                      ng-hide="(appCtrl.displayFinishedZones && appCtrl.zoneIsComplete(zone)) || !(monsters | filter:appCtrl.matches).length"
-                     ng-class="{'is-complete': appCtrl.zoneIsComplete(zone)}">
+                     ng-class="{'is-complete': appCtrl.zoneIsComplete(zone), 'is-collapsed': appCtrl.isCollapsed(zone)}">
                 <header class="group-head">
-                    <div class="group-title">
-                        <h2>{{ zone }}</h2>
-                        <span class="group-count">{{ appCtrl.owned(false, zone) }}/{{ appCtrl.total(false, zone) }}</span>
-                    </div>
+                    <h2 class="group-title">
+                        <button type="button" class="group-toggle" ng-click="appCtrl.toggleCollapsed(zone)" aria-expanded="{{ !appCtrl.isCollapsed(zone) }}">
+                            <svg class="icon group-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+                            <span class="group-name">{{ zone }}</span>
+                            <span class="group-count">{{ appCtrl.owned(false, zone) }}/{{ appCtrl.total(false, zone) }}</span>
+                        </button>
+                    </h2>
                     <div class="bar bar--thin"><span style="width: {{ appCtrl.ownedPercentage(false, zone) }}%"></span></div>
                     <button type="button" class="pill-btn" ng-click="appCtrl.toggleZone(zone)">
                         Tout <span ng-if="appCtrl.owned(false, zone) == appCtrl.total(false, zone)">dé</span>cocher
@@ -222,12 +231,15 @@
         <section ng-if="appCtrl.sorting == 2" class="groups">
             <article class="group" ng-repeat="(step, monsters) in appCtrl.steps"
                      ng-hide="step == 0 || (appCtrl.displayFinishedSteps && appCtrl.stepIsComplete(step)) || !(monsters | filter:appCtrl.matches).length"
-                     ng-class="{'is-complete': appCtrl.stepIsComplete(step)}">
+                     ng-class="{'is-complete': appCtrl.stepIsComplete(step), 'is-collapsed': appCtrl.isCollapsed(step)}">
                 <header class="group-head">
-                    <div class="group-title">
-                        <h2><span class="step-num">{{ step }}</span> Étape {{ step }}</h2>
-                        <span class="group-count">{{ appCtrl.owned(false, false, step) }}/{{ appCtrl.total(false, false, step) }}</span>
-                    </div>
+                    <h2 class="group-title">
+                        <button type="button" class="group-toggle" ng-click="appCtrl.toggleCollapsed(step)" aria-expanded="{{ !appCtrl.isCollapsed(step) }}">
+                            <svg class="icon group-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+                            <span class="group-name"><span class="step-num">{{ step }}</span> Étape {{ step }}</span>
+                            <span class="group-count">{{ appCtrl.owned(false, false, step) }}/{{ appCtrl.total(false, false, step) }}</span>
+                        </button>
+                    </h2>
                     <div class="bar bar--thin"><span style="width: {{ appCtrl.ownedPercentage(false, false, step) }}%"></span></div>
                     <button type="button" class="pill-btn" ng-click="appCtrl.toggleStep(step)">
                         Tout <span ng-if="appCtrl.owned(false, false, step) == appCtrl.total(false, false, step)">dé</span>cocher

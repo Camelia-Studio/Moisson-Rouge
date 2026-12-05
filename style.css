@@ -925,7 +925,23 @@ button:disabled {
     min-width: 0;
 }
 
-.group-title h2 {
+.group-toggle {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0.6rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.group-name {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
@@ -933,6 +949,31 @@ button:disabled {
     font-size: 1.3rem;
     font-weight: 800;
     line-height: 1.2;
+}
+
+.group-toggle:hover .group-name {
+    color: var(--rose);
+}
+
+.group-chevron {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--muted);
+    transition: transform 0.2s ease;
+}
+
+.group.is-collapsed .group-chevron {
+    transform: rotate(-90deg);
+}
+
+.group.is-collapsed .monster-list {
+    display: none;
+}
+
+.collapse-all {
+    display: inline-flex;
+    gap: 0.5rem;
 }
 
 .step-num {
@@ -954,7 +995,7 @@ button:disabled {
     font-variant-numeric: tabular-nums;
 }
 
-.group.is-complete .group-head h2 {
+.group.is-complete .group-name {
     color: var(--complete-fg);
 }
 
