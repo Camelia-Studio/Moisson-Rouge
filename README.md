@@ -10,18 +10,29 @@ Le code original peut être retrouvé [ici](https://github.com/Mopolo/Eternelle-
 
 ## Développement
 
-Le site est en HTML, CSS et JavaScript natif (modules ES), sans framework, sans dépendance et sans étape de build : les fichiers du dépôt sont servis tels quels.
+Le site est en HTML, CSS et JavaScript natif (modules ES), sans framework ni dépendance : les fichiers du dépôt sont servis tels quels. Seules les polices (DM Sans, Fraunces) ne sont pas versionnées : elles sont téléchargées depuis Google Fonts puis servies par le site.
 
 ```bash
+npm run fonts                 # une fois : télécharge les polices dans fonts/
 python3 -m http.server 8765   # puis http://localhost:8765 (les modules ES ne marchent pas en file://)
 npm test                      # tests, avec le lanceur intégré à Node (22 ou plus)
+npm run build                 # site prêt pour le FTP dans dist/moisson-rouge/, polices comprises
+```
+
+## Mise en ligne
+
+- **À chaque push sur `master`**, le workflow `moisson` construit le site (`npm run build`) et l'envoie sur le FTP.
+- **Pour une version**, pousser un tag `X.Y.Z` (ou `vX.Y.Z`) depuis `master`. Le workflow `release` crée la release avec les notes tirées des commits ([Conventional Commits](https://www.conventionalcommits.org/fr/)), lance les tests, puis attache `moisson-rouge-X.Y.Z.zip` : le dossier `moisson-rouge/` prêt à déposer sur le FTP, polices comprises.
+
+```bash
+git tag 1.0.0 && git push origin 1.0.0
 ```
 
 ### Organisation
 
 ```
 index.html               structure de la page, gabarits <template> et fenêtres <dialog>
-css/style.css            styles et thèmes clair/sombre
+css/style.css            polices, styles et thèmes clair/sombre
 js/main.js               point d'entrée : charge monsters.json et démarre l'application
 js/app.js                assemble les vues autour du store et les redessine à chaque changement
 js/store.js              état (progression, préférences) et sa persistance dans localStorage
@@ -31,7 +42,9 @@ js/dom.js                utilitaires DOM partagés par les vues
 js/dialogs.js            ouverture et fermeture des fenêtres
 js/theme.js              bascule du thème
 js/views/                une classe par zone de l'écran (liste A → Z, zones/étapes, en-tête, barre d'outils, sauvegarde)
-tests/                   tests de model.js, save.js et store.js
+scripts/fonts.mjs        téléchargement des polices (fichiers non versionnés)
+scripts/build.mjs        construction du site à envoyer : fichiers servis + polices
+tests/                   tests de model.js, save.js, store.js et du téléchargement des polices
 ```
 
 Quelques règles pour garder le code simple :

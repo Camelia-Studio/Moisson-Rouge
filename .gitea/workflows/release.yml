@@ -1,0 +1,107 @@
+# Pousser un tag X.Y.Z (ou vX.Y.Z) depuis master :
+#   1. crée la release en brouillon, notes générées depuis les commits (Cocogitto) ;
+#   2. lance les tests ;
+#   3. construit le site avec ses polices, attache le ZIP et publie la release.
+# Même enchaînement que les sites Symfony de ci-common, avec un ZIP de site statique.
+# Si une étape échoue, le brouillon reste non publié ; relancer le job remplace le ZIP.
+name: Release
+
+on:
+  push:
+    tags: ['*']
+
+jobs:
+  draft:
+    uses: camelia-studio/ci-common/.gitea/workflows/release-draft.yml@v1.0.1
+
+  test:
+    needs: draft
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm test
+
+  package:
+    name: Build and publish release ZIP
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      APP_DIR: moisson-rouge
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install system dependencies
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends zip unzip curl jq ca-certificates
+
+      # Site servi tel quel + polices téléchargées depuis Google Fonts.
+      - name: Build site
+        run: npm run build -- "staging/${APP_DIR}"
+
+      - name: Build ZIP
+        run: |
+          set -eu
+          ZIP_NAME="${APP_DIR}-${TAG}.zip"
+          (cd staging && zip -qr "../${ZIP_NAME}" "${APP_DIR}/")
+
+          unzip -Z1 "${ZIP_NAME}" > /tmp/entries.txt
+
+          # Le ZIP doit contenir de quoi afficher la page, polices comprises.
+          for file in index.html js/main.js css/style.css monsters.json fonts/dm-sans-latin.woff2 fonts/fraunces-latin.woff2; do
+            grep -qx "${APP_DIR}/${file}" /tmp/entries.txt || { echo "Fichier manquant dans le ZIP : ${file}" >&2; exit 1; }
+          done
+
+          # Outils de développement et CI n'ont rien à faire sur le serveur.
+          forbidden_files="$(grep -E "^${APP_DIR}/(\.|tests/|scripts/|node_modules/|package(-lock)?\.json$)" /tmp/entries.txt || true)"
+          if [ -n "${forbidden_files}" ]; then
+            echo "L'archive contient des fichiers interdits :" >&2
+            echo "${forbidden_files}" >&2
+            exit 1
+          fi
+
+      - name: Upload ZIP and publish release
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO_API: ${{ github.server_url }}/api/v1/repos/${{ github.repository }}
+        run: |
+          set -eu
+
+          ZIP_NAME="${APP_DIR}-${TAG}.zip"
+          auth="Authorization: token ${TOKEN}"
+
+          release_id=""
+          page=1
+          while :; do
+            curl -fsS -H "${auth}" -o /tmp/releases.json "${REPO_API}/releases?limit=50&page=${page}"
+            release_id="$(jq -r --arg tag "${TAG}" '[.[] | select(.tag_name == $tag) | .id][0] // empty' /tmp/releases.json)"
+            if [ -n "${release_id}" ] || [ "$(jq length /tmp/releases.json)" -eq 0 ]; then break; fi
+            page=$((page + 1))
+          done
+          test -n "${release_id}" || { echo "Aucune release pour ${TAG}." >&2; exit 1; }
+
+          # Une relance remplace le ZIP déjà présent.
+          curl -fsS -H "${auth}" -o /tmp/assets.json "${REPO_API}/releases/${release_id}/assets"
+          jq -r --arg name "${ZIP_NAME}" '.[] | select(.name == $name) | .id' /tmp/assets.json > /tmp/old-assets.txt
+          while read -r asset_id; do
+            curl -fsS -X DELETE -H "${auth}" "${REPO_API}/releases/${release_id}/assets/${asset_id}"
+          done < /tmp/old-assets.txt
+
+          curl -fsS -X POST -H "${auth}" -o /dev/null \
+            -F "attachment=@${ZIP_NAME};type=application/zip" \
+            "${REPO_API}/releases/${release_id}/assets?name=${ZIP_NAME}"
+
+          # Seul le statut change : un titre ou des notes modifiés à la main sont conservés.
+          curl -fsS -X PATCH -H "${auth}" -H "Content-Type: application/json" \
+            -d '{"draft": false}' -o /dev/null "${REPO_API}/releases/${release_id}"
+          echo "Release ${TAG} publiée avec ${ZIP_NAME}."
