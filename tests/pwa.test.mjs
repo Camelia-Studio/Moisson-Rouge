@@ -51,4 +51,19 @@ describe('mode hors ligne', () => {
         }
         assert.equal(manifest.theme_color, html.match(/<meta name="theme-color" content="([^"]+)">/)[1]);
     });
+
+    it('a une identité propre à son dossier, pas au domaine partagé avec la Roulette à donjons', () => {
+        // L'id se résout par rapport à l'origine : « ./ » vaudrait la racine du domaine,
+        // et toutes les PWA de cila.camelia-studio.org seraient la même application.
+        const canonical = html.match(/<link rel="canonical" href="([^"]+)">/)[1];
+        assert.equal(manifest.id, new URL(canonical).pathname);
+    });
+
+    it('ne supprime que ses propres caches (le stockage est partagé par le domaine)', async () => {
+        const sw = await readFile(new URL('sw.js', root), 'utf8');
+        assert.ok(sw.match(/const PREFIX = '([^']+)'/), 'PREFIX introuvable dans sw.js');
+        assert.match(sw, /const CACHE = `\$\{PREFIX\}/);
+        assert.match(sw, /const IMAGES = `\$\{PREFIX\}/);
+        assert.match(sw, /\.filter\(\(key\) => key\.startsWith\(PREFIX\)/);
+    });
 });
