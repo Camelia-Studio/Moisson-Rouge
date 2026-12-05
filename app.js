@@ -63,6 +63,18 @@
             return normalize(monster.name).indexOf(normalize(vm.query)) >= 0;
         };
 
+        // Recherche de zone par nom (vue Zones uniquement).
+        vm.zoneQuery = '';
+
+        vm.zoneMatches = function (zone) {
+            if (!vm.zoneQuery) return true;
+            return normalize(zone).indexOf(normalize(vm.zoneQuery)) >= 0;
+        };
+
+        vm.hasZoneMatch = function () {
+            return Object.keys(vm.zones || {}).some(vm.zoneMatches);
+        };
+
         vm.openDialog = function (id) {
             var dialog = document.getElementById(id);
             if (dialog && !dialog.open) dialog.showModal();
