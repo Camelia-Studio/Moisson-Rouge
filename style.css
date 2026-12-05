@@ -1178,6 +1178,46 @@ button:disabled {
     font-weight: 700;
 }
 
+.field-hint--ok {
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.steps-hint {
+    display: grid;
+    gap: 0.25rem;
+    padding-left: 1.25rem;
+    list-style: decimal;
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.steps-hint b {
+    color: var(--ink);
+}
+
+.input--file {
+    padding: 0.4rem 0.5rem;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.input--file::file-selector-button {
+    margin-right: 0.75rem;
+    padding: 0.45rem 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--cream);
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.input--file::file-selector-button:hover {
+    background: var(--rose);
+}
+
 .danger-zone {
     display: flex;
     flex-wrap: wrap;

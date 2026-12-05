@@ -276,6 +276,24 @@
                 <p class="field-hint field-hint--warn" ng-show="appCtrl.loadData.length">Attention ! Charger une sauvegarde effacera les données actuelles.</p>
             </div>
 
+            <div class="field">
+                <label for="metamobFile">Importer depuis Metamob</label>
+                <ol class="steps-hint">
+                    <li>Sur Metamob, ouvre tes <b>Paramètres</b>.</li>
+                    <li>Dans <b>Actions avancées</b>, clique sur <b>Exporter mes données</b>.</li>
+                    <li>Sélectionne ici le fichier JSON téléchargé.</li>
+                </ol>
+                <input type="file" id="metamobFile" class="input input--file" accept=".json,application/json">
+                <div class="field-row" ng-show="appCtrl.metamob.quests.length">
+                    <select class="input" aria-label="Quête à importer" ng-model="appCtrl.metamob.selected"
+                            ng-options="quest as appCtrl.metamobQuestLabel(quest) for quest in appCtrl.metamob.quests"></select>
+                    <button type="button" class="btn btn--rose" ng-click="appCtrl.importMetamob()">Importer</button>
+                </div>
+                <p class="field-hint field-hint--warn" ng-show="appCtrl.metamob.quests.length">Attention ! L'import remplacera ta progression actuelle et le nombre de quêtes simultanées.</p>
+                <p class="field-hint field-hint--warn" ng-show="appCtrl.metamob.error">{{ appCtrl.metamob.error }}</p>
+                <p class="field-hint field-hint--ok" ng-show="appCtrl.metamob.result">{{ appCtrl.metamob.result }}</p>
+            </div>
+
             <div class="danger-zone">
                 <div>
                     <strong>Zone de danger</strong>
