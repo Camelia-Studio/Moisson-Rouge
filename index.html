@@ -5,12 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#fbf3ea">
     <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
-    <meta name="description" content="Suis tes captures de gardiens de donjon et d'archimonstres pour la quête du Dofus Ocre (L'Éternelle Moisson), étape par étape et zone par zone. Gratuit, sans compte.">
-    <meta property="og:title" content="Moisson Rouge">
-    <meta property="og:image" content="https://cila.camelia-studio.org/moisson-rouge/logo.png">
-    <meta property="og:description" content="Projet destiné aux joueurs de Dofus du Zaap Sufokien, afin de leur faciliter le suivi de leur quête du Dofus Ocre (Éternelle Moisson).">
+    <title>Moisson Rouge · Suivi de l'Éternelle Moisson (Dofus Ocre)</title>
+    <meta name="description" content="Suis tes captures de gardiens de donjon et d'archimonstres pour la quête du Dofus Ocre (L'Éternelle Moisson), étape par étape et zone par zone.">
 
-    <title>Moisson Rouge - Dofus Ocre</title>
+    <!-- Une seule URL de référence : /moisson-rouge/index.html sert la même page. -->
+    <link rel="canonical" href="https://cila.camelia-studio.org/moisson-rouge/">
+
+    <!-- Aperçus de partage (Discord, X, Facebook…). tests/seo.test.mjs garde ces valeurs cohérentes. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Camélia Studio">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:url" content="https://cila.camelia-studio.org/moisson-rouge/">
+    <meta property="og:title" content="Moisson Rouge · Suivi de l'Éternelle Moisson (Dofus Ocre)">
+    <meta property="og:description" content="Suis tes captures de gardiens de donjon et d'archimonstres pour la quête du Dofus Ocre (L'Éternelle Moisson), étape par étape et zone par zone.">
+    <meta property="og:image" content="https://cila.camelia-studio.org/moisson-rouge/logo.png">
+    <meta property="og:image:width" content="500">
+    <meta property="og:image:height" content="500">
+    <meta property="og:image:alt" content="Logo de Moisson Rouge">
+    <!-- Image carrée : petit aperçu plutôt que grande bannière. -->
+    <meta name="twitter:card" content="summary">
+
+    <!-- Données structurées : ce qu'est la page, pour les moteurs de recherche. -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Moisson Rouge",
+        "url": "https://cila.camelia-studio.org/moisson-rouge/",
+        "description": "Suis tes captures de gardiens de donjon et d'archimonstres pour la quête du Dofus Ocre (L'Éternelle Moisson), étape par étape et zone par zone.",
+        "image": "https://cila.camelia-studio.org/moisson-rouge/logo.png",
+        "inLanguage": "fr",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Navigateur web",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "publisher": { "@type": "Organization", "name": "Camélia Studio", "url": "https://camelia-studio.org/" }
+    }
+    </script>
 
     <!-- Thème posé avant le premier rendu : localStorage -> préférence navigateur -> clair. -->
     <script>
