@@ -2,8 +2,8 @@
 <html lang="fr" ng-app="app">
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fbf3ea">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <meta property="og:title" content="Moisson Rouge">
     <meta property="og:image" content="https://cila.camelia-studio.org/moisson-rouge/logo.png">
@@ -11,352 +11,338 @@
 
     <title>Moisson Rouge - Dofus Ocre</title>
 
-    <link rel="stylesheet" href="style.css" />
-    <style>
-        body {
-            padding-top: 60px;
-        }
+    <!-- Thème posé avant le premier rendu : localStorage -> préférence navigateur -> clair. -->
+    <script>
+        (function () {
+            var theme;
+            try { theme = localStorage.getItem('mr-theme'); } catch (e) {}
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+        }());
+    </script>
 
-        .label {
-            margin-right: 5px;
-        }
-
-        tbody tr {
-            cursor: pointer;
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body ng-controller="AppCtrl as appCtrl">
-    <nav class="navbar navbar-inverse navbar-fixed-top">
-        <div class="container">
-            <div class="navbar-header">
-                <img src="logo.png" style="height:50px;width:auto;"></img>
-                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-                    <span class="sr-only">Toggle navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <a class="navbar-brand" href="#">Moisson Rouge ({{ appCtrl.owned() }}/{{ appCtrl.adjustedTotal() }})</a>
+    <!-- Sprite d'icônes -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+        <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+        <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z" fill="currentColor"/></symbol>
+        <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z" fill="currentColor"/></symbol>
+        <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+        <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    </svg>
+
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <!-- Navigation -->
+    <header class="nav">
+        <a class="brand glass" href="./">
+            <img src="logo.png" alt="" width="40" height="40">
+            <span>Moisson Rouge</span>
+        </a>
+
+        <div class="nav-end glass">
+            <button type="button" class="icon-btn" ng-click="appCtrl.openDialog('saveModal')" aria-label="Sauvegarde" title="Sauvegarde">
+                <svg class="icon"><use href="#i-save"/></svg><span class="icon-btn-label">Sauvegarde</span>
+            </button>
+            <button type="button" class="icon-btn" ng-click="appCtrl.openDialog('helpModal')" aria-label="Aide" title="Aide">
+                <svg class="icon"><use href="#i-help"/></svg><span class="icon-btn-label">Aide</span>
+            </button>
+            <button type="button" class="icon-btn" ng-click="appCtrl.openDialog('aboutModal')" aria-label="À propos" title="À propos">
+                <svg class="icon"><use href="#i-info"/></svg><span class="icon-btn-label">À propos</span>
+            </button>
+            <button type="button" class="theme-toggle" data-theme-toggle data-label-light="Passer en thème sombre" data-label-dark="Passer en thème clair" aria-label="Changer de thème">
+                <svg class="theme-icon theme-icon-sun"><use href="#i-sun"/></svg>
+                <svg class="theme-icon theme-icon-moon"><use href="#i-moon"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="contenu" class="page">
+        <!-- En-tête & progression -->
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Dofus Ocre · L'Éternelle Moisson</p>
+                <h1>Moisson <em>Rouge</em></h1>
+                <p class="lead">Suis tes captures de gardiens de donjon et d'archimonstres, étape par étape, zone par zone.</p>
+
+                <div class="hunts">
+                    <span class="hunts-label" id="huntsLabel">Chasses simultanées</span>
+                    <div class="stepper" role="group" aria-labelledby="huntsLabel">
+                        <button type="button" ng-click="appCtrl.changeSimultaneous(-1)" ng-disabled="appCtrl.simultaneous <= 1" aria-label="Une chasse de moins"><svg class="icon"><use href="#i-minus"/></svg></button>
+                        <input type="number" min="1" inputmode="numeric" ng-model="appCtrl.simultaneous" ng-change="appCtrl.saveSimultaneous()" aria-labelledby="huntsLabel">
+                        <button type="button" ng-click="appCtrl.changeSimultaneous(1)" aria-label="Une chasse de plus"><svg class="icon"><use href="#i-plus"/></svg></button>
+                    </div>
+                </div>
             </div>
-            <div id="navbar" class="collapse navbar-collapse">
-                <ul class="nav navbar-nav">
-                    <li ng-class="{active: appCtrl.sorting == 0}"><a href="#" ng-click="appCtrl.chooseSorting(0)">Ordre alphabétique</a></li>
-                    <li ng-class="{active: appCtrl.sorting == 1}"><a href="#" ng-click="appCtrl.chooseSorting(1)">Zones</a></li>
-                    <li ng-class="{active: appCtrl.sorting == 2}"><a href="#" ng-click="appCtrl.chooseSorting(2)">Étapes</a></li>
+
+            <div class="hero-total">
+                <div class="ring" style="--p: {{ appCtrl.ownedPercentage() }}" role="img" aria-label="Progression totale : {{ appCtrl.ownedPercentage() }} %">
+                    <div class="ring-inner">
+                        <span class="ring-value">{{ appCtrl.ownedPercentage() }}<small>%</small></span>
+                        <span class="ring-sub">{{ appCtrl.owned() }} / {{ appCtrl.adjustedTotal() }}</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats" aria-label="Progression détaillée">
+            <article class="stat">
+                <div class="stat-head">
+                    <span class="stat-icon stat-icon--boss"><svg class="icon"><use href="#i-crown"/></svg></span>
+                    <span class="stat-label">Gardiens de donjon</span>
+                </div>
+                <p class="stat-value">{{ appCtrl.owned('boss') }}<span>/{{ appCtrl.total('boss') }}</span></p>
+                <div class="bar"><span style="width: {{ appCtrl.ownedPercentage('boss') }}%"></span></div>
+            </article>
+            <article class="stat">
+                <div class="stat-head">
+                    <span class="stat-icon stat-icon--archi"><svg class="icon"><use href="#i-flame"/></svg></span>
+                    <span class="stat-label">Archimonstres</span>
+                </div>
+                <p class="stat-value">{{ appCtrl.owned('archi') }}<span>/{{ appCtrl.total('archi') }}</span></p>
+                <div class="bar"><span style="width: {{ appCtrl.ownedPercentage('archi') }}%"></span></div>
+            </article>
+            <article class="stat">
+                <div class="stat-head">
+                    <span class="stat-icon stat-icon--step"><svg class="icon"><use href="#i-check"/></svg></span>
+                    <span class="stat-label">Étapes terminées</span>
+                </div>
+                <p class="stat-value">{{ appCtrl.completedSteps() }}<span>/{{ appCtrl.totalSteps() }}</span></p>
+                <div class="bar"><span style="width: {{ appCtrl.completedStepsPercentage() }}%"></span></div>
+            </article>
+        </section>
+
+        <!-- Barre d'outils -->
+        <section class="toolbar">
+            <div class="segmented" role="tablist" aria-label="Affichage">
+                <button type="button" role="tab" ng-class="{active: appCtrl.sorting == 0}" aria-selected="{{ appCtrl.sorting == 0 }}" ng-click="appCtrl.chooseSorting(0)">A → Z</button>
+                <button type="button" role="tab" ng-class="{active: appCtrl.sorting == 1}" aria-selected="{{ appCtrl.sorting == 1 }}" ng-click="appCtrl.chooseSorting(1)">Zones</button>
+                <button type="button" role="tab" ng-class="{active: appCtrl.sorting == 2}" aria-selected="{{ appCtrl.sorting == 2 }}" ng-click="appCtrl.chooseSorting(2)">Étapes</button>
+            </div>
+
+            <label class="search">
+                <svg class="icon"><use href="#i-search"/></svg>
+                <span class="sr-only">Rechercher un monstre</span>
+                <input type="search" placeholder="Rechercher un monstre…" ng-model="appCtrl.query" autocomplete="off">
+            </label>
+
+            <label class="switch" ng-if="appCtrl.sorting == 0">
+                <input type="checkbox" ng-model="appCtrl.displayOwnedMonsters" ng-change="appCtrl.toggleOwnedMonsters()">
+                <span class="switch-track" aria-hidden="true"></span>
+                Masquer les possédés
+            </label>
+            <label class="switch" ng-if="appCtrl.sorting == 1">
+                <input type="checkbox" ng-model="appCtrl.displayFinishedZones" ng-change="appCtrl.toggleFinishedZones()">
+                <span class="switch-track" aria-hidden="true"></span>
+                Masquer les zones terminées
+            </label>
+            <label class="switch" ng-if="appCtrl.sorting == 2">
+                <input type="checkbox" ng-model="appCtrl.displayFinishedSteps" ng-change="appCtrl.toggleFinishedSteps()">
+                <span class="switch-track" aria-hidden="true"></span>
+                Masquer les étapes terminées
+            </label>
+        </section>
+
+        <!-- Gabarit d'une ligne de monstre, réutilisé par les trois vues -->
+        <script type="text/ng-template" id="monster-row.html">
+            <div class="row-counter">
+                <button type="button" class="count-btn" ng-click="appCtrl.decrease(monster)" ng-disabled="!monster.owned" aria-label="Retirer une capture de {{ monster.name }}"><svg class="icon"><use href="#i-minus"/></svg></button>
+                <span class="count"><b>{{ monster.owned || 0 }}</b><small>/{{ appCtrl.simultaneous }}</small></span>
+                <button type="button" class="count-btn count-btn--add" ng-click="appCtrl.increase(monster)" aria-label="Ajouter une capture de {{ monster.name }}"><svg class="icon"><use href="#i-plus"/></svg></button>
+            </div>
+            <div class="row-main">
+                <span class="row-name">
+                    <span class="type-dot type-dot--{{ monster.type }}" title="{{ monster.type == 'boss' ? 'Gardien de donjon' : 'Archimonstre' }}">
+                        <svg class="icon"><use ng-attr-href="{{ monster.type == 'boss' ? '#i-crown' : '#i-flame' }}"/></svg>
+                    </span>
+                    {{ monster.name }}
+                </span>
+                <span class="row-tags">
+                    <span class="chip chip--step" ng-if="showStep">Étape {{ monster.step }}</span>
+                    <span class="chip chip--boss" ng-if="monster.type == 'boss'">Gardien</span>
+                    <span class="chip" ng-repeat="zone in monster.zones">{{ zone }}</span>
+                </span>
+            </div>
+        </script>
+
+        <!-- Vue alphabétique -->
+        <section ng-if="appCtrl.sorting == 0" class="list-card">
+            <ul class="monster-list">
+                <li class="monster-row"
+                    ng-repeat="monster in appCtrl.monsters | filter:appCtrl.matches | orderBy:'name' track by monster.id"
+                    ng-class="'is-' + appCtrl.monsterStatus(monster)"
+                    ng-hide="appCtrl.displayOwnedMonsters && appCtrl.isOwned(monster)"
+                    ng-init="showStep = true"
+                    ng-include="'monster-row.html'"></li>
+            </ul>
+            <p class="empty" ng-if="appCtrl.monsters && !(appCtrl.monsters | filter:appCtrl.matches).length">Aucun monstre ne correspond à « {{ appCtrl.query }} ».</p>
+        </section>
+
+        <!-- Vue par zones -->
+        <section ng-if="appCtrl.sorting == 1" class="groups">
+            <article class="group" ng-repeat="(zone, monsters) in appCtrl.zones"
+                     ng-hide="(appCtrl.displayFinishedZones && appCtrl.zoneIsComplete(zone)) || !(monsters | filter:appCtrl.matches).length"
+                     ng-class="{'is-complete': appCtrl.zoneIsComplete(zone)}">
+                <header class="group-head">
+                    <div class="group-title">
+                        <h2>{{ zone }}</h2>
+                        <span class="group-count">{{ appCtrl.owned(false, zone) }}/{{ appCtrl.total(false, zone) }}</span>
+                    </div>
+                    <div class="bar bar--thin"><span style="width: {{ appCtrl.ownedPercentage(false, zone) }}%"></span></div>
+                    <button type="button" class="pill-btn" ng-click="appCtrl.toggleZone(zone)">
+                        Tout <span ng-if="appCtrl.owned(false, zone) == appCtrl.total(false, zone)">dé</span>cocher
+                    </button>
+                </header>
+                <ul class="monster-list">
+                    <li class="monster-row"
+                        ng-repeat="monster in monsters | filter:appCtrl.matches track by monster.id"
+                        ng-class="'is-' + appCtrl.monsterStatus(monster)"
+                        ng-init="showStep = true"
+                        ng-include="'monster-row.html'"></li>
                 </ul>
-                <ul class="nav navbar-nav navbar-right">
-                    <li><a href="#" data-toggle="modal" data-target="#saveModal">Sauvegarde</a></li>
-                    <li><a href="#" data-toggle="modal" data-target="#helpModal">Aide</a></li>
-                    <li><a href="#" data-toggle="modal" data-target="#aboutModal">À propos</a></li>
+            </article>
+        </section>
+
+        <!-- Vue par étapes -->
+        <section ng-if="appCtrl.sorting == 2" class="groups">
+            <article class="group" ng-repeat="(step, monsters) in appCtrl.steps"
+                     ng-hide="step == 0 || (appCtrl.displayFinishedSteps && appCtrl.stepIsComplete(step)) || !(monsters | filter:appCtrl.matches).length"
+                     ng-class="{'is-complete': appCtrl.stepIsComplete(step)}">
+                <header class="group-head">
+                    <div class="group-title">
+                        <h2><span class="step-num">{{ step }}</span> Étape {{ step }}</h2>
+                        <span class="group-count">{{ appCtrl.owned(false, false, step) }}/{{ appCtrl.total(false, false, step) }}</span>
+                    </div>
+                    <div class="bar bar--thin"><span style="width: {{ appCtrl.ownedPercentage(false, false, step) }}%"></span></div>
+                    <button type="button" class="pill-btn" ng-click="appCtrl.toggleStep(step)">
+                        Tout <span ng-if="appCtrl.owned(false, false, step) == appCtrl.total(false, false, step)">dé</span>cocher
+                    </button>
+                </header>
+                <ul class="monster-list">
+                    <li class="monster-row"
+                        ng-repeat="monster in monsters | filter:appCtrl.matches track by monster.id"
+                        ng-class="'is-' + appCtrl.monsterStatus(monster)"
+                        ng-init="showStep = false"
+                        ng-include="'monster-row.html'"></li>
                 </ul>
-            </div></div>
-    </nav>
+            </article>
+        </section>
+    </main>
 
-    <div class="container">
-        <div class="row">
-            <div class="col-xs-12">
-                <div class="row">
-                    <div class="col-xs-12">
-                        <div class="row">
-                            <div class="col-xs-12 col-sm-4">
-                                Gardiens de donjon : {{ appCtrl.owned('boss') }}/{{ appCtrl.total('boss') }}
+    <footer class="footer">
+        <p>Cet outil facilite la gestion de la quête du Dofus Ocre. <a href="https://git.crystalyx.net/camelia-studio/Moisson-Rouge" target="_blank" rel="noopener">Voir le projet sur Gitea</a></p>
+        <p class="footer-muted">Dofus est la propriété d'Ankama.</p>
+    </footer>
 
-                                <div class="progress">
-                                    <div class="progress-bar progress-bar-primary progress-bar-striped" role="progressbar" aria-valuenow="{{ appCtrl.ownedPercentage('boss') }}" aria-valuemin="0" aria-valuemax="100" style="min-width: 2em; width: {{ appCtrl.ownedPercentage('boss') }}%;">
-                                    {{ appCtrl.ownedPercentage('boss') }}%
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-xs-12 col-sm-4">
-                                Archimonstres : {{ appCtrl.owned('archi') }}/{{ appCtrl.total('archi') }}
-
-                                <div class="progress">
-                                    <div class="progress-bar progress-bar-primary progress-bar-striped" role="progressbar" aria-valuenow="{{ appCtrl.ownedPercentage('archi') }}" aria-valuemin="0" aria-valuemax="100" style="min-width: 2em; width: {{ appCtrl.ownedPercentage('archi') }}%;">
-                                    {{ appCtrl.ownedPercentage('archi') }}%
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-xs-12 col-sm-4">
-                                Étapes : {{ appCtrl.completedSteps() }}/{{ appCtrl.totalSteps }}
-
-                                <div class="progress">
-                                    <div class="progress-bar progress-bar-primary progress-bar-striped" role="progressbar" aria-valuenow="{{ appCtrl.ownedPercentage('archi') }}" aria-valuemin="0" aria-valuemax="100" style="min-width: 2em; width: {{ appCtrl.ownedPercentage('archi') }}%;">
-                                    {{ appCtrl.ownedPercentage('archi') }}%
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-xs-12">
-                        Total : {{ appCtrl.owned() }}/{{ appCtrl.total(false, false, step) / appCtrl.simultaneous}}
-
-                        <div class="progress">
-                            <div class="progress-bar progress-bar-primary progress-bar-striped" role="progressbar" aria-valuenow="{{ appCtrl.ownedPercentage() }}" aria-valuemin="0" aria-valuemax="100" style="min-width: 2em; width: {{ appCtrl.ownedPercentage() }}%;">
-                            {{ appCtrl.ownedPercentage() }}%
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-xs-3">
-                        Nombre de chasses simultanées :
-                        <input class="form-control" type="number" ng-model="appCtrl.simultaneous" ng-change="appCtrl.saveSimultaneous()" value=1>
-                    </div>
-                </div>
-
-                <div ng-if="appCtrl.sorting == 0">
-
-                    <div>
-                        <div class="checkbox">
-                            <label>
-                                <input type="checkbox" ng-model="appCtrl.displayOwnedMonsters" ng-change="appCtrl.toggleOwnedMonsters()" /> Masquer les éléments possédés
-                                </label>
-                            </div>
-                      </div>
-
-                      <table class="table table-stripped table-hover table-bordered">
-                        <thead>
-                            <tr>
-                                <th style="width:100px;">Possédé</th>
-                                <th>Nom</th>
-                                <th>Étape</th>
-                                <th>Zones</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            <tr ng-repeat="monster in appCtrl.monsters | orderBy:'name'"
-    ng-class="{
-        'success': appCtrl.monsterStatus(monster) === 'complete',
-        'warning': appCtrl.monsterStatus(monster) === 'partial'
-    }"   ng-hide="appCtrl.displayOwnedMonsters && appCtrl.isOwned(monster)">
-                                <td><button class="btn btn-info btn-xs" ng-click="appCtrl.increase(monster)"><i class="glyphicon glyphicon-plus"></i></button> {{ monster.owned ? monster.owned : 0 }} <button class="btn btn-info btn-xs" ng-click="appCtrl.decrease(monster)"><i class="glyphicon glyphicon-minus"></i></button></td>
-                                <td>
-                                    <i class="glyphicon glyphicon-star" ng-if="monster.type == 'boss'"></i>
-                                    <i class="glyphicon glyphicon-fire" ng-if="monster.type == 'archi'"></i>
-                                    {{ monster.name }}
-                                </td>
-                                <td>{{ monster.step }}</td>
-                                <td>
-                                    <span class="label label-primary" ng-repeat="zone in monster.zones">{{ zone }}</span>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-
-                </div>
-
-                <div ng-if="appCtrl.sorting == 1">
-                    <div class="checkbox">
-                        <label>
-                            <input type="checkbox" ng-model="appCtrl.displayFinishedZones" ng-change="appCtrl.toggleFinishedZones()" /> Masquer les zones terminées
-                        </label>
-                    </div>
-                    <div class="panel panel-default" ng-repeat="(zone, monsters) in appCtrl.zones" ng-hide="appCtrl.displayFinishedZones && appCtrl.zoneIsComplete(zone)">
-                        <div class="panel-heading">
-                            {{ zone }} ({{ appCtrl.owned(false, zone) }}/{{ appCtrl.total(false, zone) }})
-                                <span ng-if="appCtrl.owned(false, zone) < appCtrl.total(false, zone)" class="text-danger">*</span>
-                            <div class="pull-right">
-                                <button class="btn btn-info btn-xs" ng-click="appCtrl.toggleZone(zone)">
-                                    Tout <span ng-if="appCtrl.owned(false, zone) == appCtrl.total(false, zone)">dé</span>cocher
-                                </button>
-                            </div>
-                        </div>
-                        <table class="table table-bordered">
-                            <thead>
-                                <tr>
-                                    <th style="width:100px;">Possédé</th>
-                                    <th>Nom</th>
-                                    <th>Étape</th>
-                                    <th>Zones</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-                                <tr ng-repeat="monster in monsters" ng-class="{success: appCtrl.isOwned(monster)}">
-                                    <td><button class="btn btn-info btn-xs" ng-click="appCtrl.increase(monster)"><i class="glyphicon glyphicon-plus"></i></button> {{ monster.owned ? monster.owned : 0 }} <button class="btn btn-info btn-xs" ng-click="appCtrl.decrease(monster)"><i class="glyphicon glyphicon-minus"></i></button></td>
-                                    <td>
-                                        <i class="glyphicon glyphicon-star" ng-if="monster.type == 'boss'"></i>
-                                        <i class="glyphicon glyphicon-fire" ng-if="monster.type == 'archi'"></i>
-                                        {{ monster.name }}
-                                    </td>
-                                    <td>{{ monster.step }}</td>
-                                    <td>
-                                        <span class="label label-primary" ng-repeat="zone in monster.zones">{{ zone }}</span>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div ng-if="appCtrl.sorting == 2">
-                    <div class="checkbox">
-                        <label>
-                            <input type="checkbox" ng-model="appCtrl.displayFinishedSteps" ng-change="appCtrl.toggleFinishedSteps()" /> Masquer les étapes terminées
-                        </label>
-                    </div>
-                    <div class="panel panel-default" ng-repeat="(step, monsters) in appCtrl.steps" ng-hide="step == 0 || (appCtrl.displayFinishedSteps && appCtrl.stepIsComplete(step))">
-                     <div class="panel-heading">
-                            Étape {{ step }} ({{ appCtrl.owned(false, false, step) }}/{{ appCtrl.total(false, false, step) }})
-                            <span ng-if="appCtrl.owned(false, false, step) < appCtrl.total(false, false, step)" class="text-danger">*</span>
-                            <div class="pull-right">
-                                <button class="btn btn-info btn-xs" ng-click="appCtrl.toggleStep(step)">
-                                    Tout <span ng-if="appCtrl.owned(false, false, step) == appCtrl.total(false, false, step)">dé</span>cocher
-                                </button>
-                            </div>
-                        </div>
-                        <table class="table table-bordered">
-                            <thead>
-                                <tr>
-                                    <th style="width:100px;">Possédé</th>
-                                    <th>Nom</th>
-                                    <th>Zones</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-                                <tr ng-repeat="monster in monsters" ng-class="{success: appCtrl.isOwned(monster)}">
-                                    <td><button class="btn btn-info btn-xs" ng-click="appCtrl.increase(monster)"><i class="glyphicon glyphicon-plus"></i></button> {{ monster.owned ? monster.owned : 0 }} <button class="btn btn-info btn-xs" ng-click="appCtrl.decrease(monster)"><i class="glyphicon glyphicon-minus"></i></button></td>
-                                    <td>
-                                        <i class="glyphicon glyphicon-star" ng-if="monster.type == 'boss'"></i>
-                                        <i class="glyphicon glyphicon-fire" ng-if="monster.type == 'archi'"></i>
-                                        {{ monster.name }}
-                                    </td>
-                                    <td>
-                                        <span class="label label-primary" ng-repeat="zone in monster.zones">{{ zone }}</span>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
+    <!-- Sauvegarde -->
+    <dialog id="saveModal" class="dialog" aria-labelledby="saveModalLabel">
+        <header class="dialog-head">
+            <div>
+                <p class="eyebrow">Données locales</p>
+                <h2 id="saveModalLabel">Gestion de la sauvegarde</h2>
             </div>
-        </div>
-
-        <div class="row">
-            <div class="col-xs-12">
-                <p>
-                    Cet outil facilite la gestion de la quête du Dofus Ocre.
-                    <a href="https://git.crystalyx.net/camelia-studio/Moisson-Rouge" target="_blank">Voir le projet sur Gitea</a>
-                    <span class="pull-right">Dofus est la propriété d'Ankama.</span>
-                </p>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" id="saveModal" tabindex="-1" role="dialog" aria-labelledby="saveModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title" id="saveModalLabel">Gestion de la sauvegarde</h4>
-                </div>
-                <div class="modal-body">
-                    <div class="form-group">
-                        <label for="inputSave">Sauvegarde actuelle</label>
-                        <input type="text" name="save" id="inputSave" class="form-control" ng-model="appCtrl.saveData" />
-                    </div>
-
-                    <hr />
-
-                    <div class="form-group">
-                        <label for="inputLoad">Charger une sauvegarde</label>
-                        <div class="input-group">
-                            <input type="text" name="load" id="inputLoad" class="form-control" ng-model="appCtrl.loadData" />
-                            <span class="input-group-btn">
-                                <button class="btn btn-warning" type="button" ng-click="appCtrl.load()" ng-disabled="!appCtrl.loadData.length">Charger</button>
-                            </span>
-                        </div>
-                    </div>
-
-                    <hr />
-
-                    <div class="text-center">
-                        <h4>ATTENTION CELA VA TOUT EFFACER !!</h4>
-                        <button class="btn btn-danger" ng-click="appCtrl.resetAll()">Remise à zéro</button>
-                    </div>
-
-                    <p class="text-danger" ng-show="appCtrl.loadData.length">Attention ! Charger une sauvegarde effacera les données actuelles.</p>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal">Fermer</button>
+            <button type="button" class="icon-btn dialog-close" ng-click="appCtrl.closeDialog($event)" aria-label="Fermer"><svg class="icon"><use href="#i-close"/></svg></button>
+        </header>
+        <div class="dialog-body">
+            <div class="field">
+                <label for="inputSave">Sauvegarde actuelle</label>
+                <div class="field-row">
+                    <input type="text" id="inputSave" class="input" ng-model="appCtrl.saveData" readonly>
+                    <button type="button" class="btn btn--dark" ng-click="appCtrl.copySave()">{{ appCtrl.copied ? 'Copiée !' : 'Copier' }}</button>
                 </div>
             </div>
-        </div>
-    </div>
 
-    <div class="modal fade" id="helpModal" tabindex="-1" role="dialog" aria-labelledby="helpModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title" id="helpModalLabel">Aide</h4>
+            <div class="field">
+                <label for="inputLoad">Charger une sauvegarde</label>
+                <div class="field-row">
+                    <input type="text" id="inputLoad" class="input" ng-model="appCtrl.loadData" placeholder="Colle ta sauvegarde ici">
+                    <button type="button" class="btn btn--rose" ng-click="appCtrl.load()" ng-disabled="!appCtrl.loadData.length">Charger</button>
                 </div>
-                <div class="modal-body">
-                    <p>Cet outil permet de faciliter la gestion de la quête du Dofus Ocre ; <b>L'Éternelle Moisson</b>.</p>
-                    <p>Pour ajouter ou supprimer un gardien ou archimonstre, il suffit de cliquer sur « + » ou « - » sur sa ligne.<br />
-                        La sauvegarde se fait automatiquement et il n'y a pas besoin de compte.<br />
-                        Les données sont enregistrées localement dans le navigateur. Vous pouvez donc fermer la page et revenir plus tard.</p>
-                    <p>Si vous changez de navigateur vous pouvez exporter la sauvegarde pour la charger plus tard.</p>
-                    <p>L'outil supporte le fait de compléter plusieurs chasses en simultané. Il suffit de lui indiquer combien il y en a. <br />
-                        Vous pouvez en rajouter en cours de route.</p>
-                    <p>Reconnaître les différents types de cibles d'un seul coup d'œil : </p>
-                        <ul>
-                            <li><i class="glyphicon glyphicon-fire ng-scope"></i> Archimonstres</li>
-                            <li><i class="glyphicon glyphicon-star ng-scope"></i> Gardiens de donjon</li>
-                        </ul>
-                    <p>Si vous trouvez un bogue, avez une idée d'amélioration ou si la liste n'est pas à jour,
-                        contribuez sur <a href="https://git.crystalyx.net/camelia-studio/Moisson-Rouge" target="_blank">Gitea</a> en faisant
-                        une suggestion ou en créant un ticket.</p>
-                    <p>Vous pouvez également venir discuter <a href="https://discord.gg/nBuZ9vJ" target="_blank">sur le Discord</a> de <b>Camélia Studio</b>.</p>
+                <p class="field-hint field-hint--warn" ng-show="appCtrl.loadData.length">Attention ! Charger une sauvegarde effacera les données actuelles.</p>
+            </div>
+
+            <div class="danger-zone">
+                <div>
+                    <strong>Zone de danger</strong>
+                    <p>La remise à zéro efface toute ta progression.</p>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal">Fermer</button>
-                </div>
+                <button type="button" class="btn btn--danger" ng-click="appCtrl.resetAll()">Remise à zéro</button>
             </div>
         </div>
-    </div>
+    </dialog>
 
-    <div class="modal fade" id="aboutModal" tabindex="-1" role="dialog" aria-labelledby="aboutModalLabel">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title" id="aboutModalLabel">À Propos</h4>
-                </div>
-                <div class="modal-body">
-                    <p>Ce site est libre et open source sur <a href="https://git.crystalyx.net/camelia-studio/Moisson-Rouge" target="_blank">Gitea</a>
-                        et est écrit en AngularJS.</p>
-                    <p>Les contributions sont les bienvenues.</p>
-                    <p>Le code source est distribué sous licence MIT, vous avez donc le droit de le copier/modifier/distribuer et de l'héberger vous même si vous préférez.</p>
-                    <p>Il s'agit d'un <i>Fork</i> du projet de <a href="https://github.com/Mopolo/Eternelle-Moisson" target="_blank">Mopolo</a>.</p>
-                    <p>Ce projet a été repris et amélioré par la branche <a href="https://cila.camelia-studio.org/" target="_blank">CILA</a> de l'association <a href="https://camelia-studio.org/" target="_blank">Camélia Studio</a>, pour le compte de sa branche <a href="https://camelia-studio.org/branches/alt+tab/" target="_blank">Alt Tab</a>.</p>
-                    <p>Vous pouvez venir discuter autour de ce projet <a href="https://discord.gg/nBuZ9vJ" target="_blank">sur le Discord</a> de notre association ; <b>Camélia Studio</b>.</p>
-                    <p>Versions du jeu avec lesquelles l'outil est compatible :</p>
-                        <ul>
-                            <li><i class="glyphicon glyphicon-fire ng-scope"></i> Archimonstres : <b>3.5+</b></li>
-                            <li><i class="glyphicon glyphicon-star ng-scope"></i> Gardiens de donjon : <b>3.5+</b></li>
-                        </ul>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" data-dismiss="modal">Fermer</button>
-                </div>
+    <!-- Aide -->
+    <dialog id="helpModal" class="dialog" aria-labelledby="helpModalLabel">
+        <header class="dialog-head">
+            <div>
+                <p class="eyebrow">Mode d'emploi</p>
+                <h2 id="helpModalLabel">Aide</h2>
             </div>
+            <button type="button" class="icon-btn dialog-close" ng-click="appCtrl.closeDialog($event)" aria-label="Fermer"><svg class="icon"><use href="#i-close"/></svg></button>
+        </header>
+        <div class="dialog-body prose">
+            <p>Cet outil permet de faciliter la gestion de la quête du Dofus Ocre ; <b>L'Éternelle Moisson</b>.</p>
+            <p>Pour ajouter ou supprimer un gardien ou archimonstre, il suffit de cliquer sur « + » ou « − » sur sa ligne.
+                La sauvegarde se fait automatiquement et il n'y a pas besoin de compte.
+                Les données sont enregistrées localement dans le navigateur. Vous pouvez donc fermer la page et revenir plus tard.</p>
+            <p>Si vous changez de navigateur vous pouvez exporter la sauvegarde pour la charger plus tard.</p>
+            <p>L'outil supporte le fait de compléter plusieurs chasses en simultané. Il suffit de lui indiquer combien il y en a.
+                Vous pouvez en rajouter en cours de route.</p>
+            <p>Reconnaître les différents types de cibles d'un seul coup d'œil :</p>
+            <ul class="legend">
+                <li><span class="type-dot type-dot--archi"><svg class="icon"><use href="#i-flame"/></svg></span> Archimonstres</li>
+                <li><span class="type-dot type-dot--boss"><svg class="icon"><use href="#i-crown"/></svg></span> Gardiens de donjon</li>
+            </ul>
+            <p>Si vous trouvez un bogue, avez une idée d'amélioration ou si la liste n'est pas à jour,
+                contribuez sur <a href="https://git.crystalyx.net/camelia-studio/Moisson-Rouge" target="_blank" rel="noopener">Gitea</a> en faisant
+                une suggestion ou en créant un ticket.</p>
+            <p>Vous pouvez également venir discuter <a href="https://discord.gg/nBuZ9vJ" target="_blank" rel="noopener">sur le Discord</a> de <b>Camélia Studio</b>.</p>
         </div>
-    </div>
+    </dialog>
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <!-- À propos -->
+    <dialog id="aboutModal" class="dialog" aria-labelledby="aboutModalLabel">
+        <header class="dialog-head">
+            <div>
+                <p class="eyebrow">Camélia Studio</p>
+                <h2 id="aboutModalLabel">À propos</h2>
+            </div>
+            <button type="button" class="icon-btn dialog-close" ng-click="appCtrl.closeDialog($event)" aria-label="Fermer"><svg class="icon"><use href="#i-close"/></svg></button>
+        </header>
+        <div class="dialog-body prose">
+            <p>Ce site est libre et open source sur <a href="https://git.crystalyx.net/camelia-studio/Moisson-Rouge" target="_blank" rel="noopener">Gitea</a>
+                et est écrit en AngularJS.</p>
+            <p>Les contributions sont les bienvenues.</p>
+            <p>Le code source est distribué sous licence MIT, vous avez donc le droit de le copier/modifier/distribuer et de l'héberger vous même si vous préférez.</p>
+            <p>Il s'agit d'un <i>Fork</i> du projet de <a href="https://github.com/Mopolo/Eternelle-Moisson" target="_blank" rel="noopener">Mopolo</a>.</p>
+            <p>Ce projet a été repris et amélioré par la branche <a href="https://cila.camelia-studio.org/" target="_blank" rel="noopener">CILA</a> de l'association <a href="https://camelia-studio.org/" target="_blank" rel="noopener">Camélia Studio</a>, pour le compte de sa branche <a href="https://camelia-studio.org/branches/alt+tab/" target="_blank" rel="noopener">Alt Tab</a>.</p>
+            <p>Vous pouvez venir discuter autour de ce projet <a href="https://discord.gg/nBuZ9vJ" target="_blank" rel="noopener">sur le Discord</a> de notre association ; <b>Camélia Studio</b>.</p>
+            <p>Versions du jeu avec lesquelles l'outil est compatible :</p>
+            <ul class="legend">
+                <li><span class="type-dot type-dot--archi"><svg class="icon"><use href="#i-flame"/></svg></span> Archimonstres : <b>3.5+</b></li>
+                <li><span class="type-dot type-dot--boss"><svg class="icon"><use href="#i-crown"/></svg></span> Gardiens de donjon : <b>3.5+</b></li>
+            </ul>
+        </div>
+    </dialog>
+
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.9/angular.min.js"></script>
     <script src="https://cdn.jsdelivr.net/angular.locker/2.0.4/angular-locker.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js" integrity="sha384-0mSbJDEHialfmuBBQP6A4Qrprq5OVfW37PRR3j5ELqxss1yVqOtnepnHVP9aJ7xS" crossorigin="anonymous"></script>
-    <script src="app.js" type="text/javascript"></script>
+    <script src="theme.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
