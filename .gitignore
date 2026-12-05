@@ -1,2 +1,6 @@
 .claude/launch.json
 .impeccable/
+
+# Générés : polices téléchargées (npm run fonts) et site construit (npm run build).
+fonts/
+dist/

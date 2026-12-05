@@ -4,6 +4,31 @@
  * DM Sans + Fraunces, navigation vitrée, pastilles et cartes arrondies.
  */
 
+/* ---------- Polices ---------- */
+
+/*
+ * Servies par le site, téléchargées depuis Google Fonts au build (scripts/fonts.mjs) :
+ * fichiers non versionnés, lancer `npm run fonts` en développement.
+ * Polices variables, sous-ensemble latin uniquement.
+ */
+@font-face {
+    font-family: "DM Sans";
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url("../fonts/dm-sans-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Fraunces";
+    font-style: normal;
+    font-weight: 600 800;
+    font-display: swap;
+    src: url("../fonts/fraunces-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ---------- Jetons ---------- */
 
 :root {
@@ -12,6 +37,8 @@
     --ink: #241813;
     --muted: #66544c;
     --rose: #c41649;
+    /* Rose pour le texte : contraste AA (4,5:1) sur les fonds de la page et des cartes. */
+    --rose-text: var(--rose);
     --pink: #e97896;
     --blush: #f5ded6;
     --gold: #b7862a;
@@ -45,6 +72,8 @@
     --ink: #efe8e3;
     --muted: #b0a49d;
     --rose: #ea3d68;
+    /* #ea3d68 n'atteint que 4,16:1 sur --surface : texte un ton plus clair (4,97:1). */
+    --rose-text: #ee5a7f;
     --pink: #f28aa6;
     --blush: #3a2528;
     --gold: #e0b35a;
@@ -84,6 +113,8 @@
 html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: calc(var(--nav-h) + 5rem);
+    /* Place réservée à la barre de défilement : la page ne se décale pas quand la liste s'affiche. */
+    scrollbar-gutter: stable;
 }
 
 body {
@@ -112,7 +143,7 @@ ul {
 }
 
 a {
-    color: var(--rose);
+    color: var(--rose-text);
     font-weight: 700;
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -143,8 +174,8 @@ button:disabled {
     box-shadow: var(--focus-ring);
 }
 
-[ng-cloak],
-.ng-hide:not(.ng-hide-animate) {
+/* Les vues masquent par l'attribut hidden : il doit l'emporter sur les display des composants. */
+[hidden] {
     display: none !important;
 }
 
@@ -187,7 +218,7 @@ button:disabled {
     font-weight: 800;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--rose);
+    color: var(--rose-text);
 }
 
 /* ---------- Navigation ---------- */
@@ -259,7 +290,7 @@ button:disabled {
 
 .icon-btn:hover {
     background: var(--blush);
-    color: var(--rose);
+    color: var(--rose-text);
 }
 
 .icon-btn-label {
@@ -324,6 +355,8 @@ button:disabled {
 
 .page {
     width: min(72rem, 100% - 2rem);
+    /* Le pied de page reste sous la ligne de flottaison le temps que la liste se charge. */
+    min-height: 100vh;
     margin: 0 auto;
     padding-top: calc(var(--nav-h) + 2.5rem);
 }
@@ -346,7 +379,7 @@ button:disabled {
 }
 
 .hero h1 em {
-    color: var(--rose);
+    color: var(--rose-text);
     font-style: normal;
 }
 
@@ -389,7 +422,7 @@ button:disabled {
     border: 0;
     border-radius: 50%;
     background: var(--blush);
-    color: var(--rose);
+    color: var(--rose-text);
     transition: background-color 0.15s, color 0.15s;
 }
 
@@ -511,7 +544,7 @@ button:disabled {
 
 .stat-icon--archi {
     background: var(--blush);
-    color: var(--rose);
+    color: var(--rose-text);
 }
 
 .stat-icon--step {
@@ -600,12 +633,12 @@ button:disabled {
 }
 
 .segmented button:hover {
-    color: var(--rose);
+    color: var(--rose-text);
 }
 
 .segmented button.active {
     background: var(--surface);
-    color: var(--rose);
+    color: var(--rose-text);
     box-shadow: var(--shadow-sm);
 }
 
@@ -781,7 +814,7 @@ button:disabled {
 
 .count-btn:not(:disabled):hover {
     background: var(--blush);
-    color: var(--rose);
+    color: var(--rose-text);
 }
 
 .count-btn--add {
@@ -855,7 +888,7 @@ button:disabled {
 
 .type-dot--archi {
     background: var(--blush);
-    color: var(--rose);
+    color: var(--rose-text);
 }
 
 .type-dot--boss {
@@ -952,7 +985,7 @@ button:disabled {
 }
 
 .group-toggle:hover .group-name {
-    color: var(--rose);
+    color: var(--rose-text);
 }
 
 .group-chevron {
@@ -1080,7 +1113,7 @@ button:disabled {
 .btn--danger {
     border-color: var(--rose);
     background: transparent;
-    color: var(--rose);
+    color: var(--rose-text);
 }
 
 .btn--danger:hover {
@@ -1214,7 +1247,7 @@ button:disabled {
 }
 
 .field-hint--warn {
-    color: var(--rose);
+    color: var(--rose-text);
     font-size: 0.85rem;
     font-weight: 700;
 }
@@ -1272,7 +1305,7 @@ button:disabled {
 }
 
 .danger-zone strong {
-    color: var(--rose);
+    color: var(--rose-text);
 }
 
 .danger-zone p {
