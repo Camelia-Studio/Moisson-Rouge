@@ -8,6 +8,40 @@ Au-delà de vous aider à retrouver votre chemin jusque chez Otomaï (les potion
 
 Le code original peut être retrouvé [ici](https://github.com/Mopolo/Eternelle-Moisson).
 
+## Développement
+
+Le site est en HTML, CSS et JavaScript natif (modules ES), sans framework, sans dépendance et sans étape de build : les fichiers du dépôt sont servis tels quels.
+
+```bash
+python3 -m http.server 8765   # puis http://localhost:8765 (les modules ES ne marchent pas en file://)
+npm test                      # tests, avec le lanceur intégré à Node (22 ou plus)
+```
+
+### Organisation
+
+```
+index.html               structure de la page, gabarits <template> et fenêtres <dialog>
+css/style.css            styles et thèmes clair/sombre
+js/main.js               point d'entrée : charge monsters.json et démarre l'application
+js/app.js                assemble les vues autour du store et les redessine à chaque changement
+js/store.js              état (progression, préférences) et sa persistance dans localStorage
+js/model.js              calculs purs : regroupements, progression, recherche
+js/save.js               formats d'échange purs : sauvegarde texte, export Metamob
+js/dom.js                utilitaires DOM partagés par les vues
+js/dialogs.js            ouverture et fermeture des fenêtres
+js/theme.js              bascule du thème
+js/views/                une classe par zone de l'écran (liste A → Z, zones/étapes, en-tête, barre d'outils, sauvegarde)
+tests/                   tests de model.js, save.js et store.js
+```
+
+Quelques règles pour garder le code simple :
+
+- **Le store est la seule source de vérité.** Les vues ne modifient rien elles-mêmes : elles appellent ses méthodes, et il émet un événement `change` auquel `App` répond en redessinant.
+- **Les calculs restent purs** dans `model.js` et `save.js`, sans DOM ni état, pour être testés directement.
+- **Les vues créent leurs éléments une fois**, puis ne changent que textes, classes et attributs `hidden`. Le texte des données passe toujours par `textContent`, jamais `innerHTML`.
+- **Le HTML désigne au code les éléments utiles** par `data-ref` (et `data-action` pour les boutons) ; les classes restent réservées au style.
+- **Les clés `locker.*` de localStorage ne doivent pas changer** : ce sont celles de l'ancienne version AngularJS, qui portent la progression des joueurs. Le format de la sauvegarde texte (`id,captures,id,captures…`) non plus.
+
 ## Données
 
 `monsters.json` est généré depuis l'[API DofusDB](https://api.dofusdb.fr) à partir de la quête « L'éternelle moisson » :
