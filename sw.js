@@ -10,8 +10,12 @@
 //
 // tests/pwa.test.mjs vérifie que PRECACHE couvre chaque fichier chargé par la page.
 
-const CACHE = 'moisson-rouge-v1';
-const IMAGES = 'moisson-rouge-images-v1';
+// Le stockage des caches est partagé par tout le domaine (la Roulette à donjons
+// et les autres outils de cila.camelia-studio.org) : on ne touche qu'aux caches
+// portant ce préfixe.
+const PREFIX = 'moisson-rouge-';
+const CACHE = `${PREFIX}v1`;
+const IMAGES = `${PREFIX}images-v1`;
 
 /** Tout ce que la page charge au démarrage, mis en cache dès l'installation. */
 const PRECACHE = [
@@ -58,7 +62,9 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
     event.waitUntil(
         caches.keys()
-            .then((keys) => Promise.all(keys.filter((key) => key !== CACHE && key !== IMAGES).map((key) => caches.delete(key))))
+            .then((keys) => Promise.all(keys
+                .filter((key) => key.startsWith(PREFIX) && key !== CACHE && key !== IMAGES)
+                .map((key) => caches.delete(key))))
             .then(() => self.clients.claim()),
     );
 });
