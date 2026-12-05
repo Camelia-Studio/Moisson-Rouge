@@ -15,12 +15,15 @@ class SoulStones {
     constructor(root) {
         this.#root = root;
         this.#items = new Map(SOUL_STONES.map((stone) => {
+            // Focusable pour que l'infobulle s'ouvre aussi au clavier et au toucher.
             const item = element('span', 'stone');
+            item.tabIndex = 0;
             const icon = element('img', 'stone-icon');
             Object.assign(icon, { src: stone.icon, alt: stone.name, width: 20, height: 20, loading: 'lazy', decoding: 'async' });
-            item.title = `${stone.name} : niveau ${stone.power} max.`;
             const count = element('span', 'stone-count');
-            item.append(icon, count);
+            const tooltip = element('span', 'stone-tip', `${stone.name} · niveau ${stone.power} max.`);
+            tooltip.setAttribute('aria-hidden', 'true');
+            item.append(icon, count, tooltip);
             return [stone, { item, count }];
         }));
         this.#unknown = element('span', 'stone stone--unknown');

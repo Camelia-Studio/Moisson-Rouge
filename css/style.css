@@ -1052,11 +1052,66 @@ button:disabled {
 }
 
 .stone {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
+    border-radius: 0.4rem;
+    cursor: help;
     color: var(--ink);
     font-weight: 800;
+}
+
+.stone:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+.stone-tip {
+    position: absolute;
+    bottom: calc(100% + 0.4rem);
+    left: 50%;
+    z-index: 5;
+    padding: 0.35rem 0.6rem;
+    border-radius: 0.5rem;
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 0.2rem);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.stone:hover .stone-tip,
+.stone:focus-visible .stone-tip,
+.stone:focus .stone-tip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Écran étroit : centrée sur l'icône, l'infobulle déborderait du bloc (coupée par son overflow). */
+@media (max-width: 639px) {
+    .group-stones {
+        position: relative;
+    }
+
+    .stone {
+        position: static;
+    }
+
+    .stone-tip {
+        left: 0;
+        transform: translateY(0.2rem);
+    }
+
+    .stone:hover .stone-tip,
+    .stone:focus-visible .stone-tip,
+    .stone:focus .stone-tip {
+        transform: none;
+    }
 }
 
 .stone-icon {
