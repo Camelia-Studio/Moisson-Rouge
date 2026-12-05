@@ -142,6 +142,12 @@
                 <input type="search" placeholder="Rechercher un monstre…" ng-model="appCtrl.query" autocomplete="off">
             </label>
 
+            <label class="search" ng-if="appCtrl.sorting == 1">
+                <svg class="icon"><use href="#i-search"/></svg>
+                <span class="sr-only">Rechercher une zone</span>
+                <input type="search" placeholder="Rechercher une zone…" ng-model="appCtrl.zoneQuery" autocomplete="off">
+            </label>
+
             <label class="switch" ng-if="appCtrl.sorting == 0">
                 <input type="checkbox" ng-model="appCtrl.displayOwnedMonsters" ng-change="appCtrl.toggleOwnedMonsters()">
                 <span class="switch-track" aria-hidden="true"></span>
@@ -202,7 +208,7 @@
         <!-- Vue par zones -->
         <section ng-if="appCtrl.sorting == 1" class="groups">
             <article class="group" ng-repeat="(zone, monsters) in appCtrl.zones"
-                     ng-hide="(appCtrl.displayFinishedZones && appCtrl.zoneIsComplete(zone)) || !(monsters | filter:appCtrl.matches).length"
+                     ng-hide="!appCtrl.zoneMatches(zone) || (appCtrl.displayFinishedZones && appCtrl.zoneIsComplete(zone)) || !(monsters | filter:appCtrl.matches).length"
                      ng-class="{'is-complete': appCtrl.zoneIsComplete(zone), 'is-collapsed': appCtrl.isCollapsed(zone)}">
                 <header class="group-head">
                     <h2 class="group-title">
@@ -225,6 +231,7 @@
                         ng-include="'monster-row.html'"></li>
                 </ul>
             </article>
+            <p class="empty" ng-if="appCtrl.zones && appCtrl.zoneQuery && !appCtrl.hasZoneMatch()">Aucune zone ne correspond à « {{ appCtrl.zoneQuery }} ».</p>
         </section>
 
         <!-- Vue par étapes -->
