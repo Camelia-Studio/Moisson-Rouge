@@ -11,7 +11,9 @@ jobs:
     steps:
       - run: apk add --no-cache git nodejs
       - uses: actions/checkout@v3
-      - run: lftp -c "set cmd:fail-exit yes; set ftp:ssl-allow no;set dns:order \"inet inet6\"; open -u $USERNAME,$PASSWORD $HOST; cd cila.camelia-studio.org/moisson-rouge; mirror -Rpnevvv --parallel=10 --exclude .git/ --exclude-glob tests/ --exclude-glob package.json"
+      # Seuls les fichiers du site, plus les polices téléchargées, partent sur le FTP (voir scripts/build.mjs).
+      - run: node scripts/build.mjs dist/moisson-rouge
+      - run: lftp -c "set cmd:fail-exit yes; set ftp:ssl-allow no;set dns:order \"inet inet6\"; open -u $USERNAME,$PASSWORD $HOST; cd cila.camelia-studio.org/moisson-rouge; lcd dist/moisson-rouge; mirror -Rpnevvv --parallel=10"
     env:
       USERNAME: ${{ secrets.USERNAME }}
       PASSWORD: ${{ secrets.PASSWORD }}
