@@ -142,6 +142,93 @@
             vm.saveData = locker.get('save');
         };
 
+        // ---------- Import Metamob ----------
+        vm.metamob = { quests: [], selected: null, error: '', result: '' };
+
+        vm.metamobQuestLabel = function (quest) {
+            return [quest.server, quest.character_name].filter(Boolean).join(' · ') +
+                ' — étape ' + quest.current_step + ', ' + quest.parallel_quests +
+                (quest.parallel_quests > 1 ? ' quêtes' : ' quête');
+        };
+
+        function readMetamobFile(file) {
+            vm.metamob.quests = [];
+            vm.metamob.selected = null;
+            vm.metamob.error = '';
+            vm.metamob.result = '';
+            if (!file) return;
+
+            var reader = new FileReader();
+            reader.onload = function () {
+                $timeout(function () {
+                    try {
+                        var data = JSON.parse(reader.result);
+                        var quests = (data.quests || []).filter(function (quest) {
+                            return quest.quest_type && quest.quest_type.slug === 'ocre' && Array.isArray(quest.monsters);
+                        });
+                        if (!quests.length) {
+                            vm.metamob.error = 'Aucune quête du Dofus Ocre trouvée dans ce fichier.';
+                            return;
+                        }
+                        vm.metamob.quests = quests;
+                        vm.metamob.selected = quests[0];
+                    } catch (e) {
+                        vm.metamob.error = 'Ce fichier n\'est pas un export Metamob valide.';
+                    }
+                });
+            };
+            reader.onerror = function () {
+                $timeout(function () { vm.metamob.error = 'Impossible de lire le fichier.'; });
+            };
+            reader.readAsText(file);
+        }
+
+        var metamobInput = document.getElementById('metamobFile');
+        if (metamobInput) {
+            metamobInput.addEventListener('change', function () {
+                readMetamobFile(metamobInput.files[0]);
+            });
+        }
+
+        vm.importMetamob = function () {
+            var quest = vm.metamob.selected;
+            if (!quest || !vm.monsters) return;
+
+            // Index des quantités Metamob par nom normalisé (toutes langues).
+            var quantities = {};
+            quest.monsters.forEach(function (monster) {
+                angular.forEach(monster.name, function (name) {
+                    quantities[normalize(name)] = Math.max(0, +monster.quantity || 0);
+                });
+            });
+
+            // Metamob remet à 0 les monstres des étapes déjà validées :
+            // tout ce qui précède l'étape en cours est donc considéré comme complet.
+            var parallel = Math.max(1, +quest.parallel_quests || 1);
+            var currentStep = +quest.current_step || 1;
+
+            var matched = 0;
+            vm.monsters.forEach(function (monster) {
+                var key = normalize(monster.name);
+                var owned = quantities.hasOwnProperty(key) ? quantities[key] : 0;
+                if (quantities.hasOwnProperty(key)) matched++;
+                if (monster.step < currentStep) owned = Math.max(owned, parallel);
+                monster.owned = owned;
+            });
+
+            vm.saveData = vm.monsters.map(function (monster) { return [monster.id, monster.owned]; });
+            locker.put('save', vm.saveData);
+
+            vm.simultaneous = parallel;
+            vm.saveSimultaneous();
+
+            vm.metamob.result = matched + ' monstres importés sur ' + vm.monsters.length +
+                (currentStep > 1 ? ', étapes 1 à ' + (currentStep - 1) + ' marquées comme terminées.' : '.');
+            vm.metamob.quests = [];
+            vm.metamob.selected = null;
+            if (metamobInput) metamobInput.value = '';
+        };
+
         vm.toggleZone = function(zone) {
             var newVal = true;
 
