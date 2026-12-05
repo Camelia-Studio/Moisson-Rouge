@@ -37,6 +37,8 @@
     --ink: #241813;
     --muted: #66544c;
     --rose: #c41649;
+    /* Rose pour le texte : contraste AA (4,5:1) sur les fonds de la page et des cartes. */
+    --rose-text: var(--rose);
     --pink: #e97896;
     --blush: #f5ded6;
     --gold: #b7862a;
@@ -70,6 +72,8 @@
     --ink: #efe8e3;
     --muted: #b0a49d;
     --rose: #ea3d68;
+    /* #ea3d68 n'atteint que 4,16:1 sur --surface : texte un ton plus clair (4,97:1). */
+    --rose-text: #ee5a7f;
     --pink: #f28aa6;
     --blush: #3a2528;
     --gold: #e0b35a;
@@ -139,7 +143,7 @@ ul {
 }
 
 a {
-    color: var(--rose);
+    color: var(--rose-text);
     font-weight: 700;
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -214,7 +218,7 @@ button:disabled {
     font-weight: 800;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--rose);
+    color: var(--rose-text);
 }
 
 /* ---------- Navigation ---------- */
@@ -286,7 +290,7 @@ button:disabled {
 
 .icon-btn:hover {
     background: var(--blush);
-    color: var(--rose);
+    color: var(--rose-text);
 }
 
 .icon-btn-label {
@@ -375,7 +379,7 @@ button:disabled {
 }
 
 .hero h1 em {
-    color: var(--rose);
+    color: var(--rose-text);
     font-style: normal;
 }
 
@@ -418,7 +422,7 @@ button:disabled {
     border: 0;
     border-radius: 50%;
     background: var(--blush);
-    color: var(--rose);
+    color: var(--rose-text);
     transition: background-color 0.15s, color 0.15s;
 }
 
@@ -540,7 +544,7 @@ button:disabled {
 
 .stat-icon--archi {
     background: var(--blush);
-    color: var(--rose);
+    color: var(--rose-text);
 }
 
 .stat-icon--step {
@@ -629,12 +633,12 @@ button:disabled {
 }
 
 .segmented button:hover {
-    color: var(--rose);
+    color: var(--rose-text);
 }
 
 .segmented button.active {
     background: var(--surface);
-    color: var(--rose);
+    color: var(--rose-text);
     box-shadow: var(--shadow-sm);
 }
 
@@ -810,7 +814,7 @@ button:disabled {
 
 .count-btn:not(:disabled):hover {
     background: var(--blush);
-    color: var(--rose);
+    color: var(--rose-text);
 }
 
 .count-btn--add {
@@ -884,7 +888,7 @@ button:disabled {
 
 .type-dot--archi {
     background: var(--blush);
-    color: var(--rose);
+    color: var(--rose-text);
 }
 
 .type-dot--boss {
@@ -981,7 +985,7 @@ button:disabled {
 }
 
 .group-toggle:hover .group-name {
-    color: var(--rose);
+    color: var(--rose-text);
 }
 
 .group-chevron {
@@ -1109,7 +1113,7 @@ button:disabled {
 .btn--danger {
     border-color: var(--rose);
     background: transparent;
-    color: var(--rose);
+    color: var(--rose-text);
 }
 
 .btn--danger:hover {
@@ -1243,7 +1247,7 @@ button:disabled {
 }
 
 .field-hint--warn {
-    color: var(--rose);
+    color: var(--rose-text);
     font-size: 0.85rem;
     font-weight: 700;
 }
@@ -1301,7 +1305,7 @@ button:disabled {
 }
 
 .danger-zone strong {
-    color: var(--rose);
+    color: var(--rose-text);
 }
 
 .danger-zone p {
