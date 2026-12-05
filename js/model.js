@@ -99,22 +99,45 @@ export function summarize(monsters, progress, simultaneous) {
 }
 
 /**
+ * Pierres d'âme du jeu, de la plus faible à la plus forte. Une pierre capture
+ * un monstre dont le niveau ne dépasse pas sa puissance. Icônes servies par DofusDB.
+ */
+export const SOUL_STONES = [
+    { id: 'petite', name: "Petite pierre d'âme", power: 50, icon: 'https://api.dofusdb.fr/img/items/83019.png' },
+    { id: 'moyenne', name: "Moyenne pierre d'âme", power: 100, icon: 'https://api.dofusdb.fr/img/items/83020.png' },
+    { id: 'grande', name: "Grande pierre d'âme", power: 150, icon: 'https://api.dofusdb.fr/img/items/83021.png' },
+    { id: 'enorme', name: "Énorme pierre d'âme", power: 190, icon: 'https://api.dofusdb.fr/img/items/83022.png' },
+    { id: 'gigantesque', name: "Gigantesque pierre d'âme", power: 1000, icon: 'https://api.dofusdb.fr/img/items/83023.png' },
+];
+
+/** La plus petite pierre capable de capturer un monstre de ce niveau, ou null si le niveau est inconnu. */
+export function soulStoneFor(level) {
+    if (!Number.isFinite(level)) return null;
+    return SOUL_STONES.find((stone) => level <= stone.power) ?? SOUL_STONES.at(-1);
+}
+
+/**
  * Pierres d'âme encore nécessaires pour un ensemble de monstres : une par
- * capture manquante, d'une puissance au moins égale au niveau du plus fort
- * monstre restant (`level` vaut null si aucun niveau n'est connu).
+ * capture manquante, de la plus petite puissance suffisante pour ce monstre.
+ * `unknown` compte les captures de monstres dont le niveau n'est pas connu.
  *
- * @returns {{ count: number, level: number | null }}
+ * @returns {{ total: number, stones: { stone: object, count: number }[], unknown: number }}
  */
 export function soulStonesNeeded(monsters, progress, simultaneous) {
-    let count = 0;
-    let level = null;
+    const counts = new Map();
+    let total = 0;
+    let unknown = 0;
     for (const monster of monsters) {
         const missing = simultaneous - Math.min(countOf(progress, monster), simultaneous);
         if (missing <= 0) continue;
-        count += missing;
-        if (Number.isFinite(monster.level)) level = Math.max(level ?? 0, monster.level);
+        total += missing;
+        const stone = soulStoneFor(monster.level);
+        if (stone) counts.set(stone, (counts.get(stone) ?? 0) + missing);
+        else unknown += missing;
     }
-    return { count, level };
+
+    const stones = SOUL_STONES.filter((stone) => counts.has(stone)).map((stone) => ({ stone, count: counts.get(stone) }));
+    return { total, stones, unknown };
 }
 
 /** Nombre d'étapes terminées sur le total, et le pourcentage correspondant. */

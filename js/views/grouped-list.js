@@ -1,16 +1,47 @@
 import { cloneTemplate, element, onAction, refs } from '../dom.js';
-import { matches, soulStonesNeeded, summarize } from '../model.js';
+import { SOUL_STONES, matches, soulStonesNeeded, summarize } from '../model.js';
 import { MonsterRow, bindRowActions } from './monster-row.js';
 
-/** « 12 pierres d'âme · niveau 120 min. », masqué quand le groupe est terminé. */
-function renderStones(target, { count, level }) {
-    target.hidden = count === 0;
-    if (!count) return;
-    const stones = `${count} pierre${count > 1 ? 's' : ''} d'âme`;
-    target.replaceChildren(
-        element('b', '', stones),
-        level === null ? '' : ` · niveau ${level} min.`,
-    );
+/**
+ * Ligne « Pierres d'âme pour cette liste » d'un groupe : une pastille icône +
+ * nombre par pierre, créées une fois puis mises à jour. Les pierres inutiles
+ * sont masquées, et la ligne entière quand le groupe est terminé.
+ */
+class SoulStones {
+    #root;
+    #items;
+    #unknown;
+
+    constructor(root) {
+        this.#root = root;
+        this.#items = new Map(SOUL_STONES.map((stone) => {
+            const item = element('span', 'stone');
+            const icon = element('img', 'stone-icon');
+            Object.assign(icon, { src: stone.icon, alt: stone.name, width: 20, height: 20, loading: 'lazy', decoding: 'async' });
+            item.title = `${stone.name} : niveau ${stone.power} max.`;
+            const count = element('span', 'stone-count');
+            item.append(icon, count);
+            return [stone, { item, count }];
+        }));
+        this.#unknown = element('span', 'stone stone--unknown');
+        this.#unknown.title = 'Monstres dont le niveau est inconnu';
+        root.replaceChildren(
+            element('span', 'stones-label', "Pierres d'âme pour cette liste"),
+            ...[...this.#items.values()].map(({ item }) => item),
+            this.#unknown,
+        );
+    }
+
+    update({ total, stones, unknown }) {
+        this.#root.hidden = total === 0;
+        const counts = new Map(stones.map(({ stone, count }) => [stone, count]));
+        for (const [stone, { item, count }] of this.#items) {
+            item.hidden = !counts.has(stone);
+            count.textContent = counts.get(stone) ?? '';
+        }
+        this.#unknown.hidden = unknown === 0;
+        this.#unknown.textContent = `${unknown} de niveau inconnu`;
+    }
 }
 
 /**
@@ -42,6 +73,7 @@ class Group {
         this.refs = refs(this.element, 'toggle', 'name', 'count', 'percent', 'stones', 'bar', 'fill', 'list');
         this.rows = monsters.map((monster) => new MonsterRow(monster, { showStep: grouping.showStep }));
 
+        this.stones = new SoulStones(this.refs.stones);
         grouping.renderName(this.refs.name, key);
         this.refs.list.append(...this.rows.map((row) => row.element));
     }
@@ -110,7 +142,7 @@ export class GroupedList {
             group.refs.toggle.setAttribute('aria-expanded', String(!collapsed));
             group.refs.count.textContent = `${summary.owned}/${summary.total}`;
             group.refs.percent.textContent = `${summary.percent} %`;
-            renderStones(group.refs.stones, soulStonesNeeded(group.monsters, progress, simultaneous));
+            group.stones.update(soulStonesNeeded(group.monsters, progress, simultaneous));
             group.refs.bar.style.width = `${summary.percent}%`;
             group.refs.fill.textContent = summary.complete ? 'Tout décocher' : 'Tout cocher';
         }

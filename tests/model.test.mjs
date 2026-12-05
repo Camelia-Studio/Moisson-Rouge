@@ -8,6 +8,7 @@ import {
     monsterStatus,
     normalize,
     sortByName,
+    soulStoneFor,
     soulStonesNeeded,
     summarize,
     summarizeSteps,
@@ -100,21 +101,34 @@ describe('soulStonesNeeded', () => {
     const leveled = [
         { id: 1, name: 'A', level: 40 },
         { id: 2, name: 'B', level: 120 },
-        { id: 3, name: 'C' },
+        { id: 3, name: 'C', level: 50 },
+        { id: 4, name: 'D' },
     ];
+    const summary = (result) => ({
+        ...result,
+        stones: result.stones.map(({ stone, count }) => [stone.id, count]),
+    });
 
-    it('compte une pierre par capture manquante, au niveau du plus fort restant', () => {
-        const progress = new Map([[1, 1], [2, 2]]);
-        assert.deepEqual(soulStonesNeeded(leveled, progress, 2), { count: 3, level: 40 });
+    it('choisit la plus petite pierre assez puissante', () => {
+        assert.equal(soulStoneFor(50).id, 'petite');
+        assert.equal(soulStoneFor(51).id, 'moyenne');
+        assert.equal(soulStoneFor(190).id, 'enorme');
+        assert.equal(soulStoneFor(200).id, 'gigantesque');
+        assert.equal(soulStoneFor(undefined), null);
+    });
+
+    it('compte une pierre par capture manquante, rangées de la plus faible à la plus forte', () => {
+        const progress = new Map([[1, 1], [2, 1]]);
+        assert.deepEqual(summary(soulStonesNeeded(leveled, progress, 2)), {
+            total: 6,
+            stones: [['petite', 3], ['grande', 1]],
+            unknown: 2,
+        });
     });
 
     it('ne demande rien quand tout est capturé', () => {
-        const progress = new Map([[1, 1], [2, 3], [3, 1]]);
-        assert.deepEqual(soulStonesNeeded(leveled, progress, 1), { count: 0, level: null });
-    });
-
-    it('n\'invente pas de niveau quand il est inconnu', () => {
-        assert.deepEqual(soulStonesNeeded([leveled[2]], new Map(), 1), { count: 1, level: null });
+        const progress = new Map([[1, 1], [2, 3], [3, 1], [4, 1]]);
+        assert.deepEqual(summary(soulStonesNeeded(leveled, progress, 1)), { total: 0, stones: [], unknown: 0 });
     });
 });
 

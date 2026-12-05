@@ -1036,6 +1036,10 @@ button:disabled {
 }
 
 .group-stones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
     grid-column: 1 / -1;
     grid-row: 3;
     color: var(--muted);
@@ -1043,9 +1047,27 @@ button:disabled {
     font-variant-numeric: tabular-nums;
 }
 
-.group-stones b {
+.stones-label {
+    margin-right: 0.25rem;
+}
+
+.stone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
     color: var(--ink);
     font-weight: 800;
+}
+
+.stone-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    object-fit: contain;
+}
+
+.stone--unknown {
+    color: var(--muted);
+    font-weight: 700;
 }
 
 .group.is-complete .group-name {
