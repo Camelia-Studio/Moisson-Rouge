@@ -1,0 +1,15 @@
+{
+  "name": "moisson-rouge",
+  "private": true,
+  "description": "Suivi de la quête du Dofus Ocre (L'Éternelle Moisson).",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "import": "node scripts/import-dofusdb.mjs",
+    "import:check": "node scripts/import-dofusdb.mjs --check"
+  }
+}
