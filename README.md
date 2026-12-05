@@ -57,7 +57,7 @@ Quelques règles pour garder le code simple :
 
 ## Données
 
-`monsters.json` est généré depuis l'[API DofusDB](https://api.dofusdb.fr) à partir de la quête « L'éternelle moisson » :
+`monsters.json` est généré depuis l'[API DofusDB](https://api.dofusdb.fr) à partir de la quête « L'éternelle moisson ». Chaque monstre y porte son image (servie par DofusDB) et son niveau maximal, qui sert à répartir par pierre d'âme (petite 50, moyenne 100, grande 150, énorme 190, gigantesque 1000) les captures restantes de chaque étape et zone :
 
 ```bash
 node scripts/import-dofusdb.mjs          # met à jour monsters.json

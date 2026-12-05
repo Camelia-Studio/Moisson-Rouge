@@ -8,6 +8,8 @@ import {
     monsterStatus,
     normalize,
     sortByName,
+    soulStoneFor,
+    soulStonesNeeded,
     summarize,
     summarizeSteps,
     trackedMonsters,
@@ -92,6 +94,41 @@ describe('summarize', () => {
 
     it('un ensemble vide n\'est ni complet ni divisé par zéro', () => {
         assert.deepEqual(summarize([], new Map(), 1), { owned: 0, total: 0, percent: 0, complete: false });
+    });
+});
+
+describe('soulStonesNeeded', () => {
+    const leveled = [
+        { id: 1, name: 'A', level: 40 },
+        { id: 2, name: 'B', level: 120 },
+        { id: 3, name: 'C', level: 50 },
+        { id: 4, name: 'D' },
+    ];
+    const summary = (result) => ({
+        ...result,
+        stones: result.stones.map(({ stone, count }) => [stone.id, count]),
+    });
+
+    it('choisit la plus petite pierre assez puissante', () => {
+        assert.equal(soulStoneFor(50).id, 'petite');
+        assert.equal(soulStoneFor(51).id, 'moyenne');
+        assert.equal(soulStoneFor(190).id, 'enorme');
+        assert.equal(soulStoneFor(200).id, 'gigantesque');
+        assert.equal(soulStoneFor(undefined), null);
+    });
+
+    it('compte une pierre par capture manquante, rangées de la plus faible à la plus forte', () => {
+        const progress = new Map([[1, 1], [2, 1]]);
+        assert.deepEqual(summary(soulStonesNeeded(leveled, progress, 2)), {
+            total: 6,
+            stones: [['petite', 3], ['grande', 1]],
+            unknown: 2,
+        });
+    });
+
+    it('ne demande rien quand tout est capturé', () => {
+        const progress = new Map([[1, 1], [2, 3], [3, 1], [4, 1]]);
+        assert.deepEqual(summary(soulStonesNeeded(leveled, progress, 1)), { total: 0, stones: [], unknown: 0 });
     });
 });
 

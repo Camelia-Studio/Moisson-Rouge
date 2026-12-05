@@ -2,7 +2,7 @@
  * Calculs sur les monstres de la quête, sans état ni accès au DOM.
  *
  * Un monstre vient tel quel de monsters.json :
- *   { id, dofusdbId, name, step, type: 'boss' | 'archi', zones?: string[] }
+ *   { id, dofusdbId, name, step, type: 'boss' | 'archi', level?: number, img?: string, zones?: string[] }
  * La progression est une Map « id du monstre -> nombre de captures ».
  * `simultaneous` est le nombre de quêtes menées en parallèle : un monstre est
  * complet quand il a été capturé autant de fois.
@@ -96,6 +96,48 @@ export function summarize(monsters, progress, simultaneous) {
         percent: total === 0 ? 0 : Math.ceil((owned * 100) / total),
         complete: total > 0 && owned === total,
     };
+}
+
+/**
+ * Pierres d'âme du jeu, de la plus faible à la plus forte. Une pierre capture
+ * un monstre dont le niveau ne dépasse pas sa puissance. Icônes servies par DofusDB.
+ */
+export const SOUL_STONES = [
+    { id: 'petite', name: "Petite pierre d'âme", power: 50, icon: 'https://api.dofusdb.fr/img/items/83019.png' },
+    { id: 'moyenne', name: "Moyenne pierre d'âme", power: 100, icon: 'https://api.dofusdb.fr/img/items/83020.png' },
+    { id: 'grande', name: "Grande pierre d'âme", power: 150, icon: 'https://api.dofusdb.fr/img/items/83021.png' },
+    { id: 'enorme', name: "Énorme pierre d'âme", power: 190, icon: 'https://api.dofusdb.fr/img/items/83022.png' },
+    { id: 'gigantesque', name: "Gigantesque pierre d'âme", power: 1000, icon: 'https://api.dofusdb.fr/img/items/83023.png' },
+];
+
+/** La plus petite pierre capable de capturer un monstre de ce niveau, ou null si le niveau est inconnu. */
+export function soulStoneFor(level) {
+    if (!Number.isFinite(level)) return null;
+    return SOUL_STONES.find((stone) => level <= stone.power) ?? SOUL_STONES.at(-1);
+}
+
+/**
+ * Pierres d'âme encore nécessaires pour un ensemble de monstres : une par
+ * capture manquante, de la plus petite puissance suffisante pour ce monstre.
+ * `unknown` compte les captures de monstres dont le niveau n'est pas connu.
+ *
+ * @returns {{ total: number, stones: { stone: object, count: number }[], unknown: number }}
+ */
+export function soulStonesNeeded(monsters, progress, simultaneous) {
+    const counts = new Map();
+    let total = 0;
+    let unknown = 0;
+    for (const monster of monsters) {
+        const missing = simultaneous - Math.min(countOf(progress, monster), simultaneous);
+        if (missing <= 0) continue;
+        total += missing;
+        const stone = soulStoneFor(monster.level);
+        if (stone) counts.set(stone, (counts.get(stone) ?? 0) + missing);
+        else unknown += missing;
+    }
+
+    const stones = SOUL_STONES.filter((stone) => counts.has(stone)).map((stone) => ({ stone, count: counts.get(stone) }));
+    return { total, stones, unknown };
 }
 
 /** Nombre d'étapes terminées sur le total, et le pourcentage correspondant. */
