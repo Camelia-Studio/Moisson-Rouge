@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Moisson Rouge · Suivi de l'Éternelle Moisson",
+  "short_name": "Moisson Rouge",
+  "description": "Suis tes captures de gardiens de donjon et d'archimonstres pour la quête du Dofus Ocre (L'Éternelle Moisson).",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf3ea",
+  "theme_color": "#fbf3ea",
+  "categories": ["games", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
