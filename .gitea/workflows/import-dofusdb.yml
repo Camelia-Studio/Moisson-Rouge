@@ -24,7 +24,9 @@ jobs:
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
           API: ${{ github.server_url }}/api/v1/repos/${{ github.repository }}
-          BASE: ${{ github.event.repository.default_branch }}
+          # Branche sur laquelle le workflow tourne : master en planifié,
+          # n'importe quelle branche en lancement manuel (utile pour tester).
+          BASE: ${{ github.ref_name }}
         run: |
           if git diff --quiet -- monsters.json; then
             echo "monsters.json est déjà à jour."
