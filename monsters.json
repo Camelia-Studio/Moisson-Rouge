@@ -1,483 +1,483 @@
 [
   {
     "id": 251,
-    "dofusdbId": 928,
+    "monsterId": 928,
     "name": "Mob l'Éponge",
     "step": 1,
     "type": "boss",
     "level": 20,
-    "img": "https://api.dofusdb.fr/img/monsters/513.png"
+    "img": "img/monsters/513.png"
   },
   {
     "id": 182,
-    "dofusdbId": 147,
+    "monsterId": 147,
     "name": "Bouftou Royal",
     "step": 1,
     "type": "boss",
     "level": 30,
-    "img": "https://api.dofusdb.fr/img/monsters/74.png"
+    "img": "img/monsters/74.png"
   },
   {
     "id": 300,
-    "dofusdbId": 799,
+    "monsterId": 799,
     "name": "Tournesol Affamé",
     "step": 1,
     "type": "boss",
     "level": 20,
-    "img": "https://api.dofusdb.fr/img/monsters/445.png"
+    "img": "img/monsters/445.png"
   },
   {
     "id": 226,
-    "dofusdbId": 58,
+    "monsterId": 58,
     "name": "Gelée Royale Bleuet",
     "step": 1,
     "type": "boss",
     "level": 60,
-    "img": "https://api.dofusdb.fr/img/monsters/20.png"
+    "img": "img/monsters/20.png"
   },
   {
     "id": 288,
-    "dofusdbId": 457,
+    "monsterId": 457,
     "name": "Shin Larve",
     "step": 1,
     "type": "boss",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/248.png"
+    "img": "img/monsters/248.png"
   },
   {
     "id": 272,
-    "dofusdbId": 7197,
+    "monsterId": 7197,
     "name": "Rakoopeur",
     "step": 1,
     "type": "boss",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/2319.png"
+    "img": "img/monsters/2319.png"
   },
   {
     "id": 286,
-    "dofusdbId": 797,
+    "monsterId": 797,
     "name": "Scarabosse Doré",
     "step": 1,
     "type": "boss",
     "level": 40,
-    "img": "https://api.dofusdb.fr/img/monsters/443.png"
+    "img": "img/monsters/443.png"
   },
   {
     "id": 186,
-    "dofusdbId": 792,
+    "monsterId": 792,
     "name": "Bworkette",
     "step": 1,
     "type": "boss",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/265.png"
+    "img": "img/monsters/265.png"
   },
   {
     "id": 215,
-    "dofusdbId": 113,
+    "monsterId": 113,
     "name": "Dragon Cochon",
     "step": 1,
     "type": "boss",
     "level": 100,
-    "img": "https://api.dofusdb.fr/img/monsters/60.png"
+    "img": "img/monsters/60.png"
   },
   {
     "id": 204,
-    "dofusdbId": 4860,
+    "monsterId": 4860,
     "name": "Choudini",
     "step": 1,
     "type": "boss",
     "level": 90,
-    "img": "https://api.dofusdb.fr/img/monsters/1585.png"
+    "img": "img/monsters/1585.png"
   },
   {
     "id": 276,
-    "dofusdbId": 3996,
+    "monsterId": 3996,
     "name": "Reine Nyée",
     "step": 1,
     "type": "boss",
     "level": 90,
-    "img": "https://api.dofusdb.fr/img/monsters/1267.png"
+    "img": "img/monsters/1267.png"
   },
   {
     "id": 228,
-    "dofusdbId": 85,
+    "monsterId": 85,
     "name": "Gelée Royale Menthe",
     "step": 1,
     "type": "boss",
     "level": 60,
-    "img": "https://api.dofusdb.fr/img/monsters/38.png"
+    "img": "img/monsters/38.png"
   },
   {
     "id": 298,
-    "dofusdbId": 382,
+    "monsterId": 382,
     "name": "Tofu Royal",
     "step": 1,
     "type": "boss",
     "level": 120,
-    "img": "https://api.dofusdb.fr/img/monsters/204.png"
+    "img": "img/monsters/204.png"
   },
   {
     "id": 165,
-    "dofusdbId": 1184,
+    "monsterId": 1184,
     "name": "Blop Coco Royal",
     "step": 1,
     "type": "boss",
     "level": 60,
-    "img": "https://api.dofusdb.fr/img/monsters/645.png"
+    "img": "img/monsters/645.png"
   },
   {
     "id": 166,
-    "dofusdbId": 1185,
+    "monsterId": 1185,
     "name": "Blop Griotte Royal",
     "step": 1,
     "type": "boss",
     "level": 60,
-    "img": "https://api.dofusdb.fr/img/monsters/646.png"
+    "img": "img/monsters/646.png"
   },
   {
     "id": 167,
-    "dofusdbId": 1186,
+    "monsterId": 1186,
     "name": "Blop Indigo Royal",
     "step": 1,
     "type": "boss",
     "level": 60,
-    "img": "https://api.dofusdb.fr/img/monsters/647.png"
+    "img": "img/monsters/647.png"
   },
   {
     "id": 168,
-    "dofusdbId": 1187,
+    "monsterId": 1187,
     "name": "Blop Reinette Royal",
     "step": 1,
     "type": "boss",
     "level": 60,
-    "img": "https://api.dofusdb.fr/img/monsters/648.png"
+    "img": "img/monsters/648.png"
   },
   {
     "id": 275,
-    "dofusdbId": 939,
+    "monsterId": 939,
     "name": "Rat Noir",
     "step": 1,
     "type": "boss",
     "level": 150,
-    "img": "https://api.dofusdb.fr/img/monsters/519.png"
+    "img": "img/monsters/519.png"
   },
   {
     "id": 274,
-    "dofusdbId": 940,
+    "monsterId": 940,
     "name": "Rat Blanc",
     "step": 1,
     "type": "boss",
     "level": 150,
-    "img": "https://api.dofusdb.fr/img/monsters/520.png"
+    "img": "img/monsters/520.png"
   },
   {
     "id": 249,
-    "dofusdbId": 121,
+    "monsterId": 121,
     "name": "Minotoror",
     "step": 1,
     "type": "boss",
     "level": 120,
-    "img": "https://api.dofusdb.fr/img/monsters/67.png"
+    "img": "img/monsters/67.png"
   },
   {
     "id": 236,
-    "dofusdbId": 107,
+    "monsterId": 107,
     "name": "Hell Mina",
     "step": 2,
     "type": "boss",
     "level": 150,
-    "img": "https://api.dofusdb.fr/img/monsters/55.png"
+    "img": "img/monsters/55.png"
   },
   {
     "id": 294,
-    "dofusdbId": 6218,
+    "monsterId": 6218,
     "name": "Tanukouï San",
     "step": 2,
     "type": "boss",
     "level": 130,
-    "img": "https://api.dofusdb.fr/img/monsters/2040.png"
+    "img": "img/monsters/2040.png"
   },
   {
     "id": 211,
-    "dofusdbId": 669,
+    "monsterId": 669,
     "name": "Craqueleur Légendaire",
     "step": 2,
     "type": "boss",
     "level": 70,
-    "img": "https://api.dofusdb.fr/img/monsters/183.png"
+    "img": "img/monsters/183.png"
   },
   {
     "id": 213,
-    "dofusdbId": 6326,
+    "monsterId": 6326,
     "name": "Damadrya",
     "step": 2,
     "type": "boss",
     "level": 110,
-    "img": "https://api.dofusdb.fr/img/monsters/2088.png"
+    "img": "img/monsters/2088.png"
   },
   {
     "id": 227,
-    "dofusdbId": 86,
+    "monsterId": 86,
     "name": "Gelée Royale Fraise",
     "step": 2,
     "type": "boss",
     "level": 60,
-    "img": "https://api.dofusdb.fr/img/monsters/39.png"
+    "img": "img/monsters/39.png"
   },
   {
     "id": 243,
-    "dofusdbId": 289,
+    "monsterId": 289,
     "name": "Maître Corbac",
     "step": 2,
     "type": "boss",
     "level": 110,
-    "img": "https://api.dofusdb.fr/img/monsters/177.png"
+    "img": "img/monsters/177.png"
   },
   {
     "id": 169,
-    "dofusdbId": 1188,
+    "monsterId": 1188,
     "name": "Blop Multicolore Royal",
     "step": 2,
     "type": "boss",
     "level": 120,
-    "img": "https://api.dofusdb.fr/img/monsters/649.png"
+    "img": "img/monsters/649.png"
   },
   {
     "id": 207,
-    "dofusdbId": 1027,
+    "monsterId": 1027,
     "name": "Corailleur Magistral",
     "step": 2,
     "type": "boss",
     "level": 200,
-    "img": "https://api.dofusdb.fr/img/monsters/563.png"
+    "img": "img/monsters/563.png"
   },
   {
     "id": 232,
-    "dofusdbId": 1051,
+    "monsterId": 1051,
     "name": "Gourlo le Terrible",
     "step": 2,
     "type": "boss",
     "level": 70,
-    "img": "https://api.dofusdb.fr/img/monsters/575.png"
+    "img": "img/monsters/575.png"
   },
   {
     "id": 248,
-    "dofusdbId": 232,
+    "monsterId": 232,
     "name": "Meulou",
     "step": 2,
     "type": "boss",
     "level": 100,
-    "img": "https://api.dofusdb.fr/img/monsters/128.png"
+    "img": "img/monsters/128.png"
   },
   {
     "id": 310,
-    "dofusdbId": 180,
+    "monsterId": 180,
     "name": "Wa Wabbit",
     "step": 2,
     "type": "boss",
     "level": 200,
-    "img": "https://api.dofusdb.fr/img/monsters/101.png"
+    "img": "img/monsters/101.png"
   },
   {
     "id": 252,
-    "dofusdbId": 226,
+    "monsterId": 226,
     "name": "Moon",
     "step": 2,
     "type": "boss",
     "level": 100,
-    "img": "https://api.dofusdb.fr/img/monsters/123.png"
+    "img": "img/monsters/123.png"
   },
   {
     "id": 239,
-    "dofusdbId": 670,
+    "monsterId": 670,
     "name": "Koulosse",
     "step": 2,
     "type": "boss",
     "level": 100,
-    "img": "https://api.dofusdb.fr/img/monsters/358.png"
+    "img": "img/monsters/358.png"
   },
   {
     "id": 289,
-    "dofusdbId": 780,
+    "monsterId": 780,
     "name": "Skeunk",
     "step": 2,
     "type": "boss",
     "level": 120,
-    "img": "https://api.dofusdb.fr/img/monsters/431.png"
+    "img": "img/monsters/431.png"
   },
   {
     "id": 139,
-    "dofusdbId": 173,
+    "monsterId": 173,
     "name": "Abraknyde Ancestral",
     "step": 2,
     "type": "boss",
     "level": 90,
-    "img": "https://api.dofusdb.fr/img/monsters/97.png"
+    "img": "img/monsters/97.png"
   },
   {
     "id": 235,
-    "dofusdbId": 6212,
+    "monsterId": 6212,
     "name": "Hanshi",
     "step": 2,
     "type": "boss",
     "level": 140,
-    "img": "https://api.dofusdb.fr/img/monsters/2038.png"
+    "img": "img/monsters/2038.png"
   },
   {
     "id": 302,
-    "dofusdbId": 1087,
+    "monsterId": 1087,
     "name": "Tynril Ahuri",
     "step": 2,
     "type": "boss",
     "level": 140,
-    "img": "https://api.dofusdb.fr/img/monsters/596.png"
+    "img": "img/monsters/596.png"
   },
   {
     "id": 303,
-    "dofusdbId": 1072,
+    "monsterId": 1072,
     "name": "Tynril Consterné",
     "step": 2,
     "type": "boss",
     "level": 140,
-    "img": "https://api.dofusdb.fr/img/monsters/596.png"
+    "img": "img/monsters/596.png"
   },
   {
     "id": 304,
-    "dofusdbId": 1085,
+    "monsterId": 1085,
     "name": "Tynril Déconcerté",
     "step": 2,
     "type": "boss",
     "level": 140,
-    "img": "https://api.dofusdb.fr/img/monsters/596.png"
+    "img": "img/monsters/596.png"
   },
   {
     "id": 305,
-    "dofusdbId": 1086,
+    "monsterId": 1086,
     "name": "Tynril Perfide",
     "step": 2,
     "type": "boss",
     "level": 140,
-    "img": "https://api.dofusdb.fr/img/monsters/596.png"
+    "img": "img/monsters/596.png"
   },
   {
     "id": 225,
-    "dofusdbId": 430,
+    "monsterId": 430,
     "name": "Gelée Royale Citron",
     "step": 3,
     "type": "boss",
     "level": 60,
-    "img": "https://api.dofusdb.fr/img/monsters/232.png"
+    "img": "img/monsters/232.png"
   },
   {
     "id": 222,
-    "dofusdbId": 6249,
+    "monsterId": 6249,
     "name": "Founoroshi",
     "step": 3,
     "type": "boss",
     "level": 140,
-    "img": "https://api.dofusdb.fr/img/monsters/2052.png"
+    "img": "img/monsters/2052.png"
   },
   {
     "id": 187,
-    "dofusdbId": 478,
+    "monsterId": 478,
     "name": "Bworker",
     "step": 3,
     "type": "boss",
     "level": 180,
-    "img": "https://api.dofusdb.fr/img/monsters/264.png"
+    "img": "img/monsters/264.png"
   },
   {
     "id": 290,
-    "dofusdbId": 943,
+    "monsterId": 943,
     "name": "Sphincter Cell",
     "step": 3,
     "type": "boss",
     "level": 150,
-    "img": "https://api.dofusdb.fr/img/monsters/523.png"
+    "img": "img/monsters/523.png"
   },
   {
     "id": 250,
-    "dofusdbId": 827,
+    "monsterId": 827,
     "name": "Minotot",
     "step": 3,
     "type": "boss",
     "level": 160,
-    "img": "https://api.dofusdb.fr/img/monsters/459.png"
+    "img": "img/monsters/459.png"
   },
   {
     "id": 287,
-    "dofusdbId": 1071,
+    "monsterId": 1071,
     "name": "Silf le Rasboul Majeur",
     "step": 3,
     "type": "boss",
     "level": 110,
-    "img": "https://api.dofusdb.fr/img/monsters/595.png"
+    "img": "img/monsters/595.png"
   },
   {
     "id": 212,
-    "dofusdbId": 854,
+    "monsterId": 854,
     "name": "Crocabulia",
     "step": 3,
     "type": "boss",
     "level": 120,
-    "img": "https://api.dofusdb.fr/img/monsters/479.png"
+    "img": "img/monsters/479.png"
   },
   {
     "id": 237,
-    "dofusdbId": 3618,
+    "monsterId": 3618,
     "name": "Haute Truche",
     "step": 3,
     "type": "boss",
     "level": 130,
-    "img": "https://api.dofusdb.fr/img/monsters/1096.png"
+    "img": "img/monsters/1096.png"
   },
   {
     "id": 201,
-    "dofusdbId": 257,
+    "monsterId": 257,
     "name": "Chêne Mou",
     "step": 3,
     "type": "boss",
     "level": 140,
-    "img": "https://api.dofusdb.fr/img/monsters/147.png"
+    "img": "img/monsters/147.png"
   },
   {
     "id": 261,
-    "dofusdbId": 1159,
+    "monsterId": 1159,
     "name": "Ougah",
     "step": 3,
     "type": "boss",
     "level": 180,
-    "img": "https://api.dofusdb.fr/img/monsters/640.png"
+    "img": "img/monsters/640.png"
   },
   {
     "id": 238,
-    "dofusdbId": 1045,
+    "monsterId": 1045,
     "name": "Kimbo",
     "step": 3,
     "type": "boss",
     "level": 160,
-    "img": "https://api.dofusdb.fr/img/monsters/569.png"
+    "img": "img/monsters/569.png"
   },
   {
     "id": 351,
-    "dofusdbId": 2354,
+    "monsterId": 2354,
     "name": "Sousourizoto le Collant",
     "step": 4,
     "type": "archi",
     "level": 1,
-    "img": "https://api.dofusdb.fr/img/monsters/71.png",
+    "img": "img/monsters/71.png",
     "zones": [
       "Cryptes du cimetière"
     ]
   },
   {
     "id": 352,
-    "dofusdbId": 2336,
+    "monsterId": 2336,
     "name": "Mosketère le Dévoué",
     "step": 4,
     "type": "archi",
     "level": 20,
-    "img": "https://api.dofusdb.fr/img/monsters/22.png",
+    "img": "img/monsters/22.png",
     "zones": [
       "Campagne d'Amakna",
       "Clairière de Brouce Boulgoure",
@@ -486,12 +486,12 @@
   },
   {
     "id": 353,
-    "dofusdbId": 2310,
+    "monsterId": 2310,
     "name": "Arakule la Revancharde",
     "step": 4,
     "type": "archi",
     "level": 20,
-    "img": "https://api.dofusdb.fr/img/monsters/15.png",
+    "img": "img/monsters/15.png",
     "zones": [
       "Campagne d'Amakna",
       "Milifutaie",
@@ -500,12 +500,12 @@
   },
   {
     "id": 354,
-    "dofusdbId": 2315,
+    "monsterId": 2315,
     "name": "Boudalf le Blanc",
     "step": 4,
     "type": "archi",
     "level": 30,
-    "img": "https://api.dofusdb.fr/img/monsters/73.png",
+    "img": "img/monsters/73.png",
     "zones": [
       "Coin des Bouftous",
       "Tainéla"
@@ -513,12 +513,12 @@
   },
   {
     "id": 355,
-    "dofusdbId": 2316,
+    "monsterId": 2316,
     "name": "Boulgourvil le Lointain",
     "step": 4,
     "type": "archi",
     "level": 30,
-    "img": "https://api.dofusdb.fr/img/monsters/76.png",
+    "img": "img/monsters/76.png",
     "zones": [
       "Coin des Bouftous",
       "Tainéla"
@@ -526,12 +526,12 @@
   },
   {
     "id": 356,
-    "dofusdbId": 2357,
+    "monsterId": 2357,
     "name": "Tofumanchou l'Empereur",
     "step": 4,
     "type": "archi",
     "level": 40,
-    "img": "https://api.dofusdb.fr/img/monsters/58.png",
+    "img": "img/monsters/58.png",
     "zones": [
       "Cimetière",
       "Cryptes du cimetière"
@@ -539,24 +539,24 @@
   },
   {
     "id": 357,
-    "dofusdbId": 2312,
+    "monsterId": 2312,
     "name": "Arachitik la Souffreteuse",
     "step": 4,
     "type": "archi",
     "level": 15,
-    "img": "https://api.dofusdb.fr/img/monsters/261.png",
+    "img": "img/monsters/261.png",
     "zones": [
       "Souterrains d'Astrub"
     ]
   },
   {
     "id": 358,
-    "dofusdbId": 2341,
+    "monsterId": 2341,
     "name": "Pioustone le Problème",
     "step": 4,
     "type": "archi",
     "level": 15,
-    "img": "https://api.dofusdb.fr/img/monsters/275.png",
+    "img": "img/monsters/275.png",
     "zones": [
       "Cité d'Astrub",
       "Cœur immaculé",
@@ -573,12 +573,12 @@
   },
   {
     "id": 359,
-    "dofusdbId": 2342,
+    "monsterId": 2342,
     "name": "Pioulbrineur le Mercenaire",
     "step": 4,
     "type": "archi",
     "level": 15,
-    "img": "https://api.dofusdb.fr/img/monsters/277.png",
+    "img": "img/monsters/277.png",
     "zones": [
       "Cité d'Astrub",
       "Cœur immaculé",
@@ -595,12 +595,12 @@
   },
   {
     "id": 360,
-    "dofusdbId": 2344,
+    "monsterId": 2344,
     "name": "Pioulette la Coquine",
     "step": 4,
     "type": "archi",
     "level": 15,
-    "img": "https://api.dofusdb.fr/img/monsters/273.png",
+    "img": "img/monsters/273.png",
     "zones": [
       "Cité d'Astrub",
       "Cœur immaculé",
@@ -615,12 +615,12 @@
   },
   {
     "id": 361,
-    "dofusdbId": 2345,
+    "monsterId": 2345,
     "name": "Pioukas la Plante",
     "step": 4,
     "type": "archi",
     "level": 15,
-    "img": "https://api.dofusdb.fr/img/monsters/274.png",
+    "img": "img/monsters/274.png",
     "zones": [
       "Cité d'Astrub",
       "Cœur immaculé",
@@ -637,12 +637,12 @@
   },
   {
     "id": 362,
-    "dofusdbId": 2347,
+    "monsterId": 2347,
     "name": "Pioussokrim le Délétère",
     "step": 4,
     "type": "archi",
     "level": 15,
-    "img": "https://api.dofusdb.fr/img/monsters/131.png",
+    "img": "img/monsters/131.png",
     "zones": [
       "Cité d'Astrub",
       "Cœur immaculé",
@@ -659,24 +659,24 @@
   },
   {
     "id": 363,
-    "dofusdbId": 2327,
+    "monsterId": 2327,
     "name": "Craraboss le Féérique",
     "step": 4,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/24.png",
+    "img": "img/monsters/24.png",
     "zones": [
       "Rivage sufokien"
     ]
   },
   {
     "id": 364,
-    "dofusdbId": 2574,
+    "monsterId": 2574,
     "name": "Larvonika l'Instrument",
     "step": 4,
     "type": "archi",
     "level": 20,
-    "img": "https://api.dofusdb.fr/img/monsters/1.png",
+    "img": "img/monsters/1.png",
     "zones": [
       "Côte d'Asse",
       "Port de Madrestam",
@@ -685,12 +685,12 @@
   },
   {
     "id": 365,
-    "dofusdbId": 2343,
+    "monsterId": 2343,
     "name": "Pioufe la Maquillée",
     "step": 4,
     "type": "archi",
     "level": 15,
-    "img": "https://api.dofusdb.fr/img/monsters/276.png",
+    "img": "img/monsters/276.png",
     "zones": [
       "Cité d'Astrub",
       "Cœur immaculé",
@@ -707,36 +707,36 @@
   },
   {
     "id": 366,
-    "dofusdbId": 2355,
+    "monsterId": 2355,
     "name": "Tofuldebeu l'Explosif",
     "step": 4,
     "type": "archi",
     "level": 40,
-    "img": "https://api.dofusdb.fr/img/monsters/9.png",
+    "img": "img/monsters/9.png",
     "zones": [
       "Champ des Ingalsse"
     ]
   },
   {
     "id": 367,
-    "dofusdbId": 2356,
+    "monsterId": 2356,
     "name": "Tofurapin le Pétri",
     "step": 4,
     "type": "archi",
     "level": 15,
-    "img": "https://api.dofusdb.fr/img/monsters/260.png",
+    "img": "img/monsters/260.png",
     "zones": [
       "Souterrains d'Astrub"
     ]
   },
   {
     "id": 368,
-    "dofusdbId": 2323,
+    "monsterId": 2323,
     "name": "Chamchie le Difficile",
     "step": 4,
     "type": "archi",
     "level": 20,
-    "img": "https://api.dofusdb.fr/img/monsters/21.png",
+    "img": "img/monsters/21.png",
     "zones": [
       "Campagne d'Amakna",
       "Forêt d'Amakna",
@@ -745,12 +745,12 @@
   },
   {
     "id": 369,
-    "dofusdbId": 2348,
+    "monsterId": 2348,
     "name": "Pissdane l'Insipide",
     "step": 4,
     "type": "archi",
     "level": 20,
-    "img": "https://api.dofusdb.fr/img/monsters/33.png",
+    "img": "img/monsters/33.png",
     "zones": [
       "Champs d'Astrub",
       "Rives iridescentes"
@@ -758,36 +758,36 @@
   },
   {
     "id": 370,
-    "dofusdbId": 2393,
+    "monsterId": 2393,
     "name": "Araknay la Galopante",
     "step": 4,
     "type": "archi",
     "level": 30,
-    "img": "https://api.dofusdb.fr/img/monsters/145.png",
+    "img": "img/monsters/145.png",
     "zones": [
       "Égouts d'Astrub"
     ]
   },
   {
     "id": 371,
-    "dofusdbId": 2313,
+    "monsterId": 2313,
     "name": "Bandapar l'Exclu",
     "step": 5,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/255.png",
+    "img": "img/monsters/255.png",
     "zones": [
       "Passage vers Brâkmar"
     ]
   },
   {
     "id": 372,
-    "dofusdbId": 2352,
+    "monsterId": 2352,
     "name": "Roz la Magicienne",
     "step": 5,
     "type": "archi",
     "level": 20,
-    "img": "https://api.dofusdb.fr/img/monsters/32.png",
+    "img": "img/monsters/32.png",
     "zones": [
       "Champs d'Astrub",
       "Rives iridescentes"
@@ -795,36 +795,36 @@
   },
   {
     "id": 373,
-    "dofusdbId": 2487,
+    "monsterId": 2487,
     "name": "Gelanal le Huileux",
     "step": 5,
     "type": "archi",
     "level": 62,
-    "img": "https://api.dofusdb.fr/img/monsters/17.png",
+    "img": "img/monsters/17.png",
     "zones": [
       "Péninsule des gelées"
     ]
   },
   {
     "id": 374,
-    "dofusdbId": 2522,
+    "monsterId": 2522,
     "name": "Kwoanneur le Frimeur",
     "step": 5,
     "type": "archi",
     "level": 40,
-    "img": "https://api.dofusdb.fr/img/monsters/80.png",
+    "img": "img/monsters/80.png",
     "zones": [
       "Cimetière"
     ]
   },
   {
     "id": 375,
-    "dofusdbId": 2332,
+    "monsterId": 2332,
     "name": "Larchimaide la Poussée",
     "step": 5,
     "type": "archi",
     "level": 20,
-    "img": "https://api.dofusdb.fr/img/monsters/2.png",
+    "img": "img/monsters/2.png",
     "zones": [
       "Côte d'Asse",
       "Port de Madrestam",
@@ -833,12 +833,12 @@
   },
   {
     "id": 376,
-    "dofusdbId": 2317,
+    "monsterId": 2317,
     "name": "Boufdégou le Refoulant",
     "step": 5,
     "type": "archi",
     "level": 30,
-    "img": "https://api.dofusdb.fr/img/monsters/3.png",
+    "img": "img/monsters/3.png",
     "zones": [
       "Coin des Bouftous",
       "Tainéla"
@@ -846,36 +846,36 @@
   },
   {
     "id": 377,
-    "dofusdbId": 2520,
+    "monsterId": 2520,
     "name": "Kolforthe l'Indécollable",
     "step": 5,
     "type": "archi",
     "level": 70,
-    "img": "https://api.dofusdb.fr/img/monsters/188.png",
+    "img": "img/monsters/188.png",
     "zones": [
       "Désolation de Sidimote"
     ]
   },
   {
     "id": 378,
-    "dofusdbId": 2371,
+    "monsterId": 2371,
     "name": "Geloliaine l'Aérien",
     "step": 5,
     "type": "archi",
     "level": 62,
-    "img": "https://api.dofusdb.fr/img/monsters/18.png",
+    "img": "img/monsters/18.png",
     "zones": [
       "Péninsule des gelées"
     ]
   },
   {
     "id": 379,
-    "dofusdbId": 2331,
+    "monsterId": 2331,
     "name": "Larvapstrè le Subjectif",
     "step": 5,
     "type": "archi",
     "level": 20,
-    "img": "https://api.dofusdb.fr/img/monsters/12.png",
+    "img": "img/monsters/12.png",
     "zones": [
       "Côte d'Asse",
       "Port de Madrestam",
@@ -884,36 +884,36 @@
   },
   {
     "id": 380,
-    "dofusdbId": 2286,
+    "monsterId": 2286,
     "name": "Serpistol l'Illustre",
     "step": 5,
     "type": "archi",
     "level": 60,
-    "img": "https://api.dofusdb.fr/img/monsters/176.png",
+    "img": "img/monsters/176.png",
     "zones": [
       "Champs de Cania"
     ]
   },
   {
     "id": 381,
-    "dofusdbId": 2402,
+    "monsterId": 2402,
     "name": "Tiwa'Missou le Gateux",
     "step": 5,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/27.png",
+    "img": "img/monsters/27.png",
     "zones": [
       "Île de la Cawotte"
     ]
   },
   {
     "id": 382,
-    "dofusdbId": 2318,
+    "monsterId": 2318,
     "name": "Boudur le Raide",
     "step": 5,
     "type": "archi",
     "level": 47,
-    "img": "https://api.dofusdb.fr/img/monsters/79.png",
+    "img": "img/monsters/79.png",
     "zones": [
       "Passage vers Brâkmar",
       "Territoire des Bandits"
@@ -921,36 +921,36 @@
   },
   {
     "id": 383,
-    "dofusdbId": 2293,
+    "monsterId": 2293,
     "name": "Tiwalpé le Dévêtu",
     "step": 5,
     "type": "archi",
     "level": 49,
-    "img": "https://api.dofusdb.fr/img/monsters/48.png",
+    "img": "img/monsters/48.png",
     "zones": [
       "Île de la Cawotte"
     ]
   },
   {
     "id": 384,
-    "dofusdbId": 2294,
+    "monsterId": 2294,
     "name": "Tiwoflan le Lâche",
     "step": 5,
     "type": "archi",
     "level": 48,
-    "img": "https://api.dofusdb.fr/img/monsters/28.png",
+    "img": "img/monsters/28.png",
     "zones": [
       "Île de la Cawotte"
     ]
   },
   {
     "id": 385,
-    "dofusdbId": 2358,
+    "monsterId": 2358,
     "name": "Tour le Vice",
     "step": 5,
     "type": "archi",
     "level": 20,
-    "img": "https://api.dofusdb.fr/img/monsters/14.png",
+    "img": "img/monsters/14.png",
     "zones": [
       "Champs d'Astrub",
       "Rives iridescentes"
@@ -958,24 +958,24 @@
   },
   {
     "id": 386,
-    "dofusdbId": 2314,
+    "monsterId": 2314,
     "name": "Bandson le Tonitruant",
     "step": 5,
     "type": "archi",
     "level": 49,
-    "img": "https://api.dofusdb.fr/img/monsters/661.png",
+    "img": "img/monsters/661.png",
     "zones": [
       "Territoire des Bandits"
     ]
   },
   {
     "id": 387,
-    "dofusdbId": 2494,
+    "monsterId": 2494,
     "name": "Gobstiniais le Têtu",
     "step": 5,
     "type": "archi",
     "level": 40,
-    "img": "https://api.dofusdb.fr/img/monsters/99.png",
+    "img": "img/monsters/99.png",
     "zones": [
       "Campement des Bworks",
       "Campement des Gobelins",
@@ -984,12 +984,12 @@
   },
   {
     "id": 388,
-    "dofusdbId": 2541,
+    "monsterId": 2541,
     "name": "Nodkoku le Trahi",
     "step": 5,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/117.png",
+    "img": "img/monsters/117.png",
     "zones": [
       "Île des naufragés",
       "Plage de la Tortue"
@@ -997,12 +997,12 @@
   },
   {
     "id": 389,
-    "dofusdbId": 2292,
+    "monsterId": 2292,
     "name": "Tikosto le Mousse",
     "step": 5,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/108.png",
+    "img": "img/monsters/108.png",
     "zones": [
       "Île des naufragés",
       "Plage de la Tortue"
@@ -1010,24 +1010,24 @@
   },
   {
     "id": 390,
-    "dofusdbId": 2301,
+    "monsterId": 2301,
     "name": "Trukul le Lent",
     "step": 5,
     "type": "archi",
     "level": 100,
-    "img": "https://api.dofusdb.fr/img/monsters/114.png",
+    "img": "img/monsters/114.png",
     "zones": [
       "Jungle Interdite"
     ]
   },
   {
     "id": 391,
-    "dofusdbId": 2353,
+    "monsterId": 2353,
     "name": "Sangria le Fruité",
     "step": 6,
     "type": "archi",
     "level": 30,
-    "img": "https://api.dofusdb.fr/img/monsters/54.png",
+    "img": "img/monsters/54.png",
     "zones": [
       "Clairière de Brouce Boulgoure",
       "Forêt d'Amakna",
@@ -1036,96 +1036,96 @@
   },
   {
     "id": 392,
-    "dofusdbId": 2427,
+    "monsterId": 2427,
     "name": "Champayr le Disjoncté",
     "step": 6,
     "type": "archi",
     "level": 43,
-    "img": "https://api.dofusdb.fr/img/monsters/347.png",
+    "img": "img/monsters/347.png",
     "zones": [
       "Bord de la forêt maléfique"
     ]
   },
   {
     "id": 393,
-    "dofusdbId": 2431,
+    "monsterId": 2431,
     "name": "Étoilette la Bouchée",
     "step": 6,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/512.png",
+    "img": "img/monsters/512.png",
     "zones": [
       "Rivage sufokien"
     ]
   },
   {
     "id": 394,
-    "dofusdbId": 2302,
+    "monsterId": 2302,
     "name": "Vampunor le Glacial",
     "step": 6,
     "type": "archi",
     "level": 40,
-    "img": "https://api.dofusdb.fr/img/monsters/72.png",
+    "img": "img/monsters/72.png",
     "zones": [
       "Cryptes du cimetière"
     ]
   },
   {
     "id": 395,
-    "dofusdbId": 2399,
+    "monsterId": 2399,
     "name": "Bilvoezé le Bonimenteur",
     "step": 6,
     "type": "archi",
     "level": 28,
-    "img": "https://api.dofusdb.fr/img/monsters/167.png",
+    "img": "img/monsters/167.png",
     "zones": [
       "Lac de Cania"
     ]
   },
   {
     "id": 396,
-    "dofusdbId": 2400,
+    "monsterId": 2400,
     "name": "Bi le Partageur",
     "step": 6,
     "type": "archi",
     "level": 28,
-    "img": "https://api.dofusdb.fr/img/monsters/168.png",
+    "img": "img/monsters/168.png",
     "zones": [
       "Lac de Cania"
     ]
   },
   {
     "id": 397,
-    "dofusdbId": 2396,
+    "monsterId": 2396,
     "name": "Bistou le Quêteur",
     "step": 6,
     "type": "archi",
     "level": 28,
-    "img": "https://api.dofusdb.fr/img/monsters/166.png",
+    "img": "img/monsters/166.png",
     "zones": [
       "Lac de Cania"
     ]
   },
   {
     "id": 398,
-    "dofusdbId": 2401,
+    "monsterId": 2401,
     "name": "Bistou le Rieur",
     "step": 6,
     "type": "archi",
     "level": 28,
-    "img": "https://api.dofusdb.fr/img/monsters/169.png",
+    "img": "img/monsters/169.png",
     "zones": [
       "Lac de Cania"
     ]
   },
   {
     "id": 399,
-    "dofusdbId": 2430,
+    "monsterId": 2430,
     "name": "Chevaustine le Reconstruit",
     "step": 6,
     "type": "archi",
     "level": 40,
-    "img": "https://api.dofusdb.fr/img/monsters/23.png",
+    "img": "img/monsters/23.png",
     "zones": [
       "Campement des Bworks",
       "Campement des Gobelins",
@@ -1134,24 +1134,24 @@
   },
   {
     "id": 400,
-    "dofusdbId": 2334,
+    "monsterId": 2334,
     "name": "Milipussien le Géant",
     "step": 6,
     "type": "archi",
     "level": 30,
-    "img": "https://api.dofusdb.fr/img/monsters/239.png",
+    "img": "img/monsters/239.png",
     "zones": [
       "Égouts d'Astrub"
     ]
   },
   {
     "id": 401,
-    "dofusdbId": 2549,
+    "monsterId": 2549,
     "name": "Boostif l'Affamé",
     "step": 6,
     "type": "archi",
     "level": 29,
-    "img": "https://api.dofusdb.fr/img/monsters/59.png",
+    "img": "img/monsters/59.png",
     "zones": [
       "Coin des Boos",
       "Marécages d'Amakna",
@@ -1161,12 +1161,12 @@
   },
   {
     "id": 402,
-    "dofusdbId": 2349,
+    "monsterId": 2349,
     "name": "Preskapwal le Tendancieux",
     "step": 6,
     "type": "archi",
     "level": 30,
-    "img": "https://api.dofusdb.fr/img/monsters/53.png",
+    "img": "img/monsters/53.png",
     "zones": [
       "Forêt d'Amakna",
       "Forêt d'Astrub",
@@ -1175,36 +1175,36 @@
   },
   {
     "id": 403,
-    "dofusdbId": 2325,
+    "monsterId": 2325,
     "name": "Chonstip la Passagère",
     "step": 6,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/68.png",
+    "img": "img/monsters/68.png",
     "zones": [
       "Plaine des Porkass"
     ]
   },
   {
     "id": 404,
-    "dofusdbId": 2298,
+    "monsterId": 2298,
     "name": "Torthur la Lutte",
     "step": 6,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/121.png",
+    "img": "img/monsters/121.png",
     "zones": [
       "Plage de la Tortue"
     ]
   },
   {
     "id": 405,
-    "dofusdbId": 2304,
+    "monsterId": 2304,
     "name": "Wabbitud le Constant",
     "step": 6,
     "type": "archi",
     "level": 52,
-    "img": "https://api.dofusdb.fr/img/monsters/25.png",
+    "img": "img/monsters/25.png",
     "zones": [
       "Île de la Cawotte",
       "Îlot de la Couronne"
@@ -1212,36 +1212,36 @@
   },
   {
     "id": 406,
-    "dofusdbId": 2397,
+    "monsterId": 2397,
     "name": "Porfavor le Quémandeur",
     "step": 6,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/192.png",
+    "img": "img/monsters/192.png",
     "zones": [
       "Plaine des Porkass"
     ]
   },
   {
     "id": 407,
-    "dofusdbId": 2411,
+    "monsterId": 2411,
     "name": "Robiolego l'Assemblé",
     "step": 6,
     "type": "archi",
     "level": 63,
-    "img": "https://api.dofusdb.fr/img/monsters/668.png",
+    "img": "img/monsters/668.png",
     "zones": [
       "Massif de Cania"
     ]
   },
   {
     "id": 408,
-    "dofusdbId": 2324,
+    "monsterId": 2324,
     "name": "Bouflet le Puéril",
     "step": 6,
     "type": "archi",
     "level": 30,
-    "img": "https://api.dofusdb.fr/img/monsters/75.png",
+    "img": "img/monsters/75.png",
     "zones": [
       "Coin des Bouftous",
       "Tainéla"
@@ -1249,48 +1249,48 @@
   },
   {
     "id": 409,
-    "dofusdbId": 2378,
+    "monsterId": 2378,
     "name": "Cromikay le Néophyte",
     "step": 6,
     "type": "archi",
     "level": 70,
-    "img": "https://api.dofusdb.fr/img/monsters/187.png",
+    "img": "img/monsters/187.png",
     "zones": [
       "Désolation de Sidimote"
     ]
   },
   {
     "id": 410,
-    "dofusdbId": 2295,
+    "monsterId": 2295,
     "name": "Tortenssia la Fleurie",
     "step": 6,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/119.png",
+    "img": "img/monsters/119.png",
     "zones": [
       "Plage de la Tortue"
     ]
   },
   {
     "id": 411,
-    "dofusdbId": 2548,
+    "monsterId": 2548,
     "name": "Bambouské le Camouflé",
     "step": 7,
     "type": "archi",
     "level": 110,
-    "img": "https://api.dofusdb.fr/img/monsters/695.png",
+    "img": "img/monsters/695.png",
     "zones": [
       "Plantala"
     ]
   },
   {
     "id": 412,
-    "dofusdbId": 2437,
+    "monsterId": 2437,
     "name": "Corpat le Vampire",
     "step": 7,
     "type": "archi",
     "level": 110,
-    "img": "https://api.dofusdb.fr/img/monsters/170.png",
+    "img": "img/monsters/170.png",
     "zones": [
       "Bibliothèque du Maître Corbac",
       "Pénates du Corbac"
@@ -1298,108 +1298,108 @@
   },
   {
     "id": 413,
-    "dofusdbId": 2346,
+    "monsterId": 2346,
     "name": "Pichduitre le Totem",
     "step": 7,
     "type": "archi",
     "level": 20,
-    "img": "https://api.dofusdb.fr/img/monsters/508.png",
+    "img": "img/monsters/508.png",
     "zones": [
       "Calanques d'Astrub"
     ]
   },
   {
     "id": 414,
-    "dofusdbId": 2338,
+    "monsterId": 2338,
     "name": "Pichdourse le Puissant",
     "step": 7,
     "type": "archi",
     "level": 20,
-    "img": "https://api.dofusdb.fr/img/monsters/507.png",
+    "img": "img/monsters/507.png",
     "zones": [
       "Calanques d'Astrub"
     ]
   },
   {
     "id": 415,
-    "dofusdbId": 2340,
+    "monsterId": 2340,
     "name": "Pichtoire l'Erudit",
     "step": 7,
     "type": "archi",
     "level": 20,
-    "img": "https://api.dofusdb.fr/img/monsters/506.png",
+    "img": "img/monsters/506.png",
     "zones": [
       "Calanques d'Astrub"
     ]
   },
   {
     "id": 416,
-    "dofusdbId": 2272,
+    "monsterId": 2272,
     "name": "Pichakoté le Dégoutant",
     "step": 7,
     "type": "archi",
     "level": 20,
-    "img": "https://api.dofusdb.fr/img/monsters/509.png",
+    "img": "img/monsters/509.png",
     "zones": [
       "Calanques d'Astrub"
     ]
   },
   {
     "id": 417,
-    "dofusdbId": 2297,
+    "monsterId": 2297,
     "name": "Tortorak le Cornu",
     "step": 7,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/118.png",
+    "img": "img/monsters/118.png",
     "zones": [
       "Plage de la Tortue"
     ]
   },
   {
     "id": 418,
-    "dofusdbId": 2532,
+    "monsterId": 2532,
     "name": "Maître Amboat le Moqueur",
     "step": 7,
     "type": "archi",
     "level": 49,
-    "img": "https://api.dofusdb.fr/img/monsters/69.png",
+    "img": "img/monsters/69.png",
     "zones": [
       "Cryptes du cimetière"
     ]
   },
   {
     "id": 419,
-    "dofusdbId": 2413,
+    "monsterId": 2413,
     "name": "Robocoop l'Échangé",
     "step": 7,
     "type": "archi",
     "level": 61,
-    "img": "https://api.dofusdb.fr/img/monsters/237.png",
+    "img": "img/monsters/237.png",
     "zones": [
       "Massif de Cania"
     ]
   },
   {
     "id": 420,
-    "dofusdbId": 2484,
+    "monsterId": 2484,
     "name": "Fourapin le Chaud",
     "step": 7,
     "type": "archi",
     "level": 100,
-    "img": "https://api.dofusdb.fr/img/monsters/116.png",
+    "img": "img/monsters/116.png",
     "zones": [
       "Jungle Interdite"
     ]
   },
   {
     "id": 421,
-    "dofusdbId": 2333,
+    "monsterId": 2333,
     "name": "Milipatte la Griffe",
     "step": 7,
     "type": "archi",
     "level": 30,
-    "img": "https://api.dofusdb.fr/img/monsters/84.png",
+    "img": "img/monsters/84.png",
     "zones": [
       "Forêt d'Astrub",
       "Milifutaie"
@@ -1407,48 +1407,48 @@
   },
   {
     "id": 422,
-    "dofusdbId": 2533,
+    "monsterId": 2533,
     "name": "Minoskour le Sauveur",
     "step": 7,
     "type": "archi",
     "level": 110,
-    "img": "https://api.dofusdb.fr/img/monsters/465.png",
+    "img": "img/monsters/465.png",
     "zones": [
       "Île du Minotoror"
     ]
   },
   {
     "id": 423,
-    "dofusdbId": 2542,
+    "monsterId": 2542,
     "name": "Neufedur le Flottant",
     "step": 7,
     "type": "archi",
     "level": 24,
-    "img": "https://api.dofusdb.fr/img/monsters/77.png",
+    "img": "img/monsters/77.png",
     "zones": [
       "Cryptes du cimetière"
     ]
   },
   {
     "id": 424,
-    "dofusdbId": 2296,
+    "monsterId": 2296,
     "name": "Tortilleur le Coulé",
     "step": 7,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/120.png",
+    "img": "img/monsters/120.png",
     "zones": [
       "Plage de la Tortue"
     ]
   },
   {
     "id": 425,
-    "dofusdbId": 2418,
+    "monsterId": 2418,
     "name": "Bwormage le Respectueux",
     "step": 7,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/10.png",
+    "img": "img/monsters/10.png",
     "zones": [
       "Campement des Bworks",
       "Montagne basse des Craqueleurs",
@@ -1457,12 +1457,12 @@
   },
   {
     "id": 426,
-    "dofusdbId": 2403,
+    "monsterId": 2403,
     "name": "Wagnagnah le Sanglant",
     "step": 7,
     "type": "archi",
     "level": 54,
-    "img": "https://api.dofusdb.fr/img/monsters/26.png",
+    "img": "img/monsters/26.png",
     "zones": [
       "Île de la Cawotte",
       "Îlot de la Couronne"
@@ -1470,36 +1470,36 @@
   },
   {
     "id": 427,
-    "dofusdbId": 2440,
+    "monsterId": 2440,
     "name": "Crognan le Barbare",
     "step": 7,
     "type": "archi",
     "level": 70,
-    "img": "https://api.dofusdb.fr/img/monsters/673.png",
+    "img": "img/monsters/673.png",
     "zones": [
       "Désolation de Sidimote"
     ]
   },
   {
     "id": 428,
-    "dofusdbId": 2277,
+    "monsterId": 2277,
     "name": "Rostensyl la Cuisinière",
     "step": 7,
     "type": "archi",
     "level": 27,
-    "img": "https://api.dofusdb.fr/img/monsters/256.png",
+    "img": "img/monsters/256.png",
     "zones": [
       "Rives iridescentes"
     ]
   },
   {
     "id": 429,
-    "dofusdbId": 2335,
+    "monsterId": 2335,
     "name": "Minsinistre l'Elu",
     "step": 7,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/65.png",
+    "img": "img/monsters/65.png",
     "zones": [
       "Passage vers Brâkmar",
       "Territoire des Bandits"
@@ -1507,12 +1507,12 @@
   },
   {
     "id": 430,
-    "dofusdbId": 2417,
+    "monsterId": 2417,
     "name": "Barchwork le Multicolore",
     "step": 7,
     "type": "archi",
     "level": 49,
-    "img": "https://api.dofusdb.fr/img/monsters/29.png",
+    "img": "img/monsters/29.png",
     "zones": [
       "Campement des Bworks",
       "Montagne basse des Craqueleurs",
@@ -1521,132 +1521,132 @@
   },
   {
     "id": 431,
-    "dofusdbId": 2424,
+    "monsterId": 2424,
     "name": "Champayt l'Odorant",
     "step": 8,
     "type": "archi",
     "level": 43,
-    "img": "https://api.dofusdb.fr/img/monsters/349.png",
+    "img": "img/monsters/349.png",
     "zones": [
       "Bord de la forêt maléfique"
     ]
   },
   {
     "id": 432,
-    "dofusdbId": 2425,
+    "monsterId": 2425,
     "name": "Chamflay le Ballonné",
     "step": 8,
     "type": "archi",
     "level": 43,
-    "img": "https://api.dofusdb.fr/img/monsters/350.png",
+    "img": "img/monsters/350.png",
     "zones": [
       "Bord de la forêt maléfique"
     ]
   },
   {
     "id": 433,
-    "dofusdbId": 2426,
+    "monsterId": 2426,
     "name": "Chamdblé le Cultivé",
     "step": 8,
     "type": "archi",
     "level": 43,
-    "img": "https://api.dofusdb.fr/img/monsters/348.png",
+    "img": "img/monsters/348.png",
     "zones": [
       "Bord de la forêt maléfique"
     ]
   },
   {
     "id": 434,
-    "dofusdbId": 2326,
+    "monsterId": 2326,
     "name": "Craquetuss le Piquant",
     "step": 8,
     "type": "archi",
     "level": 70,
-    "img": "https://api.dofusdb.fr/img/monsters/268.png",
+    "img": "img/monsters/268.png",
     "zones": [
       "Montagne basse des Craqueleurs"
     ]
   },
   {
     "id": 435,
-    "dofusdbId": 2529,
+    "monsterId": 2529,
     "name": "Mandalo l'Aqueuse",
     "step": 8,
     "type": "archi",
     "level": 108,
-    "img": "https://api.dofusdb.fr/img/monsters/466.png",
+    "img": "img/monsters/466.png",
     "zones": [
       "Île du Minotoror"
     ]
   },
   {
     "id": 436,
-    "dofusdbId": 2329,
+    "monsterId": 2329,
     "name": "Mallopiée l'Épineuse",
     "step": 8,
     "type": "archi",
     "level": 65,
-    "img": "https://api.dofusdb.fr/img/monsters/662.png",
+    "img": "img/monsters/662.png",
     "zones": [
       "Massif de Cania"
     ]
   },
   {
     "id": 437,
-    "dofusdbId": 2486,
+    "monsterId": 2486,
     "name": "Garsim le Mort",
     "step": 8,
     "type": "archi",
     "level": 40,
-    "img": "https://api.dofusdb.fr/img/monsters/281.png",
+    "img": "img/monsters/281.png",
     "zones": [
       "Cimetière d'Astrub"
     ]
   },
   {
     "id": 438,
-    "dofusdbId": 2379,
+    "monsterId": 2379,
     "name": "Draglida la Disparue",
     "step": 8,
     "type": "archi",
     "level": 67,
-    "img": "https://api.dofusdb.fr/img/monsters/96.png",
+    "img": "img/monsters/96.png",
     "zones": [
       "Territoire des dragodindes sauvages"
     ]
   },
   {
     "id": 439,
-    "dofusdbId": 2376,
+    "monsterId": 2376,
     "name": "Gelaviv le Glaçon",
     "step": 8,
     "type": "archi",
     "level": 62,
-    "img": "https://api.dofusdb.fr/img/monsters/19.png",
+    "img": "img/monsters/19.png",
     "zones": [
       "Péninsule des gelées"
     ]
   },
   {
     "id": 440,
-    "dofusdbId": 2305,
+    "monsterId": 2305,
     "name": "Watdogue le Bien Nommé",
     "step": 8,
     "type": "archi",
     "level": 56,
-    "img": "https://api.dofusdb.fr/img/monsters/100.png",
+    "img": "img/monsters/100.png",
     "zones": [
       "Îlot des Tombeaux"
     ]
   },
   {
     "id": 441,
-    "dofusdbId": 2321,
+    "monsterId": 2321,
     "name": "Chafalfer l'Optimiste",
     "step": 8,
     "type": "archi",
     "level": 37,
-    "img": "https://api.dofusdb.fr/img/monsters/57.png",
+    "img": "img/monsters/57.png",
     "zones": [
       "Bois de Litneg",
       "Cimetière"
@@ -1654,24 +1654,24 @@
   },
   {
     "id": 442,
-    "dofusdbId": 2436,
+    "monsterId": 2436,
     "name": "Crakmitaine le Faucheur",
     "step": 8,
     "type": "archi",
     "level": 70,
-    "img": "https://api.dofusdb.fr/img/monsters/4.png",
+    "img": "img/monsters/4.png",
     "zones": [
       "Montagne basse des Craqueleurs"
     ]
   },
   {
     "id": 443,
-    "dofusdbId": 2416,
+    "monsterId": 2416,
     "name": "Bworkasse le Dégoutant",
     "step": 8,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/489.png",
+    "img": "img/monsters/489.png",
     "zones": [
       "Campement des Bworks",
       "Montagne basse des Craqueleurs",
@@ -1680,84 +1680,84 @@
   },
   {
     "id": 444,
-    "dofusdbId": 2309,
+    "monsterId": 2309,
     "name": "Abrakroc l'édenté",
     "step": 8,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/13.png",
+    "img": "img/monsters/13.png",
     "zones": [
       "Orée de la forêt des Abraknydes"
     ]
   },
   {
     "id": 445,
-    "dofusdbId": 2521,
+    "monsterId": 2521,
     "name": "Krapahut le Randonneur",
     "step": 8,
     "type": "archi",
     "level": 118,
-    "img": "https://api.dofusdb.fr/img/monsters/467.png",
+    "img": "img/monsters/467.png",
     "zones": [
       "Île du Minotoror"
     ]
   },
   {
     "id": 446,
-    "dofusdbId": 2280,
+    "monsterId": 2280,
     "name": "Scapé l'Epée",
     "step": 8,
     "type": "archi",
     "level": 42,
-    "img": "https://api.dofusdb.fr/img/monsters/136.png",
+    "img": "img/monsters/136.png",
     "zones": [
       "Plaine des Scarafeuilles"
     ]
   },
   {
     "id": 447,
-    "dofusdbId": 2281,
+    "monsterId": 2281,
     "name": "Scarfayss le Balafré",
     "step": 8,
     "type": "archi",
     "level": 42,
-    "img": "https://api.dofusdb.fr/img/monsters/105.png",
+    "img": "img/monsters/105.png",
     "zones": [
       "Plaine des Scarafeuilles"
     ]
   },
   {
     "id": 448,
-    "dofusdbId": 2282,
+    "monsterId": 2282,
     "name": "Scarouarze l'Epopée",
     "step": 8,
     "type": "archi",
     "level": 42,
-    "img": "https://api.dofusdb.fr/img/monsters/104.png",
+    "img": "img/monsters/104.png",
     "zones": [
       "Plaine des Scarafeuilles"
     ]
   },
   {
     "id": 449,
-    "dofusdbId": 2283,
+    "monsterId": 2283,
     "name": "Scaramel le Fondant",
     "step": 8,
     "type": "archi",
     "level": 42,
-    "img": "https://api.dofusdb.fr/img/monsters/135.png",
+    "img": "img/monsters/135.png",
     "zones": [
       "Plaine des Scarafeuilles"
     ]
   },
   {
     "id": 450,
-    "dofusdbId": 2276,
+    "monsterId": 2276,
     "name": "Ribibi le Cher",
     "step": 8,
     "type": "archi",
     "level": 42,
-    "img": "https://api.dofusdb.fr/img/monsters/56.png",
+    "img": "img/monsters/56.png",
     "zones": [
       "Bois de Litneg",
       "Cimetière"
@@ -1765,72 +1765,72 @@
   },
   {
     "id": 451,
-    "dofusdbId": 2404,
+    "monsterId": 2404,
     "name": "Blorie l'Assourdissante",
     "step": 9,
     "type": "archi",
     "level": 60,
-    "img": "https://api.dofusdb.fr/img/monsters/162.png",
+    "img": "img/monsters/162.png",
     "zones": [
       "Lac de Cania"
     ]
   },
   {
     "id": 452,
-    "dofusdbId": 2405,
+    "monsterId": 2405,
     "name": "Blordur l'Infect",
     "step": 9,
     "type": "archi",
     "level": 60,
-    "img": "https://api.dofusdb.fr/img/monsters/164.png",
+    "img": "img/monsters/164.png",
     "zones": [
       "Lac de Cania"
     ]
   },
   {
     "id": 453,
-    "dofusdbId": 2406,
+    "monsterId": 2406,
     "name": "Bloporte le Veule",
     "step": 9,
     "type": "archi",
     "level": 60,
-    "img": "https://api.dofusdb.fr/img/monsters/163.png",
+    "img": "img/monsters/163.png",
     "zones": [
       "Lac de Cania"
     ]
   },
   {
     "id": 454,
-    "dofusdbId": 2407,
+    "monsterId": 2407,
     "name": "Blof l'Apathique",
     "step": 9,
     "type": "archi",
     "level": 60,
-    "img": "https://api.dofusdb.fr/img/monsters/165.png",
+    "img": "img/monsters/165.png",
     "zones": [
       "Lac de Cania"
     ]
   },
   {
     "id": 455,
-    "dofusdbId": 2408,
+    "monsterId": 2408,
     "name": "Boombata le Garde",
     "step": 9,
     "type": "archi",
     "level": 90,
-    "img": "https://api.dofusdb.fr/img/monsters/124.png",
+    "img": "img/monsters/124.png",
     "zones": [
       "Chemin du Crâne"
     ]
   },
   {
     "id": 456,
-    "dofusdbId": 2432,
+    "monsterId": 2432,
     "name": "Farlon l'Enfant",
     "step": 9,
     "type": "archi",
     "level": 98,
-    "img": "https://api.dofusdb.fr/img/monsters/334.png",
+    "img": "img/monsters/334.png",
     "zones": [
       "Labyrinthe du Dragon Cochon",
       "Territoire des Porcos"
@@ -1838,24 +1838,24 @@
   },
   {
     "id": 457,
-    "dofusdbId": 2615,
+    "monsterId": 2615,
     "name": "Scaratyn l'Huître",
     "step": 9,
     "type": "archi",
     "level": 118,
-    "img": "https://api.dofusdb.fr/img/monsters/462.png",
+    "img": "img/monsters/462.png",
     "zones": [
       "Labyrinthe du Minotoror"
     ]
   },
   {
     "id": 458,
-    "dofusdbId": 2421,
+    "monsterId": 2421,
     "name": "Chaffoin le Sournois",
     "step": 9,
     "type": "archi",
     "level": 41,
-    "img": "https://api.dofusdb.fr/img/monsters/193.png",
+    "img": "img/monsters/193.png",
     "zones": [
       "Bois de Litneg",
       "Cimetière"
@@ -1863,12 +1863,12 @@
   },
   {
     "id": 459,
-    "dofusdbId": 2339,
+    "monsterId": 2339,
     "name": "Larvomatik le Propre",
     "step": 9,
     "type": "archi",
     "level": 20,
-    "img": "https://api.dofusdb.fr/img/monsters/663.png",
+    "img": "img/monsters/663.png",
     "zones": [
       "Côte d'Asse",
       "Port de Madrestam",
@@ -1877,36 +1877,36 @@
   },
   {
     "id": 460,
-    "dofusdbId": 2299,
+    "monsterId": 2299,
     "name": "Tronkoneuz la Tranchante",
     "step": 9,
     "type": "archi",
     "level": 45,
-    "img": "https://api.dofusdb.fr/img/monsters/146.png",
+    "img": "img/monsters/146.png",
     "zones": [
       "Orée de la forêt des Abraknydes"
     ]
   },
   {
     "id": 461,
-    "dofusdbId": 2385,
+    "monsterId": 2385,
     "name": "Abrakadnuzar",
     "step": 9,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/345.png",
+    "img": "img/monsters/345.png",
     "zones": [
       "Orée de la forêt des Abraknydes"
     ]
   },
   {
     "id": 462,
-    "dofusdbId": 2319,
+    "monsterId": 2319,
     "name": "Chafemal le Bagarreur",
     "step": 9,
     "type": "archi",
     "level": 40,
-    "img": "https://api.dofusdb.fr/img/monsters/16.png",
+    "img": "img/monsters/16.png",
     "zones": [
       "Bois de Litneg",
       "Cimetière"
@@ -1914,12 +1914,12 @@
   },
   {
     "id": 463,
-    "dofusdbId": 2439,
+    "monsterId": 2439,
     "name": "Crolnareff l'Exilé",
     "step": 9,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/151.png",
+    "img": "img/monsters/151.png",
     "zones": [
       "Marécages d'Amakna",
       "Marécages nauséabonds",
@@ -1928,108 +1928,108 @@
   },
   {
     "id": 464,
-    "dofusdbId": 2350,
+    "monsterId": 2350,
     "name": "Radoutable le Craint",
     "step": 9,
     "type": "archi",
     "level": 30,
-    "img": "https://api.dofusdb.fr/img/monsters/254.png",
+    "img": "img/monsters/254.png",
     "zones": [
       "Égouts d'Astrub"
     ]
   },
   {
     "id": 465,
-    "dofusdbId": 2285,
+    "monsterId": 2285,
     "name": "Scorpitène l'Enflammé",
     "step": 9,
     "type": "archi",
     "level": 70,
-    "img": "https://api.dofusdb.fr/img/monsters/186.png",
+    "img": "img/monsters/186.png",
     "zones": [
       "Désolation de Sidimote"
     ]
   },
   {
     "id": 466,
-    "dofusdbId": 2465,
+    "monsterId": 2465,
     "name": "Dragnoute l'Irascible",
     "step": 9,
     "type": "archi",
     "level": 72,
-    "img": "https://api.dofusdb.fr/img/monsters/106.png",
+    "img": "img/monsters/106.png",
     "zones": [
       "Territoire des dragodindes sauvages"
     ]
   },
   {
     "id": 467,
-    "dofusdbId": 2415,
+    "monsterId": 2415,
     "name": "Bulsavon le Gonflé",
     "step": 9,
     "type": "archi",
     "level": 110,
-    "img": "https://api.dofusdb.fr/img/monsters/671.png",
+    "img": "img/monsters/671.png",
     "zones": [
       "Plantala"
     ]
   },
   {
     "id": 468,
-    "dofusdbId": 2557,
+    "monsterId": 2557,
     "name": "Crustterus l'Organique",
     "step": 9,
     "type": "archi",
     "level": 48,
-    "img": "https://api.dofusdb.fr/img/monsters/584.png",
+    "img": "img/monsters/584.png",
     "zones": [
       "Plage de Corail"
     ]
   },
   {
     "id": 469,
-    "dofusdbId": 2558,
+    "monsterId": 2558,
     "name": "Crustensyl le Pragmatique",
     "step": 9,
     "type": "archi",
     "level": 48,
-    "img": "https://api.dofusdb.fr/img/monsters/585.png",
+    "img": "img/monsters/585.png",
     "zones": [
       "Plage de Corail"
     ]
   },
   {
     "id": 470,
-    "dofusdbId": 2559,
+    "monsterId": 2559,
     "name": "Cruskof le Rustre",
     "step": 9,
     "type": "archi",
     "level": 48,
-    "img": "https://api.dofusdb.fr/img/monsters/587.png",
+    "img": "img/monsters/587.png",
     "zones": [
       "Plage de Corail"
     ]
   },
   {
     "id": 471,
-    "dofusdbId": 2560,
+    "monsterId": 2560,
     "name": "Crusmeyer le Pervers",
     "step": 10,
     "type": "archi",
     "level": 48,
-    "img": "https://api.dofusdb.fr/img/monsters/586.png",
+    "img": "img/monsters/586.png",
     "zones": [
       "Plage de Corail"
     ]
   },
   {
     "id": 472,
-    "dofusdbId": 2328,
+    "monsterId": 2328,
     "name": "Forboyar l'Enigmatique",
     "step": 10,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/66.png",
+    "img": "img/monsters/66.png",
     "zones": [
       "Passage vers Brâkmar",
       "Territoire des Bandits"
@@ -2037,36 +2037,36 @@
   },
   {
     "id": 473,
-    "dofusdbId": 2392,
+    "monsterId": 2392,
     "name": "Floriste la Cannibale",
     "step": 10,
     "type": "archi",
     "level": 110,
-    "img": "https://api.dofusdb.fr/img/monsters/666.png",
+    "img": "img/monsters/666.png",
     "zones": [
       "Plantala"
     ]
   },
   {
     "id": 474,
-    "dofusdbId": 2311,
+    "monsterId": 2311,
     "name": "Arabord la Cruche",
     "step": 10,
     "type": "archi",
     "level": 48,
-    "img": "https://api.dofusdb.fr/img/monsters/149.png",
+    "img": "img/monsters/149.png",
     "zones": [
       "Orée de la forêt des Abraknydes"
     ]
   },
   {
     "id": 475,
-    "dofusdbId": 2498,
+    "monsterId": 2498,
     "name": "Grandilok le Clameur",
     "step": 10,
     "type": "archi",
     "level": 60,
-    "img": "https://api.dofusdb.fr/img/monsters/50.png",
+    "img": "img/monsters/50.png",
     "zones": [
       "Îlot de la Couronne",
       "Îlot de Waldo"
@@ -2074,12 +2074,12 @@
   },
   {
     "id": 476,
-    "dofusdbId": 2308,
+    "monsterId": 2308,
     "name": "Wokènrôl le Danseur",
     "step": 10,
     "type": "archi",
     "level": 60,
-    "img": "https://api.dofusdb.fr/img/monsters/49.png",
+    "img": "img/monsters/49.png",
     "zones": [
       "Îlot de la Couronne",
       "Îlot de Waldo"
@@ -2087,24 +2087,24 @@
   },
   {
     "id": 477,
-    "dofusdbId": 2420,
+    "monsterId": 2420,
     "name": "Cavordemal le Sorcier",
     "step": 10,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/191.png",
+    "img": "img/monsters/191.png",
     "zones": [
       "Plaine des Porkass"
     ]
   },
   {
     "id": 478,
-    "dofusdbId": 2384,
+    "monsterId": 2384,
     "name": "Aboudbra le Porteur",
     "step": 10,
     "type": "archi",
     "level": 47,
-    "img": "https://api.dofusdb.fr/img/monsters/86.png",
+    "img": "img/monsters/86.png",
     "zones": [
       "Mine des Dopeuls",
       "Village des Dopeuls"
@@ -2112,12 +2112,12 @@
   },
   {
     "id": 479,
-    "dofusdbId": 2391,
+    "monsterId": 2391,
     "name": "Ameur la Laide",
     "step": 10,
     "type": "archi",
     "level": 47,
-    "img": "https://api.dofusdb.fr/img/monsters/85.png",
+    "img": "img/monsters/85.png",
     "zones": [
       "Baie de Cania",
       "Village des Dopeuls"
@@ -2125,12 +2125,12 @@
   },
   {
     "id": 480,
-    "dofusdbId": 2433,
+    "monsterId": 2433,
     "name": "Codenlgaz le Problème",
     "step": 10,
     "type": "archi",
     "level": 47,
-    "img": "https://api.dofusdb.fr/img/monsters/91.png",
+    "img": "img/monsters/91.png",
     "zones": [
       "Baie de Cania",
       "Village des Dopeuls"
@@ -2138,12 +2138,12 @@
   },
   {
     "id": 481,
-    "dofusdbId": 2493,
+    "monsterId": 2493,
     "name": "Ginsenk le Stimulant",
     "step": 10,
     "type": "archi",
     "level": 47,
-    "img": "https://api.dofusdb.fr/img/monsters/94.png",
+    "img": "img/monsters/94.png",
     "zones": [
       "Mine des Dopeuls",
       "Village des Dopeuls"
@@ -2151,12 +2151,12 @@
   },
   {
     "id": 482,
-    "dofusdbId": 2508,
+    "monsterId": 2508,
     "name": "Kiroyal le Sirupeux",
     "step": 10,
     "type": "archi",
     "level": 47,
-    "img": "https://api.dofusdb.fr/img/monsters/90.png",
+    "img": "img/monsters/90.png",
     "zones": [
       "Baie de Cania",
       "Village des Dopeuls"
@@ -2164,12 +2164,12 @@
   },
   {
     "id": 483,
-    "dofusdbId": 2525,
+    "monsterId": 2525,
     "name": "Let le Rond",
     "step": 10,
     "type": "archi",
     "level": 47,
-    "img": "https://api.dofusdb.fr/img/monsters/93.png",
+    "img": "img/monsters/93.png",
     "zones": [
       "Baie de Cania",
       "Village des Dopeuls"
@@ -2177,12 +2177,12 @@
   },
   {
     "id": 484,
-    "dofusdbId": 2539,
+    "monsterId": 2539,
     "name": "Nelvin le Boulet",
     "step": 10,
     "type": "archi",
     "level": 47,
-    "img": "https://api.dofusdb.fr/img/monsters/89.png",
+    "img": "img/monsters/89.png",
     "zones": [
       "Mine des Dopeuls",
       "Village des Dopeuls"
@@ -2190,12 +2190,12 @@
   },
   {
     "id": 485,
-    "dofusdbId": 2540,
+    "monsterId": 2540,
     "name": "Nipulnislip l'Exhibitionniste",
     "step": 10,
     "type": "archi",
     "level": 47,
-    "img": "https://api.dofusdb.fr/img/monsters/88.png",
+    "img": "img/monsters/88.png",
     "zones": [
       "Mine des Dopeuls",
       "Village des Dopeuls"
@@ -2203,12 +2203,12 @@
   },
   {
     "id": 486,
-    "dofusdbId": 2585,
+    "monsterId": 2585,
     "name": "Osuxion le Vampirique",
     "step": 10,
     "type": "archi",
     "level": 47,
-    "img": "https://api.dofusdb.fr/img/monsters/87.png",
+    "img": "img/monsters/87.png",
     "zones": [
       "Mine des Dopeuls",
       "Village des Dopeuls"
@@ -2216,12 +2216,12 @@
   },
   {
     "id": 487,
-    "dofusdbId": 2289,
+    "monsterId": 2289,
     "name": "Susbewl l'Hypocrite",
     "step": 10,
     "type": "archi",
     "level": 47,
-    "img": "https://api.dofusdb.fr/img/monsters/92.png",
+    "img": "img/monsters/92.png",
     "zones": [
       "Baie de Cania",
       "Village des Dopeuls"
@@ -2229,12 +2229,12 @@
   },
   {
     "id": 488,
-    "dofusdbId": 2573,
+    "monsterId": 2573,
     "name": "Koktèle le Secoué",
     "step": 10,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/109.png",
+    "img": "img/monsters/109.png",
     "zones": [
       "Île des naufragés",
       "Plage de la Tortue"
@@ -2242,12 +2242,12 @@
   },
   {
     "id": 489,
-    "dofusdbId": 2320,
+    "monsterId": 2320,
     "name": "Chafmarcel le Fêtard",
     "step": 10,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/179.png",
+    "img": "img/monsters/179.png",
     "zones": [
       "Bois de Litneg",
       "Cimetière des Héros",
@@ -2256,12 +2256,12 @@
   },
   {
     "id": 490,
-    "dofusdbId": 2322,
+    "monsterId": 2322,
     "name": "Chalan le Commerçant",
     "step": 10,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/178.png",
+    "img": "img/monsters/178.png",
     "zones": [
       "Bois de Litneg",
       "Cimetière des Héros",
@@ -2270,24 +2270,24 @@
   },
   {
     "id": 491,
-    "dofusdbId": 2423,
+    "monsterId": 2423,
     "name": "Ramitant le Dilettante",
     "step": 11,
     "type": "archi",
     "level": 60,
-    "img": "https://api.dofusdb.fr/img/monsters/241.png",
+    "img": "img/monsters/241.png",
     "zones": [
       "Cloaque d'Amakna"
     ]
   },
   {
     "id": 492,
-    "dofusdbId": 2442,
+    "monsterId": 2442,
     "name": "Doktopuss le Maléfique",
     "step": 11,
     "type": "archi",
     "level": 78,
-    "img": "https://api.dofusdb.fr/img/monsters/414.png",
+    "img": "img/monsters/414.png",
     "zones": [
       "Antre du Koulosse",
       "Canyon sauvage",
@@ -2297,24 +2297,24 @@
   },
   {
     "id": 493,
-    "dofusdbId": 2568,
+    "monsterId": 2568,
     "name": "Germinol l'Indigent",
     "step": 11,
     "type": "archi",
     "level": 128,
-    "img": "https://api.dofusdb.fr/img/monsters/357.png",
+    "img": "img/monsters/357.png",
     "zones": [
       "Labyrinthe du Minotoror"
     ]
   },
   {
     "id": 494,
-    "dofusdbId": 2517,
+    "monsterId": 2517,
     "name": "Koalastrof la Naturelle",
     "step": 11,
     "type": "archi",
     "level": 68,
-    "img": "https://api.dofusdb.fr/img/monsters/415.png",
+    "img": "img/monsters/415.png",
     "zones": [
       "Forêt de Kaliptus",
       "Lacs enchantés"
@@ -2322,36 +2322,36 @@
   },
   {
     "id": 495,
-    "dofusdbId": 2616,
+    "monsterId": 2616,
     "name": "Ouature la Mobile",
     "step": 11,
     "type": "archi",
     "level": 40,
-    "img": "https://api.dofusdb.fr/img/monsters/279.png",
+    "img": "img/monsters/279.png",
     "zones": [
       "Cimetière d'Astrub"
     ]
   },
   {
     "id": 496,
-    "dofusdbId": 2524,
+    "monsterId": 2524,
     "name": "Ouassébo l'Esthète",
     "step": 11,
     "type": "archi",
     "level": 40,
-    "img": "https://api.dofusdb.fr/img/monsters/280.png",
+    "img": "img/monsters/280.png",
     "zones": [
       "Cimetière d'Astrub"
     ]
   },
   {
     "id": 497,
-    "dofusdbId": 2575,
+    "monsterId": 2575,
     "name": "Ouashouash l'Exubérant",
     "step": 11,
     "type": "archi",
     "level": 104,
-    "img": "https://api.dofusdb.fr/img/monsters/279.png",
+    "img": "img/monsters/279.png",
     "zones": [
       "Tourbière nauséabonde",
       "Tourbière sans fond"
@@ -2359,96 +2359,96 @@
   },
   {
     "id": 498,
-    "dofusdbId": 2582,
+    "monsterId": 2582,
     "name": "Palmito le Menteur",
     "step": 11,
     "type": "archi",
     "level": 49,
-    "img": "https://api.dofusdb.fr/img/monsters/589.png",
+    "img": "img/monsters/589.png",
     "zones": [
       "Plage de Corail"
     ]
   },
   {
     "id": 499,
-    "dofusdbId": 2583,
+    "monsterId": 2583,
     "name": "Palmiche le Serein",
     "step": 11,
     "type": "archi",
     "level": 49,
-    "img": "https://api.dofusdb.fr/img/monsters/591.png",
+    "img": "img/monsters/591.png",
     "zones": [
       "Plage de Corail"
     ]
   },
   {
     "id": 500,
-    "dofusdbId": 2584,
+    "monsterId": 2584,
     "name": "Palmiflette le Convivial",
     "step": 11,
     "type": "archi",
     "level": 49,
-    "img": "https://api.dofusdb.fr/img/monsters/590.png",
+    "img": "img/monsters/590.png",
     "zones": [
       "Plage de Corail"
     ]
   },
   {
     "id": 501,
-    "dofusdbId": 2279,
+    "monsterId": 2279,
     "name": "Sampi l'Eternel",
     "step": 11,
     "type": "archi",
     "level": 48,
-    "img": "https://api.dofusdb.fr/img/monsters/185.png",
+    "img": "img/monsters/185.png",
     "zones": [
       "Plaine des Porkass"
     ]
   },
   {
     "id": 502,
-    "dofusdbId": 2389,
+    "monsterId": 2389,
     "name": "Abrakildas le Vénérable",
     "step": 11,
     "type": "archi",
     "level": 86,
-    "img": "https://api.dofusdb.fr/img/monsters/13.png",
+    "img": "img/monsters/13.png",
     "zones": [
       "Forêt Sombre"
     ]
   },
   {
     "id": 503,
-    "dofusdbId": 2438,
+    "monsterId": 2438,
     "name": "Cramikaz le Suicidaire",
     "step": 11,
     "type": "archi",
     "level": 70,
-    "img": "https://api.dofusdb.fr/img/monsters/181.png",
+    "img": "img/monsters/181.png",
     "zones": [
       "Plaines Rocheuses"
     ]
   },
   {
     "id": 504,
-    "dofusdbId": 2592,
+    "monsterId": 2592,
     "name": "Koko la Violente",
     "step": 11,
     "type": "archi",
     "level": 130,
-    "img": "https://api.dofusdb.fr/img/monsters/700.png",
+    "img": "img/monsters/700.png",
     "zones": [
       "Akwadala"
     ]
   },
   {
     "id": 505,
-    "dofusdbId": 2422,
+    "monsterId": 2422,
     "name": "Chafrit le Barbare",
     "step": 11,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/180.png",
+    "img": "img/monsters/180.png",
     "zones": [
       "Cimetière des Héros",
       "Cimetière des Torturés"
@@ -2456,132 +2456,132 @@
   },
   {
     "id": 506,
-    "dofusdbId": 2556,
+    "monsterId": 2556,
     "name": "Craquetou le Fissuré",
     "step": 11,
     "type": "archi",
     "level": 105,
-    "img": "https://api.dofusdb.fr/img/monsters/562.png",
+    "img": "img/monsters/562.png",
     "zones": [
       "Plaines herbeuses"
     ]
   },
   {
     "id": 507,
-    "dofusdbId": 2359,
+    "monsterId": 2359,
     "name": "Maître Champeur le Sabreur",
     "step": 11,
     "type": "archi",
     "level": 70,
-    "img": "https://api.dofusdb.fr/img/monsters/194.png",
+    "img": "img/monsters/194.png",
     "zones": [
       "Routes Rocailleuses"
     ]
   },
   {
     "id": 508,
-    "dofusdbId": 2593,
+    "monsterId": 2593,
     "name": "Grenuche la Gentille",
     "step": 11,
     "type": "archi",
     "level": 110,
-    "img": "https://api.dofusdb.fr/img/monsters/701.png",
+    "img": "img/monsters/701.png",
     "zones": [
       "Plantala"
     ]
   },
   {
     "id": 509,
-    "dofusdbId": 2502,
+    "monsterId": 2502,
     "name": "Kannibal le Lecteur",
     "step": 11,
     "type": "archi",
     "level": 60,
-    "img": "https://api.dofusdb.fr/img/monsters/110.png",
+    "img": "img/monsters/110.png",
     "zones": [
       "Forêt des Masques"
     ]
   },
   {
     "id": 510,
-    "dofusdbId": 2507,
+    "monsterId": 2507,
     "name": "Kapota la Fraise",
     "step": 11,
     "type": "archi",
     "level": 60,
-    "img": "https://api.dofusdb.fr/img/monsters/112.png",
+    "img": "img/monsters/112.png",
     "zones": [
       "Forêt des Masques"
     ]
   },
   {
     "id": 511,
-    "dofusdbId": 2505,
+    "monsterId": 2505,
     "name": "Kannémik le Maigre",
     "step": 12,
     "type": "archi",
     "level": 60,
-    "img": "https://api.dofusdb.fr/img/monsters/113.png",
+    "img": "img/monsters/113.png",
     "zones": [
       "Forêt des Masques"
     ]
   },
   {
     "id": 512,
-    "dofusdbId": 2506,
+    "monsterId": 2506,
     "name": "Kannisterik le Forcené",
     "step": 12,
     "type": "archi",
     "level": 60,
-    "img": "https://api.dofusdb.fr/img/monsters/111.png",
+    "img": "img/monsters/111.png",
     "zones": [
       "Forêt des Masques"
     ]
   },
   {
     "id": 513,
-    "dofusdbId": 2590,
+    "monsterId": 2590,
     "name": "Sarkastik l'Incompris",
     "step": 12,
     "type": "archi",
     "level": 130,
-    "img": "https://api.dofusdb.fr/img/monsters/698.png",
+    "img": "img/monsters/698.png",
     "zones": [
       "Akwadala"
     ]
   },
   {
     "id": 514,
-    "dofusdbId": 2581,
+    "monsterId": 2581,
     "name": "Palmbytch la Bronzée",
     "step": 12,
     "type": "archi",
     "level": 49,
-    "img": "https://api.dofusdb.fr/img/monsters/588.png",
+    "img": "img/monsters/588.png",
     "zones": [
       "Plage de Corail"
     ]
   },
   {
     "id": 515,
-    "dofusdbId": 2273,
+    "monsterId": 2273,
     "name": "Ratlbol l'Aigri",
     "step": 12,
     "type": "archi",
     "level": 60,
-    "img": "https://api.dofusdb.fr/img/monsters/239.png",
+    "img": "img/monsters/239.png",
     "zones": [
       "Cloaque d'Amakna"
     ]
   },
   {
     "id": 516,
-    "dofusdbId": 2589,
+    "monsterId": 2589,
     "name": "Ougaould le Parasite",
     "step": 12,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/697.png",
+    "img": "img/monsters/697.png",
     "zones": [
       "Cimetière des Héros",
       "Cimetière des Torturés"
@@ -2589,72 +2589,72 @@
   },
   {
     "id": 517,
-    "dofusdbId": 2555,
+    "monsterId": 2555,
     "name": "Corboyard l'Enigmatique",
     "step": 12,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/560.png",
+    "img": "img/monsters/560.png",
     "zones": [
       "Plage de Corail"
     ]
   },
   {
     "id": 518,
-    "dofusdbId": 2369,
+    "monsterId": 2369,
     "name": "Kwaké le Piraté",
     "step": 12,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/34.png",
+    "img": "img/monsters/34.png",
     "zones": [
       "Montagne des Craqueleurs"
     ]
   },
   {
     "id": 519,
-    "dofusdbId": 2368,
+    "monsterId": 2368,
     "name": "Kwakwatique le Trempé",
     "step": 12,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/37.png",
+    "img": "img/monsters/37.png",
     "zones": [
       "Montagne des Craqueleurs"
     ]
   },
   {
     "id": 521,
-    "dofusdbId": 2367,
+    "monsterId": 2367,
     "name": "Kwakamole l'Appétissant",
     "step": 12,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/130.png",
+    "img": "img/monsters/130.png",
     "zones": [
       "Montagne des Craqueleurs"
     ]
   },
   {
     "id": 520,
-    "dofusdbId": 2451,
+    "monsterId": 2451,
     "name": "Kwakolak le Chocolaté",
     "step": 12,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/36.png",
+    "img": "img/monsters/36.png",
     "zones": [
       "Montagne des Craqueleurs"
     ]
   },
   {
     "id": 522,
-    "dofusdbId": 2453,
+    "monsterId": 2453,
     "name": "Porsalé le Râleur",
     "step": 12,
     "type": "archi",
     "level": 92,
-    "img": "https://api.dofusdb.fr/img/monsters/68.png",
+    "img": "img/monsters/68.png",
     "zones": [
       "Labyrinthe du Dragon Cochon",
       "Territoire des Porcos"
@@ -2662,60 +2662,60 @@
   },
   {
     "id": 523,
-    "dofusdbId": 2459,
+    "monsterId": 2459,
     "name": "Dragioli le Succulent",
     "step": 12,
     "type": "archi",
     "level": 120,
-    "img": "https://api.dofusdb.fr/img/monsters/678.png",
+    "img": "img/monsters/678.png",
     "zones": [
       "Sanctuaire des Dragoeufs"
     ]
   },
   {
     "id": 524,
-    "dofusdbId": 2455,
+    "monsterId": 2455,
     "name": "Vétaurine l'Énergisé",
     "step": 12,
     "type": "archi",
     "level": 74,
-    "img": "https://api.dofusdb.fr/img/monsters/677.png",
+    "img": "img/monsters/677.png",
     "zones": [
       "Routes Rocailleuses"
     ]
   },
   {
     "id": 525,
-    "dofusdbId": 2457,
+    "monsterId": 2457,
     "name": "Moumoute la Douce",
     "step": 12,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/529.png",
+    "img": "img/monsters/529.png",
     "zones": [
       "Rivage sufokien"
     ]
   },
   {
     "id": 526,
-    "dofusdbId": 2527,
+    "monsterId": 2527,
     "name": "Parapadkouï l'Émasculé",
     "step": 12,
     "type": "archi",
     "level": 130,
-    "img": "https://api.dofusdb.fr/img/monsters/693.png",
+    "img": "img/monsters/693.png",
     "zones": [
       "Terrdala"
     ]
   },
   {
     "id": 528,
-    "dofusdbId": 2287,
+    "monsterId": 2287,
     "name": "Serpistule le Purulent",
     "step": 12,
     "type": "archi",
     "level": 128,
-    "img": "https://api.dofusdb.fr/img/monsters/461.png",
+    "img": "img/monsters/461.png",
     "zones": [
       "Île du Minotoror",
       "Labyrinthe du Minotoror"
@@ -2723,288 +2723,288 @@
   },
   {
     "id": 527,
-    "dofusdbId": 2510,
+    "monsterId": 2510,
     "name": "Bebetto l'Intellectuel",
     "step": 12,
     "type": "archi",
     "level": 130,
-    "img": "https://api.dofusdb.fr/img/monsters/689.png",
+    "img": "img/monsters/689.png",
     "zones": [
       "Akwadala"
     ]
   },
   {
     "id": 529,
-    "dofusdbId": 2591,
+    "monsterId": 2591,
     "name": "Akaka le Souillé",
     "step": 12,
     "type": "archi",
     "level": 130,
-    "img": "https://api.dofusdb.fr/img/monsters/699.png",
+    "img": "img/monsters/699.png",
     "zones": [
       "Akwadala"
     ]
   },
   {
     "id": 530,
-    "dofusdbId": 2351,
+    "monsterId": 2351,
     "name": "Rauligo le Sale",
     "step": 12,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/511.png",
+    "img": "img/monsters/511.png",
     "zones": [
       "Rivage sufokien"
     ]
   },
   {
     "id": 532,
-    "dofusdbId": 2419,
+    "monsterId": 2419,
     "name": "Caboume l'Artilleur",
     "step": 13,
     "type": "archi",
     "level": 90,
-    "img": "https://api.dofusdb.fr/img/monsters/127.png",
+    "img": "img/monsters/127.png",
     "zones": [
       "Chemin du Crâne"
     ]
   },
   {
     "id": 531,
-    "dofusdbId": 2434,
+    "monsterId": 2434,
     "name": "Tilolo la Bien Moulée",
     "step": 13,
     "type": "archi",
     "level": 130,
-    "img": "https://api.dofusdb.fr/img/monsters/672.png",
+    "img": "img/monsters/672.png",
     "zones": [
       "Terrdala"
     ]
   },
   {
     "id": 533,
-    "dofusdbId": 2538,
+    "monsterId": 2538,
     "name": "Nakuneuye le Borgne",
     "step": 13,
     "type": "archi",
     "level": 90,
-    "img": "https://api.dofusdb.fr/img/monsters/125.png",
+    "img": "img/monsters/125.png",
     "zones": [
       "Chemin du Crâne"
     ]
   },
   {
     "id": 544,
-    "dofusdbId": 2554,
+    "monsterId": 2554,
     "name": "Chiendanlémin l'Illusionniste",
     "step": 13,
     "type": "archi",
     "level": 137,
-    "img": "https://api.dofusdb.fr/img/monsters/600.png",
+    "img": "img/monsters/600.png",
     "zones": [
       "Jungle obscure"
     ]
   },
   {
     "id": 534,
-    "dofusdbId": 2377,
+    "monsterId": 2377,
     "name": "Dragstayr le Fonceur",
     "step": 13,
     "type": "archi",
     "level": 70,
-    "img": "https://api.dofusdb.fr/img/monsters/31.png",
+    "img": "img/monsters/31.png",
     "zones": [
       "Presqu'île des Dragoeufs"
     ]
   },
   {
     "id": 535,
-    "dofusdbId": 2372,
+    "monsterId": 2372,
     "name": "Dragmoclaiss le Fataliste",
     "step": 13,
     "type": "archi",
     "level": 70,
-    "img": "https://api.dofusdb.fr/img/monsters/41.png",
+    "img": "img/monsters/41.png",
     "zones": [
       "Presqu'île des Dragoeufs"
     ]
   },
   {
     "id": 536,
-    "dofusdbId": 2450,
+    "monsterId": 2450,
     "name": "Dragkouine la Déguisée",
     "step": 13,
     "type": "archi",
     "level": 70,
-    "img": "https://api.dofusdb.fr/img/monsters/40.png",
+    "img": "img/monsters/40.png",
     "zones": [
       "Presqu'île des Dragoeufs"
     ]
   },
   {
     "id": 537,
-    "dofusdbId": 2449,
+    "monsterId": 2449,
     "name": "Dragnostik le Sceptique",
     "step": 13,
     "type": "archi",
     "level": 70,
-    "img": "https://api.dofusdb.fr/img/monsters/42.png",
+    "img": "img/monsters/42.png",
     "zones": [
       "Presqu'île des Dragoeufs"
     ]
   },
   {
     "id": 538,
-    "dofusdbId": 2513,
+    "monsterId": 2513,
     "name": "Koamaembair le Coulant",
     "step": 13,
     "type": "archi",
     "level": 88,
-    "img": "https://api.dofusdb.fr/img/monsters/418.png",
+    "img": "img/monsters/418.png",
     "zones": [
       "Canyon sauvage"
     ]
   },
   {
     "id": 539,
-    "dofusdbId": 2516,
+    "monsterId": 2516,
     "name": "Koakofrui le Confit",
     "step": 13,
     "type": "archi",
     "level": 88,
-    "img": "https://api.dofusdb.fr/img/monsters/419.png",
+    "img": "img/monsters/419.png",
     "zones": [
       "Canyon sauvage"
     ]
   },
   {
     "id": 540,
-    "dofusdbId": 2509,
+    "monsterId": 2509,
     "name": "Koaskette la Chapelière",
     "step": 13,
     "type": "archi",
     "level": 88,
-    "img": "https://api.dofusdb.fr/img/monsters/417.png",
+    "img": "img/monsters/417.png",
     "zones": [
       "Canyon sauvage"
     ]
   },
   {
     "id": 541,
-    "dofusdbId": 2518,
+    "monsterId": 2518,
     "name": "Koarmit la Batracienne",
     "step": 13,
     "type": "archi",
     "level": 88,
-    "img": "https://api.dofusdb.fr/img/monsters/420.png",
+    "img": "img/monsters/420.png",
     "zones": [
       "Canyon sauvage"
     ]
   },
   {
     "id": 542,
-    "dofusdbId": 2275,
+    "monsterId": 2275,
     "name": "Ratéhaifaim le Professeur",
     "step": 13,
     "type": "archi",
     "level": 60,
-    "img": "https://api.dofusdb.fr/img/monsters/243.png",
+    "img": "img/monsters/243.png",
     "zones": [
       "Cloaque d'Amakna"
     ]
   },
   {
     "id": 543,
-    "dofusdbId": 2588,
+    "monsterId": 2588,
     "name": "Sparoket le Lanceur",
     "step": 13,
     "type": "archi",
     "level": 69,
-    "img": "https://api.dofusdb.fr/img/monsters/572.png",
+    "img": "img/monsters/572.png",
     "zones": [
       "Arche d'Otomaï"
     ]
   },
   {
     "id": 545,
-    "dofusdbId": 2466,
+    "monsterId": 2466,
     "name": "Fanlabiz le Véloce",
     "step": 13,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/514.png",
+    "img": "img/monsters/514.png",
     "zones": [
       "Bordure de Brâkmar"
     ]
   },
   {
     "id": 546,
-    "dofusdbId": 2467,
+    "monsterId": 2467,
     "name": "Fandanleuil le Précis",
     "step": 13,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/201.png",
+    "img": "img/monsters/201.png",
     "zones": [
       "Bordure de Brâkmar"
     ]
   },
   {
     "id": 547,
-    "dofusdbId": 2563,
+    "monsterId": 2563,
     "name": "Fantoch le Pantin",
     "step": 13,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/203.png",
+    "img": "img/monsters/203.png",
     "zones": [
       "Bordure de Brâkmar"
     ]
   },
   {
     "id": 548,
-    "dofusdbId": 2468,
+    "monsterId": 2468,
     "name": "Fantrask la Rêveuse",
     "step": 13,
     "type": "archi",
     "level": 50,
-    "img": "https://api.dofusdb.fr/img/monsters/202.png",
+    "img": "img/monsters/202.png",
     "zones": [
       "Bordure de Brâkmar"
     ]
   },
   {
     "id": 549,
-    "dofusdbId": 2545,
+    "monsterId": 2545,
     "name": "Barebourd le Comte",
     "step": 13,
     "type": "archi",
     "level": 70,
-    "img": "https://api.dofusdb.fr/img/monsters/573.png",
+    "img": "img/monsters/573.png",
     "zones": [
       "Arche d'Otomaï"
     ]
   },
   {
     "id": 550,
-    "dofusdbId": 2579,
+    "monsterId": 2579,
     "name": "Nerdeubeu le Flagellant",
     "step": 13,
     "type": "archi",
     "level": 138,
-    "img": "https://api.dofusdb.fr/img/monsters/598.png",
+    "img": "img/monsters/598.png",
     "zones": [
       "Jungle obscure"
     ]
   },
   {
     "id": 553,
-    "dofusdbId": 2428,
+    "monsterId": 2428,
     "name": "Crok le Beau",
     "step": 14,
     "type": "archi",
     "level": 77,
-    "img": "https://api.dofusdb.fr/img/monsters/152.png",
+    "img": "img/monsters/152.png",
     "zones": [
       "Marécages d'Amakna",
       "Marécages nauséabonds",
@@ -3013,36 +3013,36 @@
   },
   {
     "id": 552,
-    "dofusdbId": 2547,
+    "monsterId": 2547,
     "name": "Toufou le Benêt",
     "step": 14,
     "type": "archi",
     "level": 109,
-    "img": "https://api.dofusdb.fr/img/monsters/558.png",
+    "img": "img/monsters/558.png",
     "zones": [
       "Plaines herbeuses"
     ]
   },
   {
     "id": 551,
-    "dofusdbId": 2561,
+    "monsterId": 2561,
     "name": "Crathdogue le Cruel",
     "step": 14,
     "type": "archi",
     "level": 108,
-    "img": "https://api.dofusdb.fr/img/monsters/561.png",
+    "img": "img/monsters/561.png",
     "zones": [
       "Plaines herbeuses"
     ]
   },
   {
     "id": 554,
-    "dofusdbId": 2472,
+    "monsterId": 2472,
     "name": "Alhoui le Répondeur",
     "step": 14,
     "type": "archi",
     "level": 160,
-    "img": "https://api.dofusdb.fr/img/monsters/682.png",
+    "img": "img/monsters/682.png",
     "zones": [
       "Dents de Pierre",
       "Village des Kanigs"
@@ -3050,12 +3050,12 @@
   },
   {
     "id": 555,
-    "dofusdbId": 2474,
+    "monsterId": 2474,
     "name": "Pantacour le Long",
     "step": 14,
     "type": "archi",
     "level": 158,
-    "img": "https://api.dofusdb.fr/img/monsters/684.png",
+    "img": "img/monsters/684.png",
     "zones": [
       "Dents de Pierre",
       "Village des Kanigs"
@@ -3063,12 +3063,12 @@
   },
   {
     "id": 556,
-    "dofusdbId": 2476,
+    "monsterId": 2476,
     "name": "Orfélyre le Charmeur",
     "step": 14,
     "type": "archi",
     "level": 159,
-    "img": "https://api.dofusdb.fr/img/monsters/686.png",
+    "img": "img/monsters/686.png",
     "zones": [
       "Dents de Pierre",
       "Village des Kanigs"
@@ -3076,12 +3076,12 @@
   },
   {
     "id": 557,
-    "dofusdbId": 2473,
+    "monsterId": 2473,
     "name": "Félyssion la Gourmande",
     "step": 14,
     "type": "archi",
     "level": 158,
-    "img": "https://api.dofusdb.fr/img/monsters/683.png",
+    "img": "img/monsters/683.png",
     "zones": [
       "Dents de Pierre",
       "Village des Kanigs"
@@ -3089,12 +3089,12 @@
   },
   {
     "id": 558,
-    "dofusdbId": 2475,
+    "monsterId": 2475,
     "name": "Kanibière l'Encordée",
     "step": 14,
     "type": "archi",
     "level": 159,
-    "img": "https://api.dofusdb.fr/img/monsters/685.png",
+    "img": "img/monsters/685.png",
     "zones": [
       "Dents de Pierre",
       "Village des Kanigs"
@@ -3102,168 +3102,168 @@
   },
   {
     "id": 559,
-    "dofusdbId": 2503,
+    "monsterId": 2503,
     "name": "Kanasukr le Mielleux",
     "step": 14,
     "type": "archi",
     "level": 70,
-    "img": "https://api.dofusdb.fr/img/monsters/175.png",
+    "img": "img/monsters/175.png",
     "zones": [
       "Routes Rocailleuses"
     ]
   },
   {
     "id": 560,
-    "dofusdbId": 2580,
+    "monsterId": 2580,
     "name": "Mufguedin le Suprême",
     "step": 14,
     "type": "archi",
     "level": 106,
-    "img": "https://api.dofusdb.fr/img/monsters/592.png",
+    "img": "img/monsters/592.png",
     "zones": [
       "Plaines herbeuses"
     ]
   },
   {
     "id": 561,
-    "dofusdbId": 2337,
+    "monsterId": 2337,
     "name": "Muloufok l'Hilarant",
     "step": 14,
     "type": "archi",
     "level": 100,
-    "img": "https://api.dofusdb.fr/img/monsters/52.png",
+    "img": "img/monsters/52.png",
     "zones": [
       "Hauts des Hurlements"
     ]
   },
   {
     "id": 562,
-    "dofusdbId": 2598,
+    "monsterId": 2598,
     "name": "Bonpake le Chavireur",
     "step": 14,
     "type": "archi",
     "level": 130,
-    "img": "https://api.dofusdb.fr/img/monsters/703.png",
+    "img": "img/monsters/703.png",
     "zones": [
       "Terrdala"
     ]
   },
   {
     "id": 563,
-    "dofusdbId": 2571,
+    "monsterId": 2571,
     "name": "Kido l'Âtre",
     "step": 14,
     "type": "archi",
     "level": 107,
-    "img": "https://api.dofusdb.fr/img/monsters/593.png",
+    "img": "img/monsters/593.png",
     "zones": [
       "Plaines herbeuses"
     ]
   },
   {
     "id": 564,
-    "dofusdbId": 2572,
+    "monsterId": 2572,
     "name": "Kilimanj'haro le Grimpeur",
     "step": 14,
     "type": "archi",
     "level": 110,
-    "img": "https://api.dofusdb.fr/img/monsters/594.png",
+    "img": "img/monsters/594.png",
     "zones": [
       "Plaines herbeuses"
     ]
   },
   {
     "id": 565,
-    "dofusdbId": 2448,
+    "monsterId": 2448,
     "name": "Larvaloeil l'Émue",
     "step": 14,
     "type": "archi",
     "level": 64,
-    "img": "https://api.dofusdb.fr/img/monsters/676.png",
+    "img": "img/monsters/676.png",
     "zones": [
       "Champs de Cania"
     ]
   },
   {
     "id": 566,
-    "dofusdbId": 2447,
+    "monsterId": 2447,
     "name": "Souristiti l'Immortalisée",
     "step": 14,
     "type": "archi",
     "level": 62,
-    "img": "https://api.dofusdb.fr/img/monsters/182.png",
+    "img": "img/monsters/182.png",
     "zones": [
       "Champs de Cania"
     ]
   },
   {
     "id": 567,
-    "dofusdbId": 2446,
+    "monsterId": 2446,
     "name": "Bourde le Maladroit",
     "step": 14,
     "type": "archi",
     "level": 59,
-    "img": "https://api.dofusdb.fr/img/monsters/675.png",
+    "img": "img/monsters/675.png",
     "zones": [
       "Champs de Cania"
     ]
   },
   {
     "id": 568,
-    "dofusdbId": 2445,
+    "monsterId": 2445,
     "name": "Fouflay le Retombé",
     "step": 14,
     "type": "archi",
     "level": 72,
-    "img": "https://api.dofusdb.fr/img/monsters/674.png",
+    "img": "img/monsters/674.png",
     "zones": [
       "Routes Rocailleuses"
     ]
   },
   {
     "id": 569,
-    "dofusdbId": 2461,
+    "monsterId": 2461,
     "name": "Dragonienne l'Econome",
     "step": 14,
     "type": "archi",
     "level": 120,
-    "img": "https://api.dofusdb.fr/img/monsters/480.png",
+    "img": "img/monsters/480.png",
     "zones": [
       "Sanctuaire des Dragoeufs"
     ]
   },
   {
     "id": 570,
-    "dofusdbId": 2497,
+    "monsterId": 2497,
     "name": "Guerrite le Veilleur",
     "step": 14,
     "type": "archi",
     "level": 112,
-    "img": "https://api.dofusdb.fr/img/monsters/416.png",
+    "img": "img/monsters/416.png",
     "zones": [
       "Vallée de la Morh'Kitu"
     ]
   },
   {
     "id": 571,
-    "dofusdbId": 2412,
+    "monsterId": 2412,
     "name": "Lichangora l'Immaculée",
     "step": 15,
     "type": "archi",
     "level": 140,
-    "img": "https://api.dofusdb.fr/img/monsters/669.png",
+    "img": "img/monsters/669.png",
     "zones": [
       "Aerdala"
     ]
   },
   {
     "id": 572,
-    "dofusdbId": 2543,
+    "monsterId": 2543,
     "name": "Craquecrac l'Endurant",
     "step": 15,
     "type": "archi",
     "level": 70,
-    "img": "https://api.dofusdb.fr/img/monsters/694.png",
+    "img": "img/monsters/694.png",
     "zones": [
       "Montagne basse des Craqueleurs",
       "Plaines Rocheuses"
@@ -3271,12 +3271,12 @@
   },
   {
     "id": 573,
-    "dofusdbId": 2306,
+    "monsterId": 2306,
     "name": "Warkolad l'Etreinte",
     "step": 15,
     "type": "archi",
     "level": 82,
-    "img": "https://api.dofusdb.fr/img/monsters/413.png",
+    "img": "img/monsters/413.png",
     "zones": [
       "Canyon sauvage",
       "Forêt de Kaliptus"
@@ -3284,180 +3284,180 @@
   },
   {
     "id": 574,
-    "dofusdbId": 2511,
+    "monsterId": 2511,
     "name": "Inopenope le Négatif",
     "step": 15,
     "type": "archi",
     "level": 140,
-    "img": "https://api.dofusdb.fr/img/monsters/690.png",
+    "img": "img/monsters/690.png",
     "zones": [
       "Aerdala"
     ]
   },
   {
     "id": 575,
-    "dofusdbId": 2388,
+    "monsterId": 2388,
     "name": "Abrakanette l'Encapsulé",
     "step": 15,
     "type": "archi",
     "level": 90,
-    "img": "https://api.dofusdb.fr/img/monsters/144.png",
+    "img": "img/monsters/144.png",
     "zones": [
       "Forêt Sombre"
     ]
   },
   {
     "id": 576,
-    "dofusdbId": 2414,
+    "monsterId": 2414,
     "name": "Tétonée la Plantureuse",
     "step": 15,
     "type": "archi",
     "level": 130,
-    "img": "https://api.dofusdb.fr/img/monsters/670.png",
+    "img": "img/monsters/670.png",
     "zones": [
       "Terrdala"
     ]
   },
   {
     "id": 577,
-    "dofusdbId": 2482,
+    "monsterId": 2482,
     "name": "Fossamoel le Juteux",
     "step": 15,
     "type": "archi",
     "level": 112,
-    "img": "https://api.dofusdb.fr/img/monsters/426.png",
+    "img": "img/monsters/426.png",
     "zones": [
       "Cimetière primitif"
     ]
   },
   {
     "id": 578,
-    "dofusdbId": 2495,
+    "monsterId": 2495,
     "name": "Gloubibou le Gars",
     "step": 15,
     "type": "archi",
     "level": 100,
-    "img": "https://api.dofusdb.fr/img/monsters/115.png",
+    "img": "img/monsters/115.png",
     "zones": [
       "Jungle Interdite"
     ]
   },
   {
     "id": 579,
-    "dofusdbId": 2515,
+    "monsterId": 2515,
     "name": "Koasossyal le Psychopathe",
     "step": 15,
     "type": "archi",
     "level": 88,
-    "img": "https://api.dofusdb.fr/img/monsters/435.png",
+    "img": "img/monsters/435.png",
     "zones": [
       "Forêt de Kaliptus"
     ]
   },
   {
     "id": 580,
-    "dofusdbId": 2271,
+    "monsterId": 2271,
     "name": "Pékeutar le Tireur",
     "step": 15,
     "type": "archi",
     "level": 88,
-    "img": "https://api.dofusdb.fr/img/monsters/436.png",
+    "img": "img/monsters/436.png",
     "zones": [
       "Lacs enchantés"
     ]
   },
   {
     "id": 581,
-    "dofusdbId": 2270,
+    "monsterId": 2270,
     "name": "Piradain le Pingre",
     "step": 15,
     "type": "archi",
     "level": 88,
-    "img": "https://api.dofusdb.fr/img/monsters/434.png",
+    "img": "img/monsters/434.png",
     "zones": [
       "Lacs enchantés"
     ]
   },
   {
     "id": 582,
-    "dofusdbId": 2386,
+    "monsterId": 2386,
     "name": "Abraklette le Fondant",
     "step": 15,
     "type": "archi",
     "level": 90,
-    "img": "https://api.dofusdb.fr/img/monsters/346.png",
+    "img": "img/monsters/346.png",
     "zones": [
       "Forêt Sombre"
     ]
   },
   {
     "id": 583,
-    "dofusdbId": 2429,
+    "monsterId": 2429,
     "name": "Koamag'oel le Défiguré",
     "step": 15,
     "type": "archi",
     "level": 114,
-    "img": "https://api.dofusdb.fr/img/monsters/424.png",
+    "img": "img/monsters/424.png",
     "zones": [
       "Cimetière primitif"
     ]
   },
   {
     "id": 584,
-    "dofusdbId": 2577,
+    "monsterId": 2577,
     "name": "Meuroup le Prêtre",
     "step": 15,
     "type": "archi",
     "level": 155,
-    "img": "https://api.dofusdb.fr/img/monsters/570.png",
+    "img": "img/monsters/570.png",
     "zones": [
       "Tronc de l'arbre Hakam"
     ]
   },
   {
     "id": 585,
-    "dofusdbId": 2398,
+    "monsterId": 2398,
     "name": "Rooroku l'Imposant",
     "step": 15,
     "type": "archi",
     "level": 140,
-    "img": "https://api.dofusdb.fr/img/monsters/667.png",
+    "img": "img/monsters/667.png",
     "zones": [
       "Aerdala"
     ]
   },
   {
     "id": 586,
-    "dofusdbId": 2464,
+    "monsterId": 2464,
     "name": "Dragdikal le Décisif",
     "step": 15,
     "type": "archi",
     "level": 120,
-    "img": "https://api.dofusdb.fr/img/monsters/478.png",
+    "img": "img/monsters/478.png",
     "zones": [
       "Sanctuaire des Dragoeufs"
     ]
   },
   {
     "id": 587,
-    "dofusdbId": 2452,
+    "monsterId": 2452,
     "name": "Dragobert le Monarque",
     "step": 15,
     "type": "archi",
     "level": 120,
-    "img": "https://api.dofusdb.fr/img/monsters/482.png",
+    "img": "img/monsters/482.png",
     "zones": [
       "Sanctuaire des Dragoeufs"
     ]
   },
   {
     "id": 588,
-    "dofusdbId": 2562,
+    "monsterId": 2562,
     "name": "Diskord le Belliqueux",
     "step": 15,
     "type": "archi",
     "level": 126,
-    "img": "https://api.dofusdb.fr/img/monsters/579.png",
+    "img": "img/monsters/579.png",
     "zones": [
       "Village de la Canopée",
       "Village des Zoths"
@@ -3465,108 +3465,108 @@
   },
   {
     "id": 589,
-    "dofusdbId": 2550,
+    "monsterId": 2550,
     "name": "Brouste l'Humiliant",
     "step": 15,
     "type": "archi",
     "level": 139,
-    "img": "https://api.dofusdb.fr/img/monsters/597.png",
+    "img": "img/monsters/597.png",
     "zones": [
       "Jungle obscure"
     ]
   },
   {
     "id": 590,
-    "dofusdbId": 2546,
+    "monsterId": 2546,
     "name": "Bitoven le Musicien",
     "step": 15,
     "type": "archi",
     "level": 142,
-    "img": "https://api.dofusdb.fr/img/monsters/566.png",
+    "img": "img/monsters/566.png",
     "zones": [
       "Jungle obscure"
     ]
   },
   {
     "id": 591,
-    "dofusdbId": 2360,
+    "monsterId": 2360,
     "name": "Ecorfé la Vive",
     "step": 16,
     "type": "archi",
     "level": 140,
-    "img": "https://api.dofusdb.fr/img/monsters/599.png",
+    "img": "img/monsters/599.png",
     "zones": [
       "Jungle obscure"
     ]
   },
   {
     "id": 592,
-    "dofusdbId": 2565,
+    "monsterId": 2565,
     "name": "Floanna la Blonde",
     "step": 16,
     "type": "archi",
     "level": 141,
-    "img": "https://api.dofusdb.fr/img/monsters/564.png",
+    "img": "img/monsters/564.png",
     "zones": [
       "Jungle obscure"
     ]
   },
   {
     "id": 593,
-    "dofusdbId": 2519,
+    "monsterId": 2519,
     "name": "Koalvissie le Chauve",
     "step": 16,
     "type": "archi",
     "level": 114,
-    "img": "https://api.dofusdb.fr/img/monsters/411.png",
+    "img": "img/monsters/411.png",
     "zones": [
       "Vallée de la Morh'Kitu"
     ]
   },
   {
     "id": 594,
-    "dofusdbId": 2514,
+    "monsterId": 2514,
     "name": "Koalaboi le Calorifère",
     "step": 16,
     "type": "archi",
     "level": 116,
-    "img": "https://api.dofusdb.fr/img/monsters/422.png",
+    "img": "img/monsters/422.png",
     "zones": [
       "Vallée de la Morh'Kitu"
     ]
   },
   {
     "id": 595,
-    "dofusdbId": 2528,
+    "monsterId": 2528,
     "name": "Mamakomou l'Âge",
     "step": 16,
     "type": "archi",
     "level": 98,
-    "img": "https://api.dofusdb.fr/img/monsters/421.png",
+    "img": "img/monsters/421.png",
     "zones": [
       "Canyon sauvage"
     ]
   },
   {
     "id": 596,
-    "dofusdbId": 2534,
+    "monsterId": 2534,
     "name": "Momikonos la Bandelette",
     "step": 16,
     "type": "archi",
     "level": 118,
-    "img": "https://api.dofusdb.fr/img/monsters/425.png",
+    "img": "img/monsters/425.png",
     "zones": [
       "Cimetière primitif"
     ]
   },
   {
     "id": 597,
-    "dofusdbId": 2363,
+    "monsterId": 2363,
     "name": "Bouliver le Géant",
     "step": 16,
     "type": "archi",
     "level": 107,
-    "img": "https://api.dofusdb.fr/img/monsters/583.png",
+    "img": "img/monsters/583.png",
     "zones": [
       "Tourbière nauséabonde",
       "Tourbière sans fond"
@@ -3574,24 +3574,24 @@
   },
   {
     "id": 598,
-    "dofusdbId": 2307,
+    "monsterId": 2307,
     "name": "Wara l'Amer",
     "step": 16,
     "type": "archi",
     "level": 118,
-    "img": "https://api.dofusdb.fr/img/monsters/412.png",
+    "img": "img/monsters/412.png",
     "zones": [
       "Vallée de la Morh'Kitu"
     ]
   },
   {
     "id": 599,
-    "dofusdbId": 2566,
+    "monsterId": 2566,
     "name": "Gastroth la Contagieuse",
     "step": 16,
     "type": "archi",
     "level": 129,
-    "img": "https://api.dofusdb.fr/img/monsters/577.png",
+    "img": "img/monsters/577.png",
     "zones": [
       "Village de la Canopée",
       "Village des Zoths"
@@ -3599,12 +3599,12 @@
   },
   {
     "id": 600,
-    "dofusdbId": 2569,
+    "monsterId": 2569,
     "name": "Guerumoth le Collant",
     "step": 16,
     "type": "archi",
     "level": 132,
-    "img": "https://api.dofusdb.fr/img/monsters/578.png",
+    "img": "img/monsters/578.png",
     "zones": [
       "Village de la Canopée",
       "Village des Zoths"
@@ -3612,12 +3612,12 @@
   },
   {
     "id": 601,
-    "dofusdbId": 2361,
+    "monsterId": 2361,
     "name": "Tourbiket le Virevoletant",
     "step": 16,
     "type": "archi",
     "level": 112,
-    "img": "https://api.dofusdb.fr/img/monsters/582.png",
+    "img": "img/monsters/582.png",
     "zones": [
       "Tourbière nauséabonde",
       "Tourbière sans fond"
@@ -3625,24 +3625,24 @@
   },
   {
     "id": 602,
-    "dofusdbId": 2544,
+    "monsterId": 2544,
     "name": "Abrakine le Sombre",
     "step": 16,
     "type": "archi",
     "level": 143,
-    "img": "https://api.dofusdb.fr/img/monsters/601.png",
+    "img": "img/monsters/601.png",
     "zones": [
       "Jungle obscure"
     ]
   },
   {
     "id": 603,
-    "dofusdbId": 2454,
+    "monsterId": 2454,
     "name": "Dragminster le Magicien",
     "step": 16,
     "type": "archi",
     "level": 100,
-    "img": "https://api.dofusdb.fr/img/monsters/491.png",
+    "img": "img/monsters/491.png",
     "zones": [
       "Souterrains des Dragoeufs",
       "Village des Dragoeufs"
@@ -3650,12 +3650,12 @@
   },
   {
     "id": 606,
-    "dofusdbId": 2460,
+    "monsterId": 2460,
     "name": "Drageaufol la Joyeuse",
     "step": 16,
     "type": "archi",
     "level": 100,
-    "img": "https://api.dofusdb.fr/img/monsters/490.png",
+    "img": "img/monsters/490.png",
     "zones": [
       "Souterrains des Dragoeufs",
       "Village des Dragoeufs"
@@ -3663,12 +3663,12 @@
   },
   {
     "id": 604,
-    "dofusdbId": 2456,
+    "monsterId": 2456,
     "name": "Dragtarus le Bellâtre",
     "step": 16,
     "type": "archi",
     "level": 100,
-    "img": "https://api.dofusdb.fr/img/monsters/492.png",
+    "img": "img/monsters/492.png",
     "zones": [
       "Souterrains des Dragoeufs",
       "Village des Dragoeufs"
@@ -3676,12 +3676,12 @@
   },
   {
     "id": 605,
-    "dofusdbId": 2458,
+    "monsterId": 2458,
     "name": "Draquetteur le Voleur",
     "step": 16,
     "type": "archi",
     "level": 100,
-    "img": "https://api.dofusdb.fr/img/monsters/481.png",
+    "img": "img/monsters/481.png",
     "zones": [
       "Souterrains des Dragoeufs",
       "Village des Dragoeufs"
@@ -3689,84 +3689,84 @@
   },
   {
     "id": 608,
-    "dofusdbId": 2512,
+    "monsterId": 2512,
     "name": "Fangshui la Dysorthographiée",
     "step": 16,
     "type": "archi",
     "level": 140,
-    "img": "https://api.dofusdb.fr/img/monsters/691.png",
+    "img": "img/monsters/691.png",
     "zones": [
       "Aerdala"
     ]
   },
   {
     "id": 607,
-    "dofusdbId": 2278,
+    "monsterId": 2278,
     "name": "Pétarfoutu le Mouillé",
     "step": 16,
     "type": "archi",
     "level": 140,
-    "img": "https://api.dofusdb.fr/img/monsters/659.png",
+    "img": "img/monsters/659.png",
     "zones": [
       "Feudala"
     ]
   },
   {
     "id": 610,
-    "dofusdbId": 2462,
+    "monsterId": 2462,
     "name": "Drakolage le Tentateur",
     "step": 16,
     "type": "archi",
     "level": 98,
-    "img": "https://api.dofusdb.fr/img/monsters/427.png",
+    "img": "img/monsters/427.png",
     "zones": [
       "Canyon sauvage"
     ]
   },
   {
     "id": 611,
-    "dofusdbId": 2567,
+    "monsterId": 2567,
     "name": "Faufoll la Joyeuse",
     "step": 16,
     "type": "archi",
     "level": 120,
-    "img": "https://api.dofusdb.fr/img/monsters/433.png",
+    "img": "img/monsters/433.png",
     "zones": [
       "Vallée de la Morh'Kitu"
     ]
   },
   {
     "id": 609,
-    "dofusdbId": 2526,
+    "monsterId": 2526,
     "name": "Bigbadaboum l'Élémentaire",
     "step": 17,
     "type": "archi",
     "level": 140,
-    "img": "https://api.dofusdb.fr/img/monsters/692.png",
+    "img": "img/monsters/692.png",
     "zones": [
       "Feudala"
     ]
   },
   {
     "id": 612,
-    "dofusdbId": 2531,
+    "monsterId": 2531,
     "name": "Maître Koantik le Théoricien",
     "step": 17,
     "type": "archi",
     "level": 120,
-    "img": "https://api.dofusdb.fr/img/monsters/423.png",
+    "img": "img/monsters/423.png",
     "zones": [
       "Cimetière primitif"
     ]
   },
   {
     "id": 613,
-    "dofusdbId": 2383,
+    "monsterId": 2383,
     "name": "Poolopo la Traditionnelle",
     "step": 17,
     "type": "archi",
     "level": 158,
-    "img": "https://api.dofusdb.fr/img/monsters/567.png",
+    "img": "img/monsters/567.png",
     "zones": [
       "Feuillage de l'arbre Hakam",
       "Tronc de l'arbre Hakam"
@@ -3774,24 +3774,24 @@
   },
   {
     "id": 614,
-    "dofusdbId": 2300,
+    "monsterId": 2300,
     "name": "Trooyé l'Oxydé",
     "step": 17,
     "type": "archi",
     "level": 120,
-    "img": "https://api.dofusdb.fr/img/monsters/129.png",
+    "img": "img/monsters/129.png",
     "zones": [
       "Bois de Litneg"
     ]
   },
   {
     "id": 615,
-    "dofusdbId": 2587,
+    "monsterId": 2587,
     "name": "Seripoth l'Ennemi",
     "step": 17,
     "type": "archi",
     "level": 135,
-    "img": "https://api.dofusdb.fr/img/monsters/580.png",
+    "img": "img/monsters/580.png",
     "zones": [
       "Village de la Canopée",
       "Village des Zoths"
@@ -3799,12 +3799,12 @@
   },
   {
     "id": 616,
-    "dofusdbId": 2570,
+    "monsterId": 2570,
     "name": "Kaskapointhe la Couverte",
     "step": 17,
     "type": "archi",
     "level": 160,
-    "img": "https://api.dofusdb.fr/img/monsters/568.png",
+    "img": "img/monsters/568.png",
     "zones": [
       "Feuillage de l'arbre Hakam",
       "Tronc de l'arbre Hakam"
@@ -3812,12 +3812,12 @@
   },
   {
     "id": 617,
-    "dofusdbId": 2382,
+    "monsterId": 2382,
     "name": "Toutouf le Velu",
     "step": 17,
     "type": "archi",
     "level": 160,
-    "img": "https://api.dofusdb.fr/img/monsters/559.png",
+    "img": "img/monsters/559.png",
     "zones": [
       "Feuillage de l'arbre Hakam",
       "Tronc de l'arbre Hakam"
@@ -3825,24 +3825,24 @@
   },
   {
     "id": 618,
-    "dofusdbId": 2381,
+    "monsterId": 2381,
     "name": "Abrinos le Clair",
     "step": 17,
     "type": "archi",
     "level": 160,
-    "img": "https://api.dofusdb.fr/img/monsters/571.png",
+    "img": "img/monsters/571.png",
     "zones": [
       "Tronc de l'arbre Hakam"
     ]
   },
   {
     "id": 619,
-    "dofusdbId": 2578,
+    "monsterId": 2578,
     "name": "Don Kizoth l'Obstiné",
     "step": 17,
     "type": "archi",
     "level": 138,
-    "img": "https://api.dofusdb.fr/img/monsters/576.png",
+    "img": "img/monsters/576.png",
     "zones": [
       "Village de la Canopée",
       "Village des Zoths"
@@ -3850,96 +3850,96 @@
   },
   {
     "id": 620,
-    "dofusdbId": 2553,
+    "monsterId": 2553,
     "name": "Chamilero le Malchanceux",
     "step": 17,
     "type": "archi",
     "level": 180,
-    "img": "https://api.dofusdb.fr/img/monsters/635.png",
+    "img": "img/monsters/635.png",
     "zones": [
       "Domaine des Fungus"
     ]
   },
   {
     "id": 621,
-    "dofusdbId": 2303,
+    "monsterId": 2303,
     "name": "Crachefouxtre le Surpris",
     "step": 17,
     "type": "archi",
     "level": 140,
-    "img": "https://api.dofusdb.fr/img/monsters/660.png",
+    "img": "img/monsters/660.png",
     "zones": [
       "Feudala"
     ]
   },
   {
     "id": 622,
-    "dofusdbId": 2601,
+    "monsterId": 2601,
     "name": "Tromplamor le Survivant",
     "step": 17,
     "type": "archi",
     "level": 180,
-    "img": "https://api.dofusdb.fr/img/monsters/634.png",
+    "img": "img/monsters/634.png",
     "zones": [
       "Domaine des Fungus"
     ]
   },
   {
     "id": 623,
-    "dofusdbId": 2552,
+    "monsterId": 2552,
     "name": "Chamoute le Duveteux",
     "step": 17,
     "type": "archi",
     "level": 180,
-    "img": "https://api.dofusdb.fr/img/monsters/636.png",
+    "img": "img/monsters/636.png",
     "zones": [
       "Caverne des Fungus"
     ]
   },
   {
     "id": 630,
-    "dofusdbId": 2370,
+    "monsterId": 2370,
     "name": "Tsucékoi la Colporteuse",
     "step": 17,
     "type": "archi",
     "level": 160,
-    "img": "https://api.dofusdb.fr/img/monsters/664.png",
+    "img": "img/monsters/664.png",
     "zones": [
       "Cimetière de Grobe"
     ]
   },
   {
     "id": 629,
-    "dofusdbId": 2469,
+    "monsterId": 2469,
     "name": "Tambouille le Gastronome",
     "step": 17,
     "type": "archi",
     "level": 160,
-    "img": "https://api.dofusdb.fr/img/monsters/679.png",
+    "img": "img/monsters/679.png",
     "zones": [
       "Cimetière de Grobe"
     ]
   },
   {
     "id": 626,
-    "dofusdbId": 2373,
+    "monsterId": 2373,
     "name": "Champoul l'Illuminé",
     "step": 17,
     "type": "archi",
     "level": 180,
-    "img": "https://api.dofusdb.fr/img/monsters/638.png",
+    "img": "img/monsters/638.png",
     "zones": [
       "Caverne des Fungus"
     ]
   },
   {
     "id": 627,
-    "dofusdbId": 2551,
+    "monsterId": 2551,
     "name": "Champolyon le Polyglotte",
     "step": 17,
     "type": "archi",
     "level": 180,
-    "img": "https://api.dofusdb.fr/img/monsters/639.png",
+    "img": "img/monsters/639.png",
     "zones": [
       "Caverne des Fungus",
       "Domaine des Fungus"
@@ -3947,12 +3947,12 @@
   },
   {
     "id": 628,
-    "dofusdbId": 2600,
+    "monsterId": 2600,
     "name": "Champmé le Méchant",
     "step": 17,
     "type": "archi",
     "level": 180,
-    "img": "https://api.dofusdb.fr/img/monsters/637.png",
+    "img": "img/monsters/637.png",
     "zones": [
       "Caverne des Fungus",
       "Domaine des Fungus"
@@ -3960,48 +3960,48 @@
   },
   {
     "id": 625,
-    "dofusdbId": 2471,
+    "monsterId": 2471,
     "name": "Onabuémangé la Rassasiée",
     "step": 17,
     "type": "archi",
     "level": 160,
-    "img": "https://api.dofusdb.fr/img/monsters/681.png",
+    "img": "img/monsters/681.png",
     "zones": [
       "Cimetière de Grobe"
     ]
   },
   {
     "id": 624,
-    "dofusdbId": 2374,
+    "monsterId": 2374,
     "name": "Jiankor le Radoteur",
     "step": 17,
     "type": "archi",
     "level": 160,
-    "img": "https://api.dofusdb.fr/img/monsters/665.png",
+    "img": "img/monsters/665.png",
     "zones": [
       "Cimetière de Grobe"
     ]
   },
   {
     "id": 631,
-    "dofusdbId": 2597,
+    "monsterId": 2597,
     "name": "Tronquette la Réduite",
     "step": 18,
     "type": "archi",
     "level": 140,
-    "img": "https://api.dofusdb.fr/img/monsters/702.png",
+    "img": "img/monsters/702.png",
     "zones": [
       "Feudala"
     ]
   },
   {
     "id": 632,
-    "dofusdbId": 2614,
+    "monsterId": 2614,
     "name": "Roy le Merlin",
     "step": 18,
     "type": "archi",
     "level": 189,
-    "img": "https://api.dofusdb.fr/img/monsters/581.png",
+    "img": "img/monsters/581.png",
     "zones": [
       "Tourbière nauséabonde",
       "Tourbière sans fond"
@@ -4009,48 +4009,48 @@
   },
   {
     "id": 635,
-    "dofusdbId": 2564,
+    "monsterId": 2564,
     "name": "Madgang le Docteur",
     "step": 18,
     "type": "archi",
     "level": 170,
-    "img": "https://api.dofusdb.fr/img/monsters/696.png",
+    "img": "img/monsters/696.png",
     "zones": [
       "Mont des Tombeaux"
     ]
   },
   {
     "id": 633,
-    "dofusdbId": 2483,
+    "monsterId": 2483,
     "name": "Bakaglace le Congelé",
     "step": 18,
     "type": "archi",
     "level": 170,
-    "img": "https://api.dofusdb.fr/img/monsters/688.png",
+    "img": "img/monsters/688.png",
     "zones": [
       "Mont des Tombeaux"
     ]
   },
   {
     "id": 634,
-    "dofusdbId": 2470,
+    "monsterId": 2470,
     "name": "Kaonucléair l'Instable",
     "step": 18,
     "type": "archi",
     "level": 170,
-    "img": "https://api.dofusdb.fr/img/monsters/680.png",
+    "img": "img/monsters/680.png",
     "zones": [
       "Mont des Tombeaux"
     ]
   },
   {
     "id": 636,
-    "dofusdbId": 2477,
+    "monsterId": 2477,
     "name": "Tsumani l'Inondeur",
     "step": 18,
     "type": "archi",
     "level": 170,
-    "img": "https://api.dofusdb.fr/img/monsters/687.png",
+    "img": "img/monsters/687.png",
     "zones": [
       "Mont des Tombeaux"
     ]
