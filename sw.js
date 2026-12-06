@@ -14,7 +14,7 @@
 // et les autres outils de cila.camelia-studio.org) : on ne touche qu'aux caches
 // portant ce préfixe.
 const PREFIX = 'moisson-rouge-';
-const CACHE = `${PREFIX}v2`;
+const CACHE = `${PREFIX}v3`;
 const IMAGES = `${PREFIX}images-v2`;
 const IMAGE_ROOT = new URL('img/', self.registration.scope);
 

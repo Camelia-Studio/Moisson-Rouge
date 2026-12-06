@@ -489,6 +489,14 @@ button:disabled {
         url("../assets/illustrations/otomai-ogrest.webp") center 54% / cover no-repeat #241813;
 }
 
+@supports (mask-image: radial-gradient(#000, transparent)) {
+    .ring-inner {
+        /* Gecko découpe autrement les couches du fond une à une au bord arrondi. */
+        border-radius: 0;
+        mask-image: radial-gradient(circle closest-side, #000 calc(100% - 0.6px), transparent 100%);
+    }
+}
+
 .ring-value {
     font-family: var(--font-display);
     font-size: clamp(2.15rem, 4vw, 3.25rem);
