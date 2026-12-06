@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Extrait les cibles de L'Éternelle Moisson et leurs images du client Dofus Unity.
+// Extrait les cibles de L'Éternelle Moisson, leurs images et la carte du client Dofus Unity.
 
 import { execFile } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { constants } from 'node:fs';
-import { access, copyFile, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { access, copyFile, mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
 
@@ -49,7 +49,8 @@ async function extract(temp, ...args) {
 }
 
 async function readClient(client, content, temp) {
-    const bundles = TABLES.map((table) => `${content}/Data/data_assets_${table.toLowerCase()}dataroot.asset.bundle`);
+    const bundles = [...TABLES, 'SuperAreas', 'WorldMaps']
+        .map((table) => `${content}/Data/data_assets_${table.toLowerCase()}dataroot.asset.bundle`);
     const manifest = join(temp, 'tables.json');
     await writeFile(manifest, JSON.stringify(bundles));
     await extract(temp, 'data', '--output', temp, '--process-reference', 'json', manifest, client);
@@ -150,11 +151,14 @@ function makeCatalog(game, previous) {
     return { monsters, images, ids, steps: quest.stepIds.length };
 }
 
-async function copyImages(missing, temp, client, content) {
+async function extractImages(temp, client, content, bundles) {
     const manifest = join(temp, 'pictos.json');
-    const bundles = ['Monsters/monster_assets_1x.bundle', 'Items/item_assets_1x.bundle'];
     await writeFile(manifest, JSON.stringify(bundles.map((bundle) => `${content}/Picto/${bundle}`)));
     await extract(temp, 'data', '--output', temp, '--force-texture2d', 'json', manifest, client);
+}
+
+async function copyImages(missing, temp, client, content) {
+    await extractImages(temp, client, content, ['Monsters/monster_assets_1x.bundle', 'Items/item_assets_1x.bundle']);
 
     for (const [, source] of missing) {
         if (!(await exists(join(temp, CONTENT, 'Picto', source)))) {
@@ -167,6 +171,58 @@ async function copyImages(missing, temp, client, content) {
         await copyFile(join(temp, CONTENT, 'Picto', source), path, constants.COPYFILE_EXCL).catch((error) => {
             if (error.code !== 'EEXIST') throw error;
         });
+    }
+}
+
+async function buildMap(temp, client, content, catalog) {
+    await extractImages(temp, client, content, ['Worldmaps/worldmap_assets_.bundle']);
+    const generated = join(temp, 'map-output');
+    const catalogPath = join(temp, 'monsters.json');
+    await writeFile(catalogPath, catalog);
+    const python = process.platform === 'win32' ? 'python' : 'python3';
+    try {
+        const { stdout } = await run(python, [join(ROOT, 'scripts', 'import-map.py'), join(temp, CONTENT),
+            '--catalog', catalogPath, '--output', generated], { cwd: temp });
+        process.stdout.write(stdout);
+    } catch (error) {
+        if (error.code === 'ENOENT') throw new Error('Python est introuvable dans le PATH. Voir le README.');
+        throw new Error(`Import de la carte : ${error.stderr?.trim() || error.message}`);
+    }
+    return generated;
+}
+
+async function mapFiles(root) {
+    const tiles = await readdir(join(root, 'img', 'map'), { recursive: true, withFileTypes: true }).catch((error) => {
+        if (error.code === 'ENOENT') return [];
+        throw error;
+    });
+    return [...tiles.filter((entry) => entry.isFile() && entry.name.endsWith('.webp'))
+        .map((entry) => relative(root, join(entry.parentPath, entry.name))).sort(), 'map.json'];
+}
+
+async function mapChanges(generated) {
+    const stale = new Set(await mapFiles(ROOT));
+    const updates = new Map();
+    for (const path of await mapFiles(generated)) {
+        stale.delete(path);
+        const data = await readFile(join(generated, path));
+        const current = await readFile(join(ROOT, path)).catch((error) => {
+            if (error.code === 'ENOENT') return null;
+            throw error;
+        });
+        if (!current || !data.equals(current)) updates.set(path, data);
+    }
+    return { updates, stale };
+}
+
+async function replaceFile(path, data) {
+    await mkdir(dirname(path), { recursive: true });
+    const staged = `${path}.${randomUUID()}.tmp`;
+    try {
+        await writeFile(staged, data);
+        await rename(staged, path);
+    } finally {
+        await rm(staged, { force: true });
     }
 }
 
@@ -203,22 +259,21 @@ async function main() {
         }
         if (missing.length) console.log(`${missing.length} image(s) à extraire.`);
 
-        if (json === current && !missing.length) {
-            console.log('Le catalogue et les images sont à jour.');
+        const { updates, stale } = await mapChanges(await buildMap(temp, client, content, json));
+        if (updates.size || stale.size) {
+            console.log(`Carte : ${updates.size} fichier(s) à mettre à jour, ${stale.size} ancienne(s) tuile(s) à retirer.`);
+        }
+        if (json === current && !missing.length && !updates.size && !stale.size) {
+            console.log('Le catalogue, les images et la carte sont à jour.');
             return;
         }
-        if (values.check) throw new Error('Le catalogue ou les images doivent être régénérés.');
+        if (values.check) throw new Error('Le catalogue, les images ou la carte doivent être régénérés.');
         if (missing.length) await copyImages(missing, temp, client, content);
-        if (json !== current) {
-            const staged = `${OUTPUT}.${randomUUID()}.tmp`;
-            try {
-                await writeFile(staged, json);
-                await rename(staged, OUTPUT);
-            } finally {
-                await rm(staged, { force: true });
-            }
-        }
-        console.log('Catalogue et images mis à jour.');
+        // mapFiles place le manifeste après les tuiles pour publier d'abord les nouveaux fonds.
+        for (const [path, data] of updates) await replaceFile(join(ROOT, path), data);
+        for (const path of stale) await rm(join(ROOT, path), { force: true });
+        if (json !== current) await replaceFile(OUTPUT, json);
+        console.log('Synchronisation du catalogue, des images et de la carte terminée.');
     } finally {
         await rm(temp, { recursive: true, force: true });
     }

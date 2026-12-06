@@ -57,29 +57,30 @@ Quelques règles pour garder le code simple :
 
 ## Données
 
-La CI extrait le catalogue `monsters.json`, les portraits et les icônes de pierres d’âme du client Dofus Unity d’Ankama avec [PyDofus3](https://github.com/PyDofus/pydofus3). Le premier import est livré dans sa propre pull request. En attendant sa fusion, le catalogue existant s’affiche avec les noms des monstres et des pierres d’âme. Après la fusion, le site sert les images depuis le dépôt et les met en cache pour le mode hors ligne. Les données et illustrations du jeu appartiennent à Ankama.
+La CI extrait le catalogue `monsters.json`, les portraits, les icônes de pierres d’âme et les données de la carte du client Dofus Unity avec [PyDofus3](https://github.com/PyDofus/pydofus3). Les données et illustrations du jeu appartiennent à Ankama.
 
 L’import suit les objectifs « rapporter une âme » de la quête « L’Éternelle Moisson ». Il utilise les identifiants du client (`monsterId`) et préserve les identifiants de sauvegarde (`id`). Le niveau maximal de chaque monstre sert à calculer la taille des pierres d’âme nécessaires.
 
-En local, installez la CLI avec `uv` et Python 3.14, puis indiquez le dossier d’installation de Dofus ouvert depuis l’Ankama Launcher. Ce dossier contient `Dofus_Data` ou, sur macOS, `DofusContent` et `Dofus.app`.
+En local, préparez un environnement virtuel avec `uv` et Python 3.14, puis indiquez le dossier d’installation de Dofus ouvert depuis l’Ankama Launcher. Ce dossier contient `Dofus_Data` ou, sur macOS, `DofusContent` et `Dofus.app`.
 
 ```bash
-uv tool install --python 3.14 'git+https://github.com/PyDofus/pydofus3.git@1cfce8ab9073d9ab7c16be714a0f26062678b931'
+uv venv --python 3.14
+source .venv/bin/activate
+uv pip install 'pydofus3 @ git+https://github.com/PyDofus/pydofus3.git@1cfce8ab9073d9ab7c16be714a0f26062678b931' 'Pillow==11.3.0'
 npm run import -- "/chemin/vers/Dofus-dofus3"
 npm run import:check -- "/chemin/vers/Dofus-dofus3"
 ```
 
-`DOFUS_PATH` peut aussi fournir le chemin du client. L’import extrait les images manquantes. `import:check` vérifie le catalogue et la présence des images sans écrire dans le dépôt.
+`DOFUS_PATH` peut aussi fournir le chemin du client. L’import extrait les portraits et icônes manquants et régénère `map.json` et les tuiles dans `img/map/`. `import:check` compare les données générées et vérifie la présence des images sans écrire dans le dépôt.
 
-Le [workflow Gitea `import-dofus`](.gitea/workflows/import-dofus.yml) exécute l’import et les tests chaque lundi à 4 h UTC ou à la demande. Il télécharge les fichiers requis du client Linux depuis le CDN d’Ankama avec `cytrus-v6`. Sur `master`, il ouvre une pull request brouillon ou met sa branche à jour si le catalogue ou les images ont changé.
+Le [workflow Gitea `import-dofus`](.gitea/workflows/import-dofus.yml) exécute l’import et les tests chaque lundi à 4 h UTC ou à la demande. Il télécharge les fichiers requis du client Linux depuis le CDN d’Ankama avec `cytrus-v6`. Sur `master`, il ouvre une pull request brouillon ou met sa branche à jour si le catalogue, les images ou la carte ont changé.
 
 ### Carte des archimonstres
 
 L’onglet **Carte** affiche les sous-zones de chasse et partage la progression des captures avec les listes. Les tuiles WebP de 512 px sont dérivées des fonds du client à l’échelle 1. Le navigateur demande le niveau de détail adapté au zoom et à l’écran pour le cadre visible. Le mode hors ligne retrouve les fonds et les tuiles déjà chargés.
 
-Pour régénérer `map.json` et `img/map/`, utilisez le dossier `Dofus_Data/StreamingAssets/Content` extrait avec PyDofus3 comme dans le PoC. L’export doit contenir les tables `WorldMaps`, `Areas`, `SuperAreas`, `SubAreas` et `Monsters`, le dictionnaire `I18n/i18n.json` et les JPEG numérotés de `Picto/Worldmaps/worldmaps/<id>/1/` issus du bundle `worldmap_assets_.bundle`.
+Pour régénérer uniquement la carte à partir d’un export PyDofus3, utilisez le dossier `Dofus_Data/StreamingAssets/Content` et le catalogue du même client. L’export contient les tables `WorldMaps`, `Areas`, `SuperAreas`, `SubAreas` et `Monsters`, le dictionnaire `I18n/i18n.json` et les JPEG numérotés de `Picto/Worldmaps/worldmaps/<id>/1/` issus du bundle `worldmap_assets_.bundle`.
 
 ```bash
-python3 -m pip install Pillow # dans un environnement virtuel
-python3 scripts/import-map.py /chemin/vers/export/Dofus_Data/StreamingAssets/Content
+python3 scripts/import-map.py /chemin/vers/export/Dofus_Data/StreamingAssets/Content --catalog /chemin/vers/monsters.json
 ```

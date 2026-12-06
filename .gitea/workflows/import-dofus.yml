@@ -33,10 +33,7 @@ jobs:
           version: '0.13.10'
           enable-cache: false
 
-      - name: Installer PyDofus3
-        run: uv tool install --python 3.14 'git+https://github.com/PyDofus/pydofus3.git@1cfce8ab9073d9ab7c16be714a0f26062678b931'
-
-      - name: Télécharger les fichiers du client et importer la quête
+      - name: Télécharger le client et importer la quête et la carte
         shell: bash
         run: |
           set -euo pipefail
@@ -48,11 +45,14 @@ jobs:
             --game dofus --release dofus3 --platform linux --output "$temp/client" --debug \
             --select 'Dofus_Data/level0' 'Dofus_Data/StreamingAssets/version' 'Dofus_Data/StreamingAssets/aa/catalog.hash' \
             "$content/I18n/fr.bin" "$content/Data/catalog*.bin" \
-            "$content/Data/data_assets_"{quests,queststeps,questobjectives,monsters,areas,subareas,items}"dataroot.asset.bundle" \
+            "$content/Data/data_assets_"{quests,queststeps,questobjectives,monsters,areas,subareas,superareas,worldmaps,items}"dataroot.asset.bundle" \
             "$content/Picto/Monsters/catalog*.bin" "$content/Picto/Monsters/monster_assets_1x.bundle" \
-            "$content/Picto/Items/catalog*.bin" "$content/Picto/Items/item_assets_1x.bundle"
+            "$content/Picto/Items/catalog*.bin" "$content/Picto/Items/item_assets_1x.bundle" \
+            "$content/Picto/Worldmaps/catalog*.bin" "$content/Picto/Worldmaps/worldmap_assets_.bundle"
 
-          PATH="$(uv tool dir --bin):$PATH" npm run import -- "$temp/client" | tee "$RUNNER_TEMP/import-dofus.log"
+          uv run --no-project --python 3.14 \
+            --with 'pydofus3 @ git+https://github.com/PyDofus/pydofus3.git@1cfce8ab9073d9ab7c16be714a0f26062678b931' \
+            --with 'Pillow==11.3.0' npm run import -- "$temp/client" | tee "$RUNNER_TEMP/import-dofus.log"
 
       - run: npm test
 
@@ -66,9 +66,9 @@ jobs:
           BASE: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          git add -- monsters.json img/monsters img/stones
+          git add -- monsters.json img/monsters img/stones map.json img/map
           if git diff --cached --quiet; then
-            echo 'Le catalogue et les images sont à jour.'
+            echo 'Le catalogue, les images et la carte sont à jour.'
             exit 0
           fi
 
@@ -80,14 +80,14 @@ jobs:
           ref="refs/heads/$BRANCH"
           previous=$(git ls-remote origin "$ref" | cut -f1)
           git -c user.name=moisson-bot -c user.email=moisson-bot@noreply.localhost \
-            commit -m 'chore(data): synchronise les cibles de L’Éternelle Moisson'
+            commit -m 'chore(data): synchronise L’Éternelle Moisson et sa carte'
           git push --force-with-lease="$ref:$previous" origin "HEAD:$ref"
 
           body=$(jq -Rs '{
-            title: "WIP: chore(data): synchronise les cibles de L’Éternelle Moisson",
+            title: "WIP: chore(data): synchronise L’Éternelle Moisson et sa carte",
             head: env.BRANCH,
             base: env.BASE,
-            body: ("Catalogue extrait avec PyDofus3 depuis le client Linux distribué par Ankama.\n\n```text\n" + . + "```\n")
+            body: ("Catalogue et carte extraits avec PyDofus3 depuis le client Linux distribué par Ankama.\n\n```text\n" + . + "```\n")
           }' "$RUNNER_TEMP/import-dofus.log")
           status=$(curl --silent --show-error --max-time 30 --output "$RUNNER_TEMP/import-dofus-pr.json" \
             --write-out '%{http_code}' --request POST "$API/pulls" \

@@ -149,14 +149,18 @@ def import_tiles(source, destination, world):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("content", type=Path, help="Dossier Dofus_Data/StreamingAssets/Content extrait")
+    parser.add_argument("--catalog", type=Path, default=ROOT / "monsters.json", help="Catalogue du même client")
+    parser.add_argument("--output", type=Path, default=ROOT, help="Dossier cible pour map.json et img/map")
     options = parser.parse_args()
-    catalog = read_json(ROOT / "monsters.json")
+    catalog = read_json(options.catalog)
     world_zones = collect_zones(options.content, catalog)
     if not world_zones or world_zones[0][0]["id"] != 1:
         raise ValueError("La carte du Monde des Douze est introuvable.")
 
+    images = options.output / "img"
+    images.mkdir(parents=True, exist_ok=True)
     worlds = []
-    with TemporaryDirectory(dir=ROOT / "img") as temporary:
+    with TemporaryDirectory(dir=images) as temporary:
         staging = Path(temporary) / "map"
         for world, name, zones in world_zones:
             world_id = world["id"]
@@ -165,12 +169,12 @@ def main():
             worlds.append({"id": world_id, "name": name, **tiles, "zones": zones})
             print(f"{name} : {len(zones)} sous-zone(s), {tiles['width']} × {tiles['height']} px", flush=True)
 
-        destination = ROOT / "img" / "map"
+        destination = images / "map"
         if destination.exists():
             shutil.rmtree(destination)
         staging.rename(destination)
         data = json.dumps({"tileSize": TILE_SIZE, "worlds": worlds}, ensure_ascii=False, separators=(",", ":"))
-        (ROOT / "map.json").write_text(data + "\n", encoding="utf-8")
+        (options.output / "map.json").write_text(data + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
