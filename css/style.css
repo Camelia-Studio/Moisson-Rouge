@@ -288,7 +288,13 @@ button:disabled {
     transition: background-color 0.15s, color 0.15s;
 }
 
-.icon-btn:hover {
+.nav a.icon-btn {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.icon-btn:hover,
+.nav a.icon-btn:is(:hover, [aria-current="page"]) {
     background: var(--blush);
     color: var(--rose-text);
 }
@@ -1169,6 +1175,12 @@ button:disabled {
     border-top: 1px solid var(--line);
     color: var(--muted);
     font-size: 0.875rem;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
 }
 
 /* ---------- Boutons ---------- */
