@@ -19,7 +19,8 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
  * Tout ce que le site sert. Le reste du dépôt (tests, scripts, CI…) ne part pas.
  * logo.png (500 px) ne sert qu'à l'aperçu de partage (og:image) ; la page affiche logo-80.png.
  */
-export const SITE_FILES = ['index.html', 'favicon.png', 'logo.png', 'logo-80.png', 'monsters.json', 'css', 'js', 'icons', 'manifest.webmanifest', 'sw.js'];
+export const SITE_FILES = ['index.html', 'infos.html', 'soutenir.html', 'favicon.png', 'logo.png', 'logo-80.png',
+    'monsters.json', 'assets', 'css', 'js', 'icons', 'manifest.webmanifest', 'sw.js'];
 
 const output = process.argv[2] ?? join(ROOT, 'dist', 'moisson-rouge');
 const monsters = JSON.parse(await readFile(join(ROOT, 'monsters.json'), 'utf8'));

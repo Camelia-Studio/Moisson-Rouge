@@ -6,13 +6,14 @@ import { localPortrait, SOUL_STONES } from '../js/model.js';
 import { precacheList } from '../scripts/precache.mjs';
 
 const root = new URL('../', import.meta.url);
-const html = await readFile(new URL('index.html', root), 'utf8');
+const [html, ...contentPages] = await Promise.all(['index.html', 'infos.html', 'soutenir.html']
+    .map((page) => readFile(new URL(page, root), 'utf8')));
 const precache = precacheList(await readFile(new URL('sw.js', root), 'utf8'));
 const manifest = JSON.parse(await readFile(new URL('manifest.webmanifest', root), 'utf8'));
 
-/** Fichiers locaux référencés par index.html (href/src relatifs), hors aperçus de partage. */
-function localAssets() {
-    return [...html.matchAll(/\s(?:href|src)="([^"#]+)"/g)]
+/** Liens et fichiers locaux référencés par une page, hors ancres et aperçus de partage. */
+function localAssets(page) {
+    return [...page.matchAll(/\s(?:href|src)="([^"#]+)"/g)]
         .map(([, path]) => path)
         .filter((path) => !/^[a-z]+:/.test(path) && path !== './');
 }
@@ -21,8 +22,10 @@ describe('mode hors ligne', () => {
     it('met en cache la page et chaque fichier qu\'elle charge', () => {
         assert.ok(precache.includes('./'));
         assert.ok(precache.includes('monsters.json'));
-        for (const path of localAssets()) {
-            assert.ok(precache.includes(path), `${path} absent de PRECACHE dans sw.js`);
+        for (const page of [html, ...contentPages]) {
+            for (const path of localAssets(page)) {
+                assert.ok(precache.includes(path), `${path} absent de PRECACHE dans sw.js`);
+            }
         }
     });
 

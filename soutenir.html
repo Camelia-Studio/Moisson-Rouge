@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fbf3ea">
+    <title>Soutenir · Moisson Rouge</title>
+    <meta name="description" content="Aide Camélia Studio à faire vivre Moisson Rouge. Tu peux faire un don, partager l’outil, contribuer ou proposer une amélioration.">
+    <link rel="canonical" href="https://cila.camelia-studio.org/moisson-rouge/soutenir.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Soutenir · Moisson Rouge">
+    <meta property="og:description" content="Aide Camélia Studio à faire vivre Moisson Rouge. Tu peux faire un don, partager l’outil, contribuer ou proposer une amélioration.">
+    <meta property="og:url" content="https://cila.camelia-studio.org/moisson-rouge/soutenir.html">
+    <meta property="og:image" content="https://cila.camelia-studio.org/moisson-rouge/logo.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <!-- Thème posé avant le premier rendu : localStorage -> préférence navigateur -> clair. -->
+    <script>
+        (function () {
+            var theme;
+            try { theme = localStorage.getItem('mr-theme'); } catch (e) {}
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+        }());
+    </script>
+
+    <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <script type="module" src="js/theme.js"></script>
+    <script type="module" src="js/pages.js"></script>
+</head>
+<body class="content-layout">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    </svg>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="nav">
+        <a class="brand glass" href="./" aria-label="Moisson Rouge, accueil">
+            <img src="logo-80.png" alt="" width="40" height="40">
+            <span>Moisson Rouge</span>
+        </a>
+        <nav class="nav-end glass" aria-label="Navigation principale">
+            <a class="icon-btn" href="infos.html" aria-label="Infos" title="Infos">
+                <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span class="icon-btn-label">Infos</span>
+            </a>
+            <a class="icon-btn" href="soutenir.html" aria-label="Soutenir" title="Soutenir" aria-current="page">
+                <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="icon-btn-label">Soutenir</span>
+            </a>
+            <button type="button" class="theme-toggle" data-theme-toggle data-label-light="Passer en thème sombre" data-label-dark="Passer en thème clair" aria-label="Changer de thème">
+                <svg class="theme-icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+                <svg class="theme-icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main id="contenu" class="page content-page">
+        <section class="hero content-hero content-hero--support">
+            <div>
+                <h1>Soutenir <em>Moisson Rouge</em></h1>
+                <p class="lead">Moisson Rouge est libre et gratuit. Un don à Camélia Studio aide l’association à héberger ses projets et à faire vivre ses outils.</p>
+                <div class="content-actions">
+                    <a class="btn btn--rose" href="https://fr.tipeee.com/asso-camelia" target="_blank" rel="noopener">
+                        <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Faire un don sur Tipeee
+                    </a>
+                    <a href="#contribuer">Autres façons d’aider</a>
+                </div>
+            </div>
+            <aside class="support-panel" aria-label="Association bénéficiaire">
+                <img src="assets/associations/camelia.webp" alt="" width="112" height="112">
+                <div>
+                    <strong>Camélia Studio</strong>
+                    <p>L’association qui porte Moisson Rouge.</p>
+                </div>
+            </aside>
+        </section>
+
+        <section class="content-section" id="contribuer" aria-labelledby="autres-soutiens">
+            <h2 id="autres-soutiens">Autres façons d’aider</h2>
+            <div class="content-grid">
+                <article class="content-card">
+                    <h3>Partager le suivi</h3>
+                    <p>Envoie Moisson Rouge à ta guilde ou à quelqu’un qui prépare le Dofus Ocre.</p>
+                    <div class="content-actions">
+                        <button class="btn btn--dark" type="button" data-share-project hidden>Partager l’outil</button>
+                        <a href="https://git.crystalyx.net/camelia-studio/Moisson-Rouge" target="_blank" rel="noopener">Mettre une étoile sur Gitea</a>
+                    </div>
+                    <p class="share-status" role="status" data-share-status></p>
+                    <label class="share-fallback" data-share-fallback hidden>
+                        Lien à copier
+                        <input type="url" value="https://cila.camelia-studio.org/moisson-rouge/" readonly>
+                    </label>
+                </article>
+                <article class="content-card">
+                    <h3>Contribuer au code</h3>
+                    <p>Le projet est ouvert aux contributions. Le dépôt contient le code et les instructions de développement.</p>
+                    <div class="content-actions"><a href="https://git.crystalyx.net/camelia-studio/Moisson-Rouge" target="_blank" rel="noopener">Consulter le dépôt</a></div>
+                </article>
+                <article class="content-card">
+                    <h3>Faire un retour</h3>
+                    <p>Une erreur dans le suivi ou une idée d’amélioration ? Raconte-nous ce qui t’aiderait.</p>
+                    <div class="content-actions">
+                        <a href="https://git.crystalyx.net/camelia-studio/Moisson-Rouge/issues" target="_blank" rel="noopener">Ouvrir un ticket</a>
+                        <a href="https://discord.gg/nBuZ9vJ" target="_blank" rel="noopener">En parler sur Discord</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <nav class="footer-links" aria-label="Navigation de pied de page">
+            <a href="./">Retour au suivi</a>
+            <a href="https://git.crystalyx.net/camelia-studio/Moisson-Rouge" target="_blank" rel="noopener">Code source</a>
+        </nav>
+        <p>Dofus est la propriété d’Ankama.</p>
+    </footer>
+</body>
+</html>

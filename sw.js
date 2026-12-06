@@ -21,6 +21,8 @@ const IMAGE_ROOT = new URL('img/', self.registration.scope);
 /** Tout ce que la page charge au démarrage, mis en cache dès l'installation. */
 const PRECACHE = [
     './',
+    'infos.html',
+    'soutenir.html',
     'manifest.webmanifest',
     'favicon.png',
     'logo-80.png',
@@ -29,6 +31,10 @@ const PRECACHE = [
     'icons/apple-touch-icon.png',
     'monsters.json',
     'css/style.css',
+    'css/pages.css',
+    'assets/associations/camelia.webp',
+    'assets/associations/cila.webp',
+    'assets/associations/alt-tab.webp',
     'fonts/dm-sans-latin.woff2',
     'fonts/fraunces-latin.woff2',
     'js/app.js',
@@ -37,6 +43,7 @@ const PRECACHE = [
     'js/main.js',
     'js/model.js',
     'js/offline.js',
+    'js/pages.js',
     'js/save.js',
     'js/store.js',
     'js/theme.js',

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fbf3ea">
+    <title>Informations · Moisson Rouge</title>
+    <meta name="description" content="Découvre l’origine de Moisson Rouge, l’équipe de Camélia Studio et les sources du catalogue du Dofus Ocre.">
+    <link rel="canonical" href="https://cila.camelia-studio.org/moisson-rouge/infos.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Informations · Moisson Rouge">
+    <meta property="og:description" content="Découvre l’origine de Moisson Rouge, l’équipe de Camélia Studio et les sources du catalogue du Dofus Ocre.">
+    <meta property="og:url" content="https://cila.camelia-studio.org/moisson-rouge/infos.html">
+    <meta property="og:image" content="https://cila.camelia-studio.org/moisson-rouge/logo.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <!-- Thème posé avant le premier rendu : localStorage -> préférence navigateur -> clair. -->
+    <script>
+        (function () {
+            var theme;
+            try { theme = localStorage.getItem('mr-theme'); } catch (e) {}
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+        }());
+    </script>
+
+    <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <script type="module" src="js/theme.js"></script>
+    <script type="module" src="js/pages.js"></script>
+</head>
+<body class="content-layout">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    </svg>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="nav">
+        <a class="brand glass" href="./" aria-label="Moisson Rouge, accueil">
+            <img src="logo-80.png" alt="" width="40" height="40">
+            <span>Moisson Rouge</span>
+        </a>
+        <nav class="nav-end glass" aria-label="Navigation principale">
+            <a class="icon-btn" href="infos.html" aria-label="Infos" title="Infos" aria-current="page">
+                <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span class="icon-btn-label">Infos</span>
+            </a>
+            <a class="icon-btn" href="soutenir.html" aria-label="Soutenir" title="Soutenir">
+                <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="icon-btn-label">Soutenir</span>
+            </a>
+            <button type="button" class="theme-toggle" data-theme-toggle data-label-light="Passer en thème sombre" data-label-dark="Passer en thème clair" aria-label="Changer de thème">
+                <svg class="theme-icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+                <svg class="theme-icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main id="contenu" class="page content-page">
+        <section class="hero content-hero">
+            <div>
+                <h1>À propos de <em>Moisson Rouge</em></h1>
+                <p class="lead">Un outil communautaire pour suivre tes captures de L’Éternelle Moisson et préparer ton Dofus Ocre.</p>
+            </div>
+        </section>
+
+        <section class="content-card content-section" aria-labelledby="origine">
+            <h2 id="origine">L’origine du projet</h2>
+            <p>Moisson Rouge est issu du <a href="https://github.com/Mopolo/Eternelle-Moisson" target="_blank" rel="noopener">projet L’Éternelle Moisson de Mopolo</a>. La branche CILA de Camélia Studio l’a repris pour la communauté Alt Tab.</p>
+            <p>Le suivi accompagne la quête du Dofus Ocre sur Dofus Unity. Il regroupe les gardiens de donjon et les archimonstres par étape ou par zone. La progression est sauvegardée dans ton navigateur.</p>
+            <div class="content-actions">
+                <a class="btn btn--dark" href="./">Ouvrir le suivi</a>
+                <a href="https://git.crystalyx.net/camelia-studio/Moisson-Rouge" target="_blank" rel="noopener">Code source sous licence MIT</a>
+            </div>
+        </section>
+
+        <section class="content-section" aria-labelledby="equipe">
+            <h2 id="equipe">L’équipe</h2>
+            <div class="content-grid">
+                <article class="content-card">
+                    <img class="team-logo" src="assets/associations/camelia.webp" alt="" width="52" height="52" loading="lazy">
+                    <h3>Camélia Studio</h3>
+                    <p>L’association qui porte le projet et réunit des bénévoles autour des arts et de la culture.</p>
+                    <div class="content-actions"><a href="https://camelia-studio.org/" target="_blank" rel="noopener">Découvrir l’association</a></div>
+                </article>
+                <article class="content-card">
+                    <img class="team-logo" src="assets/associations/cila.webp" alt="" width="52" height="52" loading="lazy">
+                    <h3>CILA</h3>
+                    <p>La branche qui développe et maintient les outils web de l’association.</p>
+                    <div class="content-actions"><a href="https://cila.camelia-studio.org/" target="_blank" rel="noopener">Voir les projets de la CILA</a></div>
+                </article>
+                <article class="content-card">
+                    <img class="team-logo" src="assets/associations/alt-tab.webp" alt="" width="52" height="52" loading="lazy">
+                    <h3>Alt Tab</h3>
+                    <p>La communauté des jeux en ligne de Camélia Studio pour laquelle le projet a été repris.</p>
+                    <div class="content-actions"><a href="https://camelia-studio.org/alt-tab/" target="_blank" rel="noopener">Découvrir Alt Tab</a></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-section" aria-labelledby="sources">
+            <h2 id="sources">Sources et remerciements</h2>
+            <ul class="content-list">
+                <li>
+                    <div><h3>PyDofus3</h3><p>Outil communautaire utilisé pour extraire le catalogue et les images du client Dofus Unity.</p></div>
+                    <a href="https://github.com/PyDofus/pydofus3" target="_blank" rel="noopener">Projet PyDofus3</a>
+                </li>
+                <li>
+                    <div><h3>Ankama</h3><p>Studio à l’origine de Dofus. Les noms et les illustrations du jeu lui appartiennent. Moisson Rouge est un projet de fans.</p></div>
+                    <a href="https://www.ankama.com/" target="_blank" rel="noopener">Site d’Ankama</a>
+                </li>
+            </ul>
+        </section>
+
+        <section class="content-card content-section" aria-labelledby="contact">
+            <h2 id="contact">Nous contacter</h2>
+            <p>Une question ou une idée pour le suivi des captures ? Retrouve-nous sur Discord. Si tu as rencontré un problème, tu peux aussi ouvrir un ticket sur Gitea.</p>
+            <div class="content-actions">
+                <a class="btn btn--dark" href="https://discord.gg/nBuZ9vJ" target="_blank" rel="noopener">Rejoindre le Discord</a>
+                <a href="https://git.crystalyx.net/camelia-studio/Moisson-Rouge/issues" target="_blank" rel="noopener">Signaler un problème</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <nav class="footer-links" aria-label="Navigation de pied de page">
+            <a href="./">Retour au suivi</a>
+            <a href="https://git.crystalyx.net/camelia-studio/Moisson-Rouge" target="_blank" rel="noopener">Code source</a>
+        </nav>
+        <p>Dofus est la propriété d’Ankama.</p>
+    </footer>
+</body>
+</html>
