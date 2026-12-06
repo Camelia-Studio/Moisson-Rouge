@@ -11,7 +11,7 @@
     "test": "node --test",
     "fonts": "node scripts/fonts.mjs",
     "build": "node scripts/build.mjs",
-    "import": "node scripts/import-dofusdb.mjs",
-    "import:check": "node scripts/import-dofusdb.mjs --check"
+    "import": "node scripts/import-dofus.mjs",
+    "import:check": "node scripts/import-dofus.mjs --check"
   }
 }

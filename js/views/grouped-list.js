@@ -3,8 +3,8 @@ import { SOUL_STONES, matches, soulStonesNeeded, summarize } from '../model.js';
 import { MonsterRow, bindRowActions } from './monster-row.js';
 
 /**
- * Ligne « Pierres d'âme pour cette liste » d'un groupe : une pastille icône +
- * nombre par pierre, créées une fois puis mises à jour. Les pierres inutiles
+ * Ligne « Pierres d'âme pour cette liste » d'un groupe : une pastille par type de pierre,
+ * créée une fois puis mise à jour. Les pierres inutiles
  * sont masquées, et la ligne entière quand le groupe est terminé.
  */
 class SoulStones {
@@ -12,18 +12,18 @@ class SoulStones {
     #items;
     #unknown;
 
-    constructor(root) {
+    constructor(root, showIcons) {
         this.#root = root;
         this.#items = new Map(SOUL_STONES.map((stone) => {
             // Focusable pour que l'infobulle s'ouvre aussi au clavier et au toucher.
             const item = element('span', 'stone');
             item.tabIndex = 0;
-            const icon = element('img', 'stone-icon');
-            Object.assign(icon, { src: stone.icon, alt: stone.name, width: 20, height: 20, loading: 'lazy', decoding: 'async' });
+            const label = showIcons ? element('img', 'stone-icon') : element('span', '', `${stone.name} ×`);
+            if (showIcons) Object.assign(label, { src: stone.icon, alt: stone.name, width: 20, height: 20, loading: 'lazy', decoding: 'async' });
             const count = element('span', 'stone-count');
             const tooltip = element('span', 'stone-tip', `${stone.name} · niveau ${stone.power} max.`);
             tooltip.setAttribute('aria-hidden', 'true');
-            item.append(icon, count, tooltip);
+            item.append(label, count, tooltip);
             return [stone, { item, count }];
         }));
         this.#unknown = element('span', 'stone stone--unknown');
@@ -76,7 +76,7 @@ class Group {
         this.refs = refs(this.element, 'toggle', 'name', 'count', 'percent', 'stones', 'bar', 'fill', 'list');
         this.rows = monsters.map((monster) => new MonsterRow(monster, { showStep: grouping.showStep }));
 
-        this.stones = new SoulStones(this.refs.stones);
+        this.stones = new SoulStones(this.refs.stones, monsters.some((monster) => monster.img));
         grouping.renderName(this.refs.name, key);
         this.refs.list.append(...this.rows.map((row) => row.element));
     }

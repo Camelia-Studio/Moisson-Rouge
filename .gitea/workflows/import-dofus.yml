@@ -1,0 +1,99 @@
+name: import-dofus
+on:
+  schedule:
+    - cron: '0 4 * * 1' # chaque lundi à 4 h UTC
+  workflow_dispatch:
+
+concurrency:
+  group: import-dofus-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Installer les dépendances système
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends build-essential ca-certificates curl git jq
+
+      - uses: https://github.com/astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.10'
+          enable-cache: false
+
+      - name: Installer PyDofus3
+        run: uv tool install --python 3.14 'git+https://github.com/PyDofus/pydofus3.git@1cfce8ab9073d9ab7c16be714a0f26062678b931'
+
+      - name: Télécharger les fichiers du client et importer la quête
+        shell: bash
+        run: |
+          set -euo pipefail
+          temp=$(mktemp -d)
+          trap 'rm -rf "$temp"' EXIT
+          content=Dofus_Data/StreamingAssets/Content
+
+          TMPDIR="$temp" npx --yes --package=cytrus-v6@0.1.2 -- cytrus-v6 download \
+            --game dofus --release dofus3 --platform linux --output "$temp/client" --debug \
+            --select 'Dofus_Data/level0' 'Dofus_Data/StreamingAssets/version' 'Dofus_Data/StreamingAssets/aa/catalog.hash' \
+            "$content/I18n/fr.bin" "$content/Data/catalog*.bin" \
+            "$content/Data/data_assets_"{quests,queststeps,questobjectives,monsters,subareas,items}"dataroot.asset.bundle" \
+            "$content/Picto/Monsters/catalog*.bin" "$content/Picto/Monsters/monster_assets_1x.bundle" \
+            "$content/Picto/Items/catalog*.bin" "$content/Picto/Items/item_assets_1x.bundle"
+
+          PATH="$(uv tool dir --bin):$PATH" npm run import -- "$temp/client" | tee "$RUNNER_TEMP/import-dofus.log"
+
+      - run: npm test
+
+      - name: Ouvrir ou mettre à jour la pull request
+        if: github.ref == 'refs/heads/master'
+        shell: bash
+        env:
+          API: ${{ github.server_url }}/api/v1/repos/${{ github.repository }}
+          TOKEN: ${{ secrets.GITEA_TOKEN }}
+          BRANCH: chore/import-dofus
+          BASE: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git add -- monsters.json img/monsters img/stones
+          if git diff --cached --quiet; then
+            echo 'Le catalogue et les images sont à jour.'
+            exit 0
+          fi
+
+          if [[ $(git ls-remote origin "refs/heads/$BASE" | cut -f1) != "$(git rev-parse HEAD)" ]]; then
+            echo 'La branche de base a avancé pendant l’import.'
+            exit 1
+          fi
+
+          ref="refs/heads/$BRANCH"
+          previous=$(git ls-remote origin "$ref" | cut -f1)
+          git -c user.name=moisson-bot -c user.email=moisson-bot@noreply.localhost \
+            commit -m 'chore(data): synchronise les cibles de L’Éternelle Moisson'
+          git push --force-with-lease="$ref:$previous" origin "HEAD:$ref"
+
+          body=$(jq -Rs '{
+            title: "WIP: chore(data): synchronise les cibles de L’Éternelle Moisson",
+            head: env.BRANCH,
+            base: env.BASE,
+            body: ("Catalogue extrait avec PyDofus3 depuis le client Linux distribué par Ankama.\n\n```text\n" + . + "```\n")
+          }' "$RUNNER_TEMP/import-dofus.log")
+          status=$(curl --silent --show-error --max-time 30 --output "$RUNNER_TEMP/import-dofus-pr.json" \
+            --write-out '%{http_code}' --request POST "$API/pulls" \
+            --header "Authorization: token $TOKEN" --header 'Content-Type: application/json' --data "$body")
+          case "$status" in
+            201) jq -r .html_url "$RUNNER_TEMP/import-dofus-pr.json" ;;
+            409) echo 'La branche de la pull request existante a été mise à jour.' ;;
+            *) cat "$RUNNER_TEMP/import-dofus-pr.json"; exit 1 ;;
+          esac

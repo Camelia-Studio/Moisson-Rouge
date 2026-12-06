@@ -57,11 +57,18 @@ Quelques règles pour garder le code simple :
 
 ## Données
 
-`monsters.json` est généré depuis l'[API DofusDB](https://api.dofusdb.fr) à partir de la quête « L'éternelle moisson ». Chaque monstre y porte son image (servie par DofusDB) et son niveau maximal, qui sert à répartir par pierre d'âme (petite 50, moyenne 100, grande 150, énorme 190, gigantesque 1000) les captures restantes de chaque étape et zone :
+La CI extrait le catalogue `monsters.json`, les portraits et les icônes de pierres d’âme du client Dofus Unity d’Ankama avec [PyDofus3](https://github.com/PyDofus/pydofus3). Le premier import est livré dans sa propre pull request. En attendant sa fusion, le catalogue existant s’affiche avec les noms des monstres et des pierres d’âme. Après la fusion, le site sert les images depuis le dépôt et les met en cache pour le mode hors ligne. Les données et illustrations du jeu appartiennent à Ankama.
+
+L’import suit les objectifs « rapporter une âme » de la quête « L’Éternelle Moisson ». Il utilise les identifiants du client (`monsterId`) et préserve les identifiants de sauvegarde (`id`). Le niveau maximal de chaque monstre sert à calculer la taille des pierres d’âme nécessaires.
+
+En local, installez la CLI avec `uv` et Python 3.14, puis indiquez le dossier d’installation de Dofus ouvert depuis l’Ankama Launcher. Ce dossier contient `Dofus_Data` ou, sur macOS, `DofusContent` et `Dofus.app`.
 
 ```bash
-node scripts/import-dofusdb.mjs          # met à jour monsters.json
-node scripts/import-dofusdb.mjs --check  # vérifie seulement qu'il est à jour
+uv tool install --python 3.14 'git+https://github.com/PyDofus/pydofus3.git@1cfce8ab9073d9ab7c16be714a0f26062678b931'
+npm run import -- "/chemin/vers/Dofus-dofus3"
+npm run import:check -- "/chemin/vers/Dofus-dofus3"
 ```
 
-Le workflow `import-dofusdb` relance l'import chaque lundi (ou à la demande) et ouvre une pull request si les données ont changé. Les identifiants existants sont conservés pour ne pas casser les sauvegardes.
+`DOFUS_PATH` peut aussi fournir le chemin du client. L’import extrait les images manquantes. `import:check` vérifie le catalogue et la présence des images sans écrire dans le dépôt.
+
+Le [workflow Gitea `import-dofus`](.gitea/workflows/import-dofus.yml) exécute l’import et les tests chaque lundi à 4 h UTC ou à la demande. Il télécharge les fichiers requis du client Linux depuis le CDN d’Ankama avec `cytrus-v6`. Sur `master`, il ouvre une pull request brouillon ou met sa branche à jour si le catalogue ou les images ont changé.
