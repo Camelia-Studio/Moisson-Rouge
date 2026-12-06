@@ -20,7 +20,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
  * logo.png (500 px) ne sert qu'à l'aperçu de partage (og:image) ; la page affiche logo-80.png.
  */
 export const SITE_FILES = ['index.html', 'infos.html', 'soutenir.html', 'favicon.png', 'logo.png', 'logo-80.png',
-    'monsters.json', 'assets', 'css', 'js', 'icons', 'manifest.webmanifest', 'sw.js'];
+    'monsters.json', 'map.json', 'assets', 'css', 'js', 'icons', 'img', 'manifest.webmanifest', 'sw.js'];
 
 const output = process.argv[2] ?? join(ROOT, 'dist', 'moisson-rouge');
 const monsters = JSON.parse(await readFile(join(ROOT, 'monsters.json'), 'utf8'));
@@ -31,7 +31,6 @@ for (const file of SITE_FILES) {
     await cp(join(ROOT, file), join(output, file), { recursive: true });
 }
 if (portraits.length) {
-    await cp(join(ROOT, 'img'), join(output, 'img'), { recursive: true });
     for (const path of new Set([...portraits, ...SOUL_STONES.map((stone) => stone.icon)])) {
         await stat(join(output, path));
     }

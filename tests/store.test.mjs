@@ -141,6 +141,19 @@ describe('ProgressStore : affichage', () => {
         assert.equal(store.view, 'step');
     });
 
+    it('mémorise la carte et son filtre après les trois vues historiques', () => {
+        const storage = new MemoryStorage();
+        const store = new ProgressStore(storage);
+        assert.equal(store.hidesCompleted('map'), false);
+        store.setView('map');
+        store.setHidesCompleted('map', true);
+        assert.equal(storage.getItem('locker.sorting'), '3');
+        assert.equal(new ProgressStore(storage).hidesCompleted('map'), true);
+        assert.equal(new ProgressStore(storage).view, 'map');
+        store.reset();
+        assert.equal(store.hidesCompleted('map'), false);
+    });
+
     it('replie et déplie les groupes, sauf pendant une recherche', () => {
         const store = new ProgressStore(new MemoryStorage());
         store.toggleCollapsed('zone', 'Plaine');

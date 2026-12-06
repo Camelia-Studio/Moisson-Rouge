@@ -749,6 +749,11 @@ button:disabled {
     box-shadow: none;
 }
 
+.search input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
 .switch {
     display: inline-flex;
     align-items: center;
@@ -799,6 +804,233 @@ button:disabled {
 
 .switch input:focus-visible + .switch-track {
     box-shadow: var(--focus-ring);
+}
+
+/* ---------- Carte ---------- */
+
+.hunt-map-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+}
+
+.map-card,
+.map-details {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--surface);
+}
+
+.map-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 1rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.map-heading .map-select {
+    flex: 1 1 12rem;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: 0.75rem;
+    font: inherit;
+    color: var(--ink);
+}
+
+.map-frame {
+    position: relative;
+    isolation: isolate;
+}
+
+.map-viewport {
+    position: relative;
+    overflow: hidden;
+    height: clamp(22rem, 61svh, 42rem);
+    background: #172f39;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.map-viewport:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: -3px;
+    box-shadow: none;
+}
+
+.map-viewport.is-dragging,
+.map-viewport.is-dragging path {
+    cursor: grabbing;
+}
+
+.map-scene,
+.map-tile,
+.map-zones {
+    position: absolute;
+    inset: 0 auto auto 0;
+}
+
+.map-scene {
+    transform-origin: top left;
+}
+
+.map-tile {
+    display: block;
+    max-width: none;
+    pointer-events: none;
+}
+
+.map-tile--overview {
+    z-index: -1;
+}
+
+.map-tile[data-failed] {
+    visibility: hidden;
+}
+
+.map-zones {
+    pointer-events: none;
+}
+
+.map-zones path {
+    fill: rgb(196 22 73 / 0.2);
+    fill-rule: evenodd;
+    stroke: #8d123d;
+    stroke-width: 1px;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    pointer-events: visiblePainted;
+    cursor: pointer;
+}
+
+.map-zones path:hover,
+.map-zones path.is-selected {
+    fill: rgb(233 73 121 / 0.53);
+    stroke: #fffaf4;
+    stroke-width: 2px;
+}
+
+.map-controls {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    display: grid;
+    gap: 1px;
+    border: 1px solid var(--line-strong);
+    border-radius: 0.75rem;
+    background: var(--line-strong);
+    box-shadow: var(--shadow-sm);
+}
+
+.map-controls button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: var(--surface);
+    color: var(--ink);
+}
+
+.map-controls button:first-child { border-radius: 0.65rem 0.65rem 0 0; }
+.map-controls button:last-child { border-radius: 0 0 0.65rem 0.65rem; }
+.map-controls button:disabled { opacity: 1; color: var(--muted); background: var(--ivory); }
+.map-controls button:not(:disabled):hover { color: var(--rose-text); background: var(--ivory); }
+.map-controls button:focus-visible { z-index: 1; }
+
+.map-credit {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 0.3rem;
+    background: var(--surface);
+    color: var(--muted);
+    pointer-events: none;
+}
+
+.map-details-link {
+    position: absolute;
+    bottom: 1.75rem;
+    left: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 0.75rem;
+    background: var(--surface);
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+
+.map-details {
+    scroll-margin-top: calc(var(--nav-h) + 1rem);
+}
+
+.map-tile-status,
+.map-details-summary {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.map-details-summary h2 {
+    margin-bottom: 0.25rem;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    line-height: 1.25;
+}
+
+.map-monsters .monster-row {
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 0.75rem;
+}
+
+.map-monsters .row-main {
+    order: 0;
+    flex-direction: row;
+    align-items: center;
+}
+
+.map-monsters .row-img {
+    width: 1.75rem;
+    height: 1.75rem;
+}
+
+.map-monsters .row-name {
+    overflow-wrap: anywhere;
+}
+
+.map-monsters .row-tags:empty {
+    display: none;
+}
+
+@media (min-width: 960px) {
+    .hunt-map-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(19rem, 32%);
+    }
+
+    .map-monsters {
+        max-height: clamp(16rem, 50svh, 36rem);
+        overflow: auto;
+    }
+
+    .map-details-link {
+        display: none;
+    }
 }
 
 /* ---------- Listes de monstres ---------- */
@@ -1564,6 +1796,7 @@ button:disabled {
 
     .segmented button {
         flex: 1;
+        padding-inline: 0.5rem;
     }
 
     .monster-row {
