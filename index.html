@@ -187,6 +187,15 @@
             </article>
         </section>
 
+        <section class="stat stone-summary" data-ref="stoneSummary" aria-labelledby="stoneSummaryTitle" hidden>
+            <div class="stone-summary-head">
+                <h2 id="stoneSummaryTitle">Pierres d’âme à acheter</h2>
+                <p data-ref="stoneTotal" aria-live="polite"></p>
+            </div>
+            <ul class="stone-bands" data-ref="stoneBands" role="list"></ul>
+            <p class="stone-band-level" data-ref="stoneUnknown" hidden></p>
+        </section>
+
         <!-- Barre d'outils -->
         <section class="toolbar" data-component="toolbar">
             <div class="segmented" role="tablist" aria-label="Affichage">
@@ -203,8 +212,8 @@
 
             <label class="search" data-only-views="zone">
                 <svg class="icon"><use href="#i-search"/></svg>
-                <span class="sr-only">Rechercher une zone</span>
-                <input type="search" placeholder="Rechercher une zone…" data-ref="zoneQuery" autocomplete="off">
+                <span class="sr-only">Rechercher une zone ou une sous-zone</span>
+                <input type="search" placeholder="Zone ou sous-zone…" data-ref="zoneQuery" autocomplete="off">
             </label>
 
             <label class="switch" data-only-views="name">
@@ -249,13 +258,13 @@
         <template id="group-template">
             <article class="group">
                 <header class="group-head">
-                    <h2 class="group-title">
+                    <h3 class="group-title">
                         <button type="button" class="group-toggle" data-action="collapse" data-ref="toggle">
                             <svg class="icon group-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
                             <span class="group-name" data-ref="name"></span>
                             <span class="group-count"><span data-ref="count"></span> · <span data-ref="percent"></span></span>
                         </button>
-                    </h2>
+                    </h3>
                     <p class="group-stones" data-ref="stones"></p>
                     <div class="bar bar--thin"><span data-ref="bar"></span></div>
                     <button type="button" class="pill-btn" data-action="fill" data-ref="fill"></button>
@@ -279,6 +288,7 @@
 
         <!-- Vue par étapes -->
         <section class="groups" data-view="step" hidden>
+            <h2 class="sr-only">Étapes de la quête</h2>
             <p class="empty" data-ref="empty" hidden></p>
         </section>
     </main>

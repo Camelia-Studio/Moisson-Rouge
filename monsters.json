@@ -468,7 +468,12 @@
     "img": "img/monsters/71.png",
     "zones": [
       "Cryptes du cimetière"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Cryptes du cimetière"
+      ]
+    }
   },
   {
     "id": 352,
@@ -482,7 +487,14 @@
       "Campagne d'Amakna",
       "Clairière de Brouce Boulgoure",
       "Rivière Kawaii"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Campagne d'Amakna",
+        "Clairière de Brouce Boulgoure",
+        "Rivière Kawaii"
+      ]
+    }
   },
   {
     "id": 353,
@@ -496,7 +508,14 @@
       "Campagne d'Amakna",
       "Milifutaie",
       "Rivière Kawaii"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Campagne d'Amakna",
+        "Milifutaie",
+        "Rivière Kawaii"
+      ]
+    }
   },
   {
     "id": 354,
@@ -509,7 +528,15 @@
     "zones": [
       "Coin des Bouftous",
       "Tainéla"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Coin des Bouftous"
+      ],
+      "Astrub": [
+        "Tainéla"
+      ]
+    }
   },
   {
     "id": 355,
@@ -522,7 +549,15 @@
     "zones": [
       "Coin des Bouftous",
       "Tainéla"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Coin des Bouftous"
+      ],
+      "Astrub": [
+        "Tainéla"
+      ]
+    }
   },
   {
     "id": 356,
@@ -535,7 +570,13 @@
     "zones": [
       "Cimetière",
       "Cryptes du cimetière"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Cimetière",
+        "Cryptes du cimetière"
+      ]
+    }
   },
   {
     "id": 357,
@@ -547,7 +588,12 @@
     "img": "img/monsters/261.png",
     "zones": [
       "Souterrains d'Astrub"
-    ]
+    ],
+    "areas": {
+      "Astrub": [
+        "Souterrains d'Astrub"
+      ]
+    }
   },
   {
     "id": 358,
@@ -569,7 +615,30 @@
       "Promontoire des cieux",
       "Sufokia",
       "Village d'Amakna"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Village d'Amakna"
+      ],
+      "Astrub": [
+        "Cité d'Astrub"
+      ],
+      "Baie de Sufokia": [
+        "Sufokia"
+      ],
+      "Bonta": [
+        "Cœur immaculé",
+        "Faubourgs des artisans",
+        "Havres d'ivoire",
+        "Promontoire des cieux"
+      ],
+      "Brâkmar": [
+        "L'Ancre",
+        "L'Enclume",
+        "La Cuirasse",
+        "La Marmite"
+      ]
+    }
   },
   {
     "id": 359,
@@ -591,7 +660,30 @@
       "Promontoire des cieux",
       "Sufokia",
       "Village d'Amakna"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Village d'Amakna"
+      ],
+      "Astrub": [
+        "Cité d'Astrub"
+      ],
+      "Baie de Sufokia": [
+        "Sufokia"
+      ],
+      "Bonta": [
+        "Cœur immaculé",
+        "Faubourgs des artisans",
+        "Havres d'ivoire",
+        "Promontoire des cieux"
+      ],
+      "Brâkmar": [
+        "L'Ancre",
+        "L'Enclume",
+        "La Cuirasse",
+        "La Marmite"
+      ]
+    }
   },
   {
     "id": 360,
@@ -611,7 +703,24 @@
       "La Cuirasse",
       "La Marmite",
       "Promontoire des cieux"
-    ]
+    ],
+    "areas": {
+      "Astrub": [
+        "Cité d'Astrub"
+      ],
+      "Bonta": [
+        "Cœur immaculé",
+        "Faubourgs des artisans",
+        "Havres d'ivoire",
+        "Promontoire des cieux"
+      ],
+      "Brâkmar": [
+        "L'Ancre",
+        "L'Enclume",
+        "La Cuirasse",
+        "La Marmite"
+      ]
+    }
   },
   {
     "id": 361,
@@ -633,7 +742,30 @@
       "Promontoire des cieux",
       "Sufokia",
       "Village d'Amakna"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Village d'Amakna"
+      ],
+      "Astrub": [
+        "Cité d'Astrub"
+      ],
+      "Baie de Sufokia": [
+        "Sufokia"
+      ],
+      "Bonta": [
+        "Cœur immaculé",
+        "Faubourgs des artisans",
+        "Havres d'ivoire",
+        "Promontoire des cieux"
+      ],
+      "Brâkmar": [
+        "L'Ancre",
+        "L'Enclume",
+        "La Cuirasse",
+        "La Marmite"
+      ]
+    }
   },
   {
     "id": 362,
@@ -655,7 +787,30 @@
       "Promontoire des cieux",
       "Sufokia",
       "Village d'Amakna"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Village d'Amakna"
+      ],
+      "Astrub": [
+        "Cité d'Astrub"
+      ],
+      "Baie de Sufokia": [
+        "Sufokia"
+      ],
+      "Bonta": [
+        "Cœur immaculé",
+        "Faubourgs des artisans",
+        "Havres d'ivoire",
+        "Promontoire des cieux"
+      ],
+      "Brâkmar": [
+        "L'Ancre",
+        "L'Enclume",
+        "La Cuirasse",
+        "La Marmite"
+      ]
+    }
   },
   {
     "id": 363,
@@ -667,7 +822,12 @@
     "img": "img/monsters/24.png",
     "zones": [
       "Rivage sufokien"
-    ]
+    ],
+    "areas": {
+      "Baie de Sufokia": [
+        "Rivage sufokien"
+      ]
+    }
   },
   {
     "id": 364,
@@ -681,7 +841,16 @@
       "Côte d'Asse",
       "Port de Madrestam",
       "Prairies d'Astrub"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Côte d'Asse",
+        "Port de Madrestam"
+      ],
+      "Astrub": [
+        "Prairies d'Astrub"
+      ]
+    }
   },
   {
     "id": 365,
@@ -703,7 +872,30 @@
       "Promontoire des cieux",
       "Sufokia",
       "Village d'Amakna"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Village d'Amakna"
+      ],
+      "Astrub": [
+        "Cité d'Astrub"
+      ],
+      "Baie de Sufokia": [
+        "Sufokia"
+      ],
+      "Bonta": [
+        "Cœur immaculé",
+        "Faubourgs des artisans",
+        "Havres d'ivoire",
+        "Promontoire des cieux"
+      ],
+      "Brâkmar": [
+        "L'Ancre",
+        "L'Enclume",
+        "La Cuirasse",
+        "La Marmite"
+      ]
+    }
   },
   {
     "id": 366,
@@ -715,7 +907,12 @@
     "img": "img/monsters/9.png",
     "zones": [
       "Champ des Ingalsse"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Champ des Ingalsse"
+      ]
+    }
   },
   {
     "id": 367,
@@ -727,7 +924,12 @@
     "img": "img/monsters/260.png",
     "zones": [
       "Souterrains d'Astrub"
-    ]
+    ],
+    "areas": {
+      "Astrub": [
+        "Souterrains d'Astrub"
+      ]
+    }
   },
   {
     "id": 368,
@@ -741,7 +943,14 @@
       "Campagne d'Amakna",
       "Forêt d'Amakna",
       "Rivière Kawaii"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Campagne d'Amakna",
+        "Forêt d'Amakna",
+        "Rivière Kawaii"
+      ]
+    }
   },
   {
     "id": 369,
@@ -754,7 +963,15 @@
     "zones": [
       "Champs d'Astrub",
       "Rives iridescentes"
-    ]
+    ],
+    "areas": {
+      "Astrub": [
+        "Champs d'Astrub"
+      ],
+      "Bonta": [
+        "Rives iridescentes"
+      ]
+    }
   },
   {
     "id": 370,
@@ -766,7 +983,12 @@
     "img": "img/monsters/145.png",
     "zones": [
       "Égouts d'Astrub"
-    ]
+    ],
+    "areas": {
+      "Astrub": [
+        "Égouts d'Astrub"
+      ]
+    }
   },
   {
     "id": 371,
@@ -778,7 +1000,12 @@
     "img": "img/monsters/255.png",
     "zones": [
       "Passage vers Brâkmar"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Passage vers Brâkmar"
+      ]
+    }
   },
   {
     "id": 372,
@@ -791,7 +1018,15 @@
     "zones": [
       "Champs d'Astrub",
       "Rives iridescentes"
-    ]
+    ],
+    "areas": {
+      "Astrub": [
+        "Champs d'Astrub"
+      ],
+      "Bonta": [
+        "Rives iridescentes"
+      ]
+    }
   },
   {
     "id": 373,
@@ -803,7 +1038,12 @@
     "img": "img/monsters/17.png",
     "zones": [
       "Péninsule des gelées"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Péninsule des gelées"
+      ]
+    }
   },
   {
     "id": 374,
@@ -815,7 +1055,12 @@
     "img": "img/monsters/80.png",
     "zones": [
       "Cimetière"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Cimetière"
+      ]
+    }
   },
   {
     "id": 375,
@@ -829,7 +1074,16 @@
       "Côte d'Asse",
       "Port de Madrestam",
       "Prairies d'Astrub"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Côte d'Asse",
+        "Port de Madrestam"
+      ],
+      "Astrub": [
+        "Prairies d'Astrub"
+      ]
+    }
   },
   {
     "id": 376,
@@ -842,7 +1096,15 @@
     "zones": [
       "Coin des Bouftous",
       "Tainéla"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Coin des Bouftous"
+      ],
+      "Astrub": [
+        "Tainéla"
+      ]
+    }
   },
   {
     "id": 377,
@@ -854,7 +1116,12 @@
     "img": "img/monsters/188.png",
     "zones": [
       "Désolation de Sidimote"
-    ]
+    ],
+    "areas": {
+      "Landes de Sidimote": [
+        "Désolation de Sidimote"
+      ]
+    }
   },
   {
     "id": 378,
@@ -866,7 +1133,12 @@
     "img": "img/monsters/18.png",
     "zones": [
       "Péninsule des gelées"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Péninsule des gelées"
+      ]
+    }
   },
   {
     "id": 379,
@@ -880,7 +1152,16 @@
       "Côte d'Asse",
       "Port de Madrestam",
       "Prairies d'Astrub"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Côte d'Asse",
+        "Port de Madrestam"
+      ],
+      "Astrub": [
+        "Prairies d'Astrub"
+      ]
+    }
   },
   {
     "id": 380,
@@ -892,7 +1173,12 @@
     "img": "img/monsters/176.png",
     "zones": [
       "Champs de Cania"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Champs de Cania"
+      ]
+    }
   },
   {
     "id": 381,
@@ -904,7 +1190,12 @@
     "img": "img/monsters/27.png",
     "zones": [
       "Île de la Cawotte"
-    ]
+    ],
+    "areas": {
+      "Île des Wabbits": [
+        "Île de la Cawotte"
+      ]
+    }
   },
   {
     "id": 382,
@@ -917,7 +1208,13 @@
     "zones": [
       "Passage vers Brâkmar",
       "Territoire des Bandits"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Passage vers Brâkmar",
+        "Territoire des Bandits"
+      ]
+    }
   },
   {
     "id": 383,
@@ -929,7 +1226,12 @@
     "img": "img/monsters/48.png",
     "zones": [
       "Île de la Cawotte"
-    ]
+    ],
+    "areas": {
+      "Île des Wabbits": [
+        "Île de la Cawotte"
+      ]
+    }
   },
   {
     "id": 384,
@@ -941,7 +1243,12 @@
     "img": "img/monsters/28.png",
     "zones": [
       "Île de la Cawotte"
-    ]
+    ],
+    "areas": {
+      "Île des Wabbits": [
+        "Île de la Cawotte"
+      ]
+    }
   },
   {
     "id": 385,
@@ -954,7 +1261,15 @@
     "zones": [
       "Champs d'Astrub",
       "Rives iridescentes"
-    ]
+    ],
+    "areas": {
+      "Astrub": [
+        "Champs d'Astrub"
+      ],
+      "Bonta": [
+        "Rives iridescentes"
+      ]
+    }
   },
   {
     "id": 386,
@@ -966,7 +1281,12 @@
     "img": "img/monsters/661.png",
     "zones": [
       "Territoire des Bandits"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Territoire des Bandits"
+      ]
+    }
   },
   {
     "id": 387,
@@ -980,7 +1300,14 @@
       "Campement des Bworks",
       "Campement des Gobelins",
       "Montagne basse des Craqueleurs"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Campement des Bworks",
+        "Campement des Gobelins",
+        "Montagne basse des Craqueleurs"
+      ]
+    }
   },
   {
     "id": 388,
@@ -993,7 +1320,15 @@
     "zones": [
       "Île des naufragés",
       "Plage de la Tortue"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Île des naufragés"
+      ],
+      "Île de Moon": [
+        "Plage de la Tortue"
+      ]
+    }
   },
   {
     "id": 389,
@@ -1006,7 +1341,15 @@
     "zones": [
       "Île des naufragés",
       "Plage de la Tortue"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Île des naufragés"
+      ],
+      "Île de Moon": [
+        "Plage de la Tortue"
+      ]
+    }
   },
   {
     "id": 390,
@@ -1018,7 +1361,12 @@
     "img": "img/monsters/114.png",
     "zones": [
       "Jungle Interdite"
-    ]
+    ],
+    "areas": {
+      "Île de Moon": [
+        "Jungle Interdite"
+      ]
+    }
   },
   {
     "id": 391,
@@ -1032,7 +1380,16 @@
       "Clairière de Brouce Boulgoure",
       "Forêt d'Amakna",
       "Forêt d'Astrub"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Clairière de Brouce Boulgoure",
+        "Forêt d'Amakna"
+      ],
+      "Astrub": [
+        "Forêt d'Astrub"
+      ]
+    }
   },
   {
     "id": 392,
@@ -1044,7 +1401,12 @@
     "img": "img/monsters/347.png",
     "zones": [
       "Bord de la forêt maléfique"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Bord de la forêt maléfique"
+      ]
+    }
   },
   {
     "id": 393,
@@ -1056,7 +1418,12 @@
     "img": "img/monsters/512.png",
     "zones": [
       "Rivage sufokien"
-    ]
+    ],
+    "areas": {
+      "Baie de Sufokia": [
+        "Rivage sufokien"
+      ]
+    }
   },
   {
     "id": 394,
@@ -1068,7 +1435,12 @@
     "img": "img/monsters/72.png",
     "zones": [
       "Cryptes du cimetière"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Cryptes du cimetière"
+      ]
+    }
   },
   {
     "id": 395,
@@ -1080,7 +1452,12 @@
     "img": "img/monsters/167.png",
     "zones": [
       "Lac de Cania"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Lac de Cania"
+      ]
+    }
   },
   {
     "id": 396,
@@ -1092,7 +1469,12 @@
     "img": "img/monsters/168.png",
     "zones": [
       "Lac de Cania"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Lac de Cania"
+      ]
+    }
   },
   {
     "id": 397,
@@ -1104,7 +1486,12 @@
     "img": "img/monsters/166.png",
     "zones": [
       "Lac de Cania"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Lac de Cania"
+      ]
+    }
   },
   {
     "id": 398,
@@ -1116,7 +1503,12 @@
     "img": "img/monsters/169.png",
     "zones": [
       "Lac de Cania"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Lac de Cania"
+      ]
+    }
   },
   {
     "id": 399,
@@ -1130,7 +1522,14 @@
       "Campement des Bworks",
       "Campement des Gobelins",
       "Montagne basse des Craqueleurs"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Campement des Bworks",
+        "Campement des Gobelins",
+        "Montagne basse des Craqueleurs"
+      ]
+    }
   },
   {
     "id": 400,
@@ -1142,7 +1541,12 @@
     "img": "img/monsters/239.png",
     "zones": [
       "Égouts d'Astrub"
-    ]
+    ],
+    "areas": {
+      "Astrub": [
+        "Égouts d'Astrub"
+      ]
+    }
   },
   {
     "id": 401,
@@ -1157,7 +1561,17 @@
       "Marécages d'Amakna",
       "Marécages nauséabonds",
       "Marécages sans fond"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Coin des Boos",
+        "Marécages d'Amakna"
+      ],
+      "Montagne des Koalaks": [
+        "Marécages nauséabonds",
+        "Marécages sans fond"
+      ]
+    }
   },
   {
     "id": 402,
@@ -1171,7 +1585,16 @@
       "Forêt d'Amakna",
       "Forêt d'Astrub",
       "Milifutaie"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Forêt d'Amakna",
+        "Milifutaie"
+      ],
+      "Astrub": [
+        "Forêt d'Astrub"
+      ]
+    }
   },
   {
     "id": 403,
@@ -1183,7 +1606,12 @@
     "img": "img/monsters/68.png",
     "zones": [
       "Plaine des Porkass"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Plaine des Porkass"
+      ]
+    }
   },
   {
     "id": 404,
@@ -1195,7 +1623,12 @@
     "img": "img/monsters/121.png",
     "zones": [
       "Plage de la Tortue"
-    ]
+    ],
+    "areas": {
+      "Île de Moon": [
+        "Plage de la Tortue"
+      ]
+    }
   },
   {
     "id": 405,
@@ -1208,7 +1641,13 @@
     "zones": [
       "Île de la Cawotte",
       "Îlot de la Couronne"
-    ]
+    ],
+    "areas": {
+      "Île des Wabbits": [
+        "Île de la Cawotte",
+        "Îlot de la Couronne"
+      ]
+    }
   },
   {
     "id": 406,
@@ -1220,7 +1659,12 @@
     "img": "img/monsters/192.png",
     "zones": [
       "Plaine des Porkass"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Plaine des Porkass"
+      ]
+    }
   },
   {
     "id": 407,
@@ -1232,7 +1676,12 @@
     "img": "img/monsters/668.png",
     "zones": [
       "Massif de Cania"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Massif de Cania"
+      ]
+    }
   },
   {
     "id": 408,
@@ -1245,7 +1694,15 @@
     "zones": [
       "Coin des Bouftous",
       "Tainéla"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Coin des Bouftous"
+      ],
+      "Astrub": [
+        "Tainéla"
+      ]
+    }
   },
   {
     "id": 409,
@@ -1257,7 +1714,12 @@
     "img": "img/monsters/187.png",
     "zones": [
       "Désolation de Sidimote"
-    ]
+    ],
+    "areas": {
+      "Landes de Sidimote": [
+        "Désolation de Sidimote"
+      ]
+    }
   },
   {
     "id": 410,
@@ -1269,7 +1731,12 @@
     "img": "img/monsters/119.png",
     "zones": [
       "Plage de la Tortue"
-    ]
+    ],
+    "areas": {
+      "Île de Moon": [
+        "Plage de la Tortue"
+      ]
+    }
   },
   {
     "id": 411,
@@ -1281,7 +1748,12 @@
     "img": "img/monsters/695.png",
     "zones": [
       "Plantala"
-    ]
+    ],
+    "areas": {
+      "Île de Pandala": [
+        "Plantala"
+      ]
+    }
   },
   {
     "id": 412,
@@ -1294,7 +1766,13 @@
     "zones": [
       "Bibliothèque du Maître Corbac",
       "Pénates du Corbac"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Bibliothèque du Maître Corbac",
+        "Pénates du Corbac"
+      ]
+    }
   },
   {
     "id": 413,
@@ -1306,7 +1784,12 @@
     "img": "img/monsters/508.png",
     "zones": [
       "Calanques d'Astrub"
-    ]
+    ],
+    "areas": {
+      "Astrub": [
+        "Calanques d'Astrub"
+      ]
+    }
   },
   {
     "id": 414,
@@ -1318,7 +1801,12 @@
     "img": "img/monsters/507.png",
     "zones": [
       "Calanques d'Astrub"
-    ]
+    ],
+    "areas": {
+      "Astrub": [
+        "Calanques d'Astrub"
+      ]
+    }
   },
   {
     "id": 415,
@@ -1330,7 +1818,12 @@
     "img": "img/monsters/506.png",
     "zones": [
       "Calanques d'Astrub"
-    ]
+    ],
+    "areas": {
+      "Astrub": [
+        "Calanques d'Astrub"
+      ]
+    }
   },
   {
     "id": 416,
@@ -1342,7 +1835,12 @@
     "img": "img/monsters/509.png",
     "zones": [
       "Calanques d'Astrub"
-    ]
+    ],
+    "areas": {
+      "Astrub": [
+        "Calanques d'Astrub"
+      ]
+    }
   },
   {
     "id": 417,
@@ -1354,7 +1852,12 @@
     "img": "img/monsters/118.png",
     "zones": [
       "Plage de la Tortue"
-    ]
+    ],
+    "areas": {
+      "Île de Moon": [
+        "Plage de la Tortue"
+      ]
+    }
   },
   {
     "id": 418,
@@ -1366,7 +1869,12 @@
     "img": "img/monsters/69.png",
     "zones": [
       "Cryptes du cimetière"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Cryptes du cimetière"
+      ]
+    }
   },
   {
     "id": 419,
@@ -1378,7 +1886,12 @@
     "img": "img/monsters/237.png",
     "zones": [
       "Massif de Cania"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Massif de Cania"
+      ]
+    }
   },
   {
     "id": 420,
@@ -1390,7 +1903,12 @@
     "img": "img/monsters/116.png",
     "zones": [
       "Jungle Interdite"
-    ]
+    ],
+    "areas": {
+      "Île de Moon": [
+        "Jungle Interdite"
+      ]
+    }
   },
   {
     "id": 421,
@@ -1403,7 +1921,15 @@
     "zones": [
       "Forêt d'Astrub",
       "Milifutaie"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Milifutaie"
+      ],
+      "Astrub": [
+        "Forêt d'Astrub"
+      ]
+    }
   },
   {
     "id": 422,
@@ -1415,7 +1941,12 @@
     "img": "img/monsters/465.png",
     "zones": [
       "Île du Minotoror"
-    ]
+    ],
+    "areas": {
+      "Île du Minotoror": [
+        "Île du Minotoror"
+      ]
+    }
   },
   {
     "id": 423,
@@ -1427,7 +1958,12 @@
     "img": "img/monsters/77.png",
     "zones": [
       "Cryptes du cimetière"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Cryptes du cimetière"
+      ]
+    }
   },
   {
     "id": 424,
@@ -1439,7 +1975,12 @@
     "img": "img/monsters/120.png",
     "zones": [
       "Plage de la Tortue"
-    ]
+    ],
+    "areas": {
+      "Île de Moon": [
+        "Plage de la Tortue"
+      ]
+    }
   },
   {
     "id": 425,
@@ -1453,7 +1994,14 @@
       "Campement des Bworks",
       "Montagne basse des Craqueleurs",
       "Village des Bworks"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Campement des Bworks",
+        "Montagne basse des Craqueleurs",
+        "Village des Bworks"
+      ]
+    }
   },
   {
     "id": 426,
@@ -1466,7 +2014,13 @@
     "zones": [
       "Île de la Cawotte",
       "Îlot de la Couronne"
-    ]
+    ],
+    "areas": {
+      "Île des Wabbits": [
+        "Île de la Cawotte",
+        "Îlot de la Couronne"
+      ]
+    }
   },
   {
     "id": 427,
@@ -1478,7 +2032,12 @@
     "img": "img/monsters/673.png",
     "zones": [
       "Désolation de Sidimote"
-    ]
+    ],
+    "areas": {
+      "Landes de Sidimote": [
+        "Désolation de Sidimote"
+      ]
+    }
   },
   {
     "id": 428,
@@ -1490,7 +2049,12 @@
     "img": "img/monsters/256.png",
     "zones": [
       "Rives iridescentes"
-    ]
+    ],
+    "areas": {
+      "Bonta": [
+        "Rives iridescentes"
+      ]
+    }
   },
   {
     "id": 429,
@@ -1503,7 +2067,13 @@
     "zones": [
       "Passage vers Brâkmar",
       "Territoire des Bandits"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Passage vers Brâkmar",
+        "Territoire des Bandits"
+      ]
+    }
   },
   {
     "id": 430,
@@ -1517,7 +2087,14 @@
       "Campement des Bworks",
       "Montagne basse des Craqueleurs",
       "Village des Bworks"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Campement des Bworks",
+        "Montagne basse des Craqueleurs",
+        "Village des Bworks"
+      ]
+    }
   },
   {
     "id": 431,
@@ -1529,7 +2106,12 @@
     "img": "img/monsters/349.png",
     "zones": [
       "Bord de la forêt maléfique"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Bord de la forêt maléfique"
+      ]
+    }
   },
   {
     "id": 432,
@@ -1541,7 +2123,12 @@
     "img": "img/monsters/350.png",
     "zones": [
       "Bord de la forêt maléfique"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Bord de la forêt maléfique"
+      ]
+    }
   },
   {
     "id": 433,
@@ -1553,7 +2140,12 @@
     "img": "img/monsters/348.png",
     "zones": [
       "Bord de la forêt maléfique"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Bord de la forêt maléfique"
+      ]
+    }
   },
   {
     "id": 434,
@@ -1565,7 +2157,12 @@
     "img": "img/monsters/268.png",
     "zones": [
       "Montagne basse des Craqueleurs"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Montagne basse des Craqueleurs"
+      ]
+    }
   },
   {
     "id": 435,
@@ -1577,7 +2174,12 @@
     "img": "img/monsters/466.png",
     "zones": [
       "Île du Minotoror"
-    ]
+    ],
+    "areas": {
+      "Île du Minotoror": [
+        "Île du Minotoror"
+      ]
+    }
   },
   {
     "id": 436,
@@ -1589,7 +2191,12 @@
     "img": "img/monsters/662.png",
     "zones": [
       "Massif de Cania"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Massif de Cania"
+      ]
+    }
   },
   {
     "id": 437,
@@ -1601,7 +2208,12 @@
     "img": "img/monsters/281.png",
     "zones": [
       "Cimetière d'Astrub"
-    ]
+    ],
+    "areas": {
+      "Astrub": [
+        "Cimetière d'Astrub"
+      ]
+    }
   },
   {
     "id": 438,
@@ -1613,7 +2225,12 @@
     "img": "img/monsters/96.png",
     "zones": [
       "Territoire des dragodindes sauvages"
-    ]
+    ],
+    "areas": {
+      "Montagne des Koalaks": [
+        "Territoire des dragodindes sauvages"
+      ]
+    }
   },
   {
     "id": 439,
@@ -1625,7 +2242,12 @@
     "img": "img/monsters/19.png",
     "zones": [
       "Péninsule des gelées"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Péninsule des gelées"
+      ]
+    }
   },
   {
     "id": 440,
@@ -1637,7 +2259,12 @@
     "img": "img/monsters/100.png",
     "zones": [
       "Îlot des Tombeaux"
-    ]
+    ],
+    "areas": {
+      "Île des Wabbits": [
+        "Îlot des Tombeaux"
+      ]
+    }
   },
   {
     "id": 441,
@@ -1650,7 +2277,15 @@
     "zones": [
       "Bois de Litneg",
       "Cimetière"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Cimetière"
+      ],
+      "Plaines de Cania": [
+        "Bois de Litneg"
+      ]
+    }
   },
   {
     "id": 442,
@@ -1662,7 +2297,12 @@
     "img": "img/monsters/4.png",
     "zones": [
       "Montagne basse des Craqueleurs"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Montagne basse des Craqueleurs"
+      ]
+    }
   },
   {
     "id": 443,
@@ -1676,7 +2316,14 @@
       "Campement des Bworks",
       "Montagne basse des Craqueleurs",
       "Village des Bworks"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Campement des Bworks",
+        "Montagne basse des Craqueleurs",
+        "Village des Bworks"
+      ]
+    }
   },
   {
     "id": 444,
@@ -1688,7 +2335,12 @@
     "img": "img/monsters/13.png",
     "zones": [
       "Orée de la forêt des Abraknydes"
-    ]
+    ],
+    "areas": {
+      "Forêt des Abraknydes": [
+        "Orée de la forêt des Abraknydes"
+      ]
+    }
   },
   {
     "id": 445,
@@ -1700,7 +2352,12 @@
     "img": "img/monsters/467.png",
     "zones": [
       "Île du Minotoror"
-    ]
+    ],
+    "areas": {
+      "Île du Minotoror": [
+        "Île du Minotoror"
+      ]
+    }
   },
   {
     "id": 446,
@@ -1712,7 +2369,12 @@
     "img": "img/monsters/136.png",
     "zones": [
       "Plaine des Scarafeuilles"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Plaine des Scarafeuilles"
+      ]
+    }
   },
   {
     "id": 447,
@@ -1724,7 +2386,12 @@
     "img": "img/monsters/105.png",
     "zones": [
       "Plaine des Scarafeuilles"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Plaine des Scarafeuilles"
+      ]
+    }
   },
   {
     "id": 448,
@@ -1736,7 +2403,12 @@
     "img": "img/monsters/104.png",
     "zones": [
       "Plaine des Scarafeuilles"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Plaine des Scarafeuilles"
+      ]
+    }
   },
   {
     "id": 449,
@@ -1748,7 +2420,12 @@
     "img": "img/monsters/135.png",
     "zones": [
       "Plaine des Scarafeuilles"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Plaine des Scarafeuilles"
+      ]
+    }
   },
   {
     "id": 450,
@@ -1761,7 +2438,15 @@
     "zones": [
       "Bois de Litneg",
       "Cimetière"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Cimetière"
+      ],
+      "Plaines de Cania": [
+        "Bois de Litneg"
+      ]
+    }
   },
   {
     "id": 451,
@@ -1773,7 +2458,12 @@
     "img": "img/monsters/162.png",
     "zones": [
       "Lac de Cania"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Lac de Cania"
+      ]
+    }
   },
   {
     "id": 452,
@@ -1785,7 +2475,12 @@
     "img": "img/monsters/164.png",
     "zones": [
       "Lac de Cania"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Lac de Cania"
+      ]
+    }
   },
   {
     "id": 453,
@@ -1797,7 +2492,12 @@
     "img": "img/monsters/163.png",
     "zones": [
       "Lac de Cania"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Lac de Cania"
+      ]
+    }
   },
   {
     "id": 454,
@@ -1809,7 +2509,12 @@
     "img": "img/monsters/165.png",
     "zones": [
       "Lac de Cania"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Lac de Cania"
+      ]
+    }
   },
   {
     "id": 455,
@@ -1821,7 +2526,12 @@
     "img": "img/monsters/124.png",
     "zones": [
       "Chemin du Crâne"
-    ]
+    ],
+    "areas": {
+      "Île de Moon": [
+        "Chemin du Crâne"
+      ]
+    }
   },
   {
     "id": 456,
@@ -1834,7 +2544,15 @@
     "zones": [
       "Labyrinthe du Dragon Cochon",
       "Territoire des Porcos"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Territoire des Porcos"
+      ],
+      "Labyrinthe du Dragon Cochon": [
+        "Labyrinthe du Dragon Cochon"
+      ]
+    }
   },
   {
     "id": 457,
@@ -1846,7 +2564,12 @@
     "img": "img/monsters/462.png",
     "zones": [
       "Labyrinthe du Minotoror"
-    ]
+    ],
+    "areas": {
+      "Île du Minotoror": [
+        "Labyrinthe du Minotoror"
+      ]
+    }
   },
   {
     "id": 458,
@@ -1859,7 +2582,15 @@
     "zones": [
       "Bois de Litneg",
       "Cimetière"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Cimetière"
+      ],
+      "Plaines de Cania": [
+        "Bois de Litneg"
+      ]
+    }
   },
   {
     "id": 459,
@@ -1873,7 +2604,16 @@
       "Côte d'Asse",
       "Port de Madrestam",
       "Prairies d'Astrub"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Côte d'Asse",
+        "Port de Madrestam"
+      ],
+      "Astrub": [
+        "Prairies d'Astrub"
+      ]
+    }
   },
   {
     "id": 460,
@@ -1885,7 +2625,12 @@
     "img": "img/monsters/146.png",
     "zones": [
       "Orée de la forêt des Abraknydes"
-    ]
+    ],
+    "areas": {
+      "Forêt des Abraknydes": [
+        "Orée de la forêt des Abraknydes"
+      ]
+    }
   },
   {
     "id": 461,
@@ -1897,7 +2642,12 @@
     "img": "img/monsters/345.png",
     "zones": [
       "Orée de la forêt des Abraknydes"
-    ]
+    ],
+    "areas": {
+      "Forêt des Abraknydes": [
+        "Orée de la forêt des Abraknydes"
+      ]
+    }
   },
   {
     "id": 462,
@@ -1910,7 +2660,15 @@
     "zones": [
       "Bois de Litneg",
       "Cimetière"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Cimetière"
+      ],
+      "Plaines de Cania": [
+        "Bois de Litneg"
+      ]
+    }
   },
   {
     "id": 463,
@@ -1924,7 +2682,16 @@
       "Marécages d'Amakna",
       "Marécages nauséabonds",
       "Marécages sans fond"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Marécages d'Amakna"
+      ],
+      "Montagne des Koalaks": [
+        "Marécages nauséabonds",
+        "Marécages sans fond"
+      ]
+    }
   },
   {
     "id": 464,
@@ -1936,7 +2703,12 @@
     "img": "img/monsters/254.png",
     "zones": [
       "Égouts d'Astrub"
-    ]
+    ],
+    "areas": {
+      "Astrub": [
+        "Égouts d'Astrub"
+      ]
+    }
   },
   {
     "id": 465,
@@ -1948,7 +2720,12 @@
     "img": "img/monsters/186.png",
     "zones": [
       "Désolation de Sidimote"
-    ]
+    ],
+    "areas": {
+      "Landes de Sidimote": [
+        "Désolation de Sidimote"
+      ]
+    }
   },
   {
     "id": 466,
@@ -1960,7 +2737,12 @@
     "img": "img/monsters/106.png",
     "zones": [
       "Territoire des dragodindes sauvages"
-    ]
+    ],
+    "areas": {
+      "Montagne des Koalaks": [
+        "Territoire des dragodindes sauvages"
+      ]
+    }
   },
   {
     "id": 467,
@@ -1972,7 +2754,12 @@
     "img": "img/monsters/671.png",
     "zones": [
       "Plantala"
-    ]
+    ],
+    "areas": {
+      "Île de Pandala": [
+        "Plantala"
+      ]
+    }
   },
   {
     "id": 468,
@@ -1984,7 +2771,12 @@
     "img": "img/monsters/584.png",
     "zones": [
       "Plage de Corail"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Plage de Corail"
+      ]
+    }
   },
   {
     "id": 469,
@@ -1996,7 +2788,12 @@
     "img": "img/monsters/585.png",
     "zones": [
       "Plage de Corail"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Plage de Corail"
+      ]
+    }
   },
   {
     "id": 470,
@@ -2008,7 +2805,12 @@
     "img": "img/monsters/587.png",
     "zones": [
       "Plage de Corail"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Plage de Corail"
+      ]
+    }
   },
   {
     "id": 471,
@@ -2020,7 +2822,12 @@
     "img": "img/monsters/586.png",
     "zones": [
       "Plage de Corail"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Plage de Corail"
+      ]
+    }
   },
   {
     "id": 472,
@@ -2033,7 +2840,13 @@
     "zones": [
       "Passage vers Brâkmar",
       "Territoire des Bandits"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Passage vers Brâkmar",
+        "Territoire des Bandits"
+      ]
+    }
   },
   {
     "id": 473,
@@ -2045,7 +2858,12 @@
     "img": "img/monsters/666.png",
     "zones": [
       "Plantala"
-    ]
+    ],
+    "areas": {
+      "Île de Pandala": [
+        "Plantala"
+      ]
+    }
   },
   {
     "id": 474,
@@ -2057,7 +2875,12 @@
     "img": "img/monsters/149.png",
     "zones": [
       "Orée de la forêt des Abraknydes"
-    ]
+    ],
+    "areas": {
+      "Forêt des Abraknydes": [
+        "Orée de la forêt des Abraknydes"
+      ]
+    }
   },
   {
     "id": 475,
@@ -2070,7 +2893,13 @@
     "zones": [
       "Îlot de la Couronne",
       "Îlot de Waldo"
-    ]
+    ],
+    "areas": {
+      "Île des Wabbits": [
+        "Îlot de la Couronne",
+        "Îlot de Waldo"
+      ]
+    }
   },
   {
     "id": 476,
@@ -2083,7 +2912,13 @@
     "zones": [
       "Îlot de la Couronne",
       "Îlot de Waldo"
-    ]
+    ],
+    "areas": {
+      "Île des Wabbits": [
+        "Îlot de la Couronne",
+        "Îlot de Waldo"
+      ]
+    }
   },
   {
     "id": 477,
@@ -2095,7 +2930,12 @@
     "img": "img/monsters/191.png",
     "zones": [
       "Plaine des Porkass"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Plaine des Porkass"
+      ]
+    }
   },
   {
     "id": 478,
@@ -2108,7 +2948,13 @@
     "zones": [
       "Mine des Dopeuls",
       "Village des Dopeuls"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Mine des Dopeuls",
+        "Village des Dopeuls"
+      ]
+    }
   },
   {
     "id": 479,
@@ -2121,7 +2967,13 @@
     "zones": [
       "Baie de Cania",
       "Village des Dopeuls"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Baie de Cania",
+        "Village des Dopeuls"
+      ]
+    }
   },
   {
     "id": 480,
@@ -2134,7 +2986,13 @@
     "zones": [
       "Baie de Cania",
       "Village des Dopeuls"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Baie de Cania",
+        "Village des Dopeuls"
+      ]
+    }
   },
   {
     "id": 481,
@@ -2147,7 +3005,13 @@
     "zones": [
       "Mine des Dopeuls",
       "Village des Dopeuls"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Mine des Dopeuls",
+        "Village des Dopeuls"
+      ]
+    }
   },
   {
     "id": 482,
@@ -2160,7 +3024,13 @@
     "zones": [
       "Baie de Cania",
       "Village des Dopeuls"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Baie de Cania",
+        "Village des Dopeuls"
+      ]
+    }
   },
   {
     "id": 483,
@@ -2173,7 +3043,13 @@
     "zones": [
       "Baie de Cania",
       "Village des Dopeuls"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Baie de Cania",
+        "Village des Dopeuls"
+      ]
+    }
   },
   {
     "id": 484,
@@ -2186,7 +3062,13 @@
     "zones": [
       "Mine des Dopeuls",
       "Village des Dopeuls"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Mine des Dopeuls",
+        "Village des Dopeuls"
+      ]
+    }
   },
   {
     "id": 485,
@@ -2199,7 +3081,13 @@
     "zones": [
       "Mine des Dopeuls",
       "Village des Dopeuls"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Mine des Dopeuls",
+        "Village des Dopeuls"
+      ]
+    }
   },
   {
     "id": 486,
@@ -2212,7 +3100,13 @@
     "zones": [
       "Mine des Dopeuls",
       "Village des Dopeuls"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Mine des Dopeuls",
+        "Village des Dopeuls"
+      ]
+    }
   },
   {
     "id": 487,
@@ -2225,7 +3119,13 @@
     "zones": [
       "Baie de Cania",
       "Village des Dopeuls"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Baie de Cania",
+        "Village des Dopeuls"
+      ]
+    }
   },
   {
     "id": 488,
@@ -2238,7 +3138,15 @@
     "zones": [
       "Île des naufragés",
       "Plage de la Tortue"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Île des naufragés"
+      ],
+      "Île de Moon": [
+        "Plage de la Tortue"
+      ]
+    }
   },
   {
     "id": 489,
@@ -2252,7 +3160,18 @@
       "Bois de Litneg",
       "Cimetière des Héros",
       "Cimetière des Torturés"
-    ]
+    ],
+    "areas": {
+      "Bonta": [
+        "Cimetière des Héros"
+      ],
+      "Brâkmar": [
+        "Cimetière des Torturés"
+      ],
+      "Plaines de Cania": [
+        "Bois de Litneg"
+      ]
+    }
   },
   {
     "id": 490,
@@ -2266,7 +3185,18 @@
       "Bois de Litneg",
       "Cimetière des Héros",
       "Cimetière des Torturés"
-    ]
+    ],
+    "areas": {
+      "Bonta": [
+        "Cimetière des Héros"
+      ],
+      "Brâkmar": [
+        "Cimetière des Torturés"
+      ],
+      "Plaines de Cania": [
+        "Bois de Litneg"
+      ]
+    }
   },
   {
     "id": 491,
@@ -2278,7 +3208,12 @@
     "img": "img/monsters/241.png",
     "zones": [
       "Cloaque d'Amakna"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Cloaque d'Amakna"
+      ]
+    }
   },
   {
     "id": 492,
@@ -2293,7 +3228,15 @@
       "Canyon sauvage",
       "Forêt de Kaliptus",
       "Lacs enchantés"
-    ]
+    ],
+    "areas": {
+      "Montagne des Koalaks": [
+        "Antre du Koulosse",
+        "Canyon sauvage",
+        "Forêt de Kaliptus",
+        "Lacs enchantés"
+      ]
+    }
   },
   {
     "id": 493,
@@ -2305,7 +3248,12 @@
     "img": "img/monsters/357.png",
     "zones": [
       "Labyrinthe du Minotoror"
-    ]
+    ],
+    "areas": {
+      "Île du Minotoror": [
+        "Labyrinthe du Minotoror"
+      ]
+    }
   },
   {
     "id": 494,
@@ -2318,7 +3266,13 @@
     "zones": [
       "Forêt de Kaliptus",
       "Lacs enchantés"
-    ]
+    ],
+    "areas": {
+      "Montagne des Koalaks": [
+        "Forêt de Kaliptus",
+        "Lacs enchantés"
+      ]
+    }
   },
   {
     "id": 495,
@@ -2330,7 +3284,12 @@
     "img": "img/monsters/279.png",
     "zones": [
       "Cimetière d'Astrub"
-    ]
+    ],
+    "areas": {
+      "Astrub": [
+        "Cimetière d'Astrub"
+      ]
+    }
   },
   {
     "id": 496,
@@ -2342,7 +3301,12 @@
     "img": "img/monsters/280.png",
     "zones": [
       "Cimetière d'Astrub"
-    ]
+    ],
+    "areas": {
+      "Astrub": [
+        "Cimetière d'Astrub"
+      ]
+    }
   },
   {
     "id": 497,
@@ -2355,7 +3319,13 @@
     "zones": [
       "Tourbière nauséabonde",
       "Tourbière sans fond"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Tourbière nauséabonde",
+        "Tourbière sans fond"
+      ]
+    }
   },
   {
     "id": 498,
@@ -2367,7 +3337,12 @@
     "img": "img/monsters/589.png",
     "zones": [
       "Plage de Corail"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Plage de Corail"
+      ]
+    }
   },
   {
     "id": 499,
@@ -2379,7 +3354,12 @@
     "img": "img/monsters/591.png",
     "zones": [
       "Plage de Corail"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Plage de Corail"
+      ]
+    }
   },
   {
     "id": 500,
@@ -2391,7 +3371,12 @@
     "img": "img/monsters/590.png",
     "zones": [
       "Plage de Corail"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Plage de Corail"
+      ]
+    }
   },
   {
     "id": 501,
@@ -2403,7 +3388,12 @@
     "img": "img/monsters/185.png",
     "zones": [
       "Plaine des Porkass"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Plaine des Porkass"
+      ]
+    }
   },
   {
     "id": 502,
@@ -2415,7 +3405,12 @@
     "img": "img/monsters/13.png",
     "zones": [
       "Forêt Sombre"
-    ]
+    ],
+    "areas": {
+      "Forêt des Abraknydes": [
+        "Forêt Sombre"
+      ]
+    }
   },
   {
     "id": 503,
@@ -2427,7 +3422,12 @@
     "img": "img/monsters/181.png",
     "zones": [
       "Plaines Rocheuses"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Plaines Rocheuses"
+      ]
+    }
   },
   {
     "id": 504,
@@ -2439,7 +3439,12 @@
     "img": "img/monsters/700.png",
     "zones": [
       "Akwadala"
-    ]
+    ],
+    "areas": {
+      "Île de Pandala": [
+        "Akwadala"
+      ]
+    }
   },
   {
     "id": 505,
@@ -2452,7 +3457,15 @@
     "zones": [
       "Cimetière des Héros",
       "Cimetière des Torturés"
-    ]
+    ],
+    "areas": {
+      "Bonta": [
+        "Cimetière des Héros"
+      ],
+      "Brâkmar": [
+        "Cimetière des Torturés"
+      ]
+    }
   },
   {
     "id": 506,
@@ -2464,7 +3477,12 @@
     "img": "img/monsters/562.png",
     "zones": [
       "Plaines herbeuses"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Plaines herbeuses"
+      ]
+    }
   },
   {
     "id": 507,
@@ -2476,7 +3494,12 @@
     "img": "img/monsters/194.png",
     "zones": [
       "Routes Rocailleuses"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Routes Rocailleuses"
+      ]
+    }
   },
   {
     "id": 508,
@@ -2488,7 +3511,12 @@
     "img": "img/monsters/701.png",
     "zones": [
       "Plantala"
-    ]
+    ],
+    "areas": {
+      "Île de Pandala": [
+        "Plantala"
+      ]
+    }
   },
   {
     "id": 509,
@@ -2500,7 +3528,12 @@
     "img": "img/monsters/110.png",
     "zones": [
       "Forêt des Masques"
-    ]
+    ],
+    "areas": {
+      "Île de Moon": [
+        "Forêt des Masques"
+      ]
+    }
   },
   {
     "id": 510,
@@ -2512,7 +3545,12 @@
     "img": "img/monsters/112.png",
     "zones": [
       "Forêt des Masques"
-    ]
+    ],
+    "areas": {
+      "Île de Moon": [
+        "Forêt des Masques"
+      ]
+    }
   },
   {
     "id": 511,
@@ -2524,7 +3562,12 @@
     "img": "img/monsters/113.png",
     "zones": [
       "Forêt des Masques"
-    ]
+    ],
+    "areas": {
+      "Île de Moon": [
+        "Forêt des Masques"
+      ]
+    }
   },
   {
     "id": 512,
@@ -2536,7 +3579,12 @@
     "img": "img/monsters/111.png",
     "zones": [
       "Forêt des Masques"
-    ]
+    ],
+    "areas": {
+      "Île de Moon": [
+        "Forêt des Masques"
+      ]
+    }
   },
   {
     "id": 513,
@@ -2548,7 +3596,12 @@
     "img": "img/monsters/698.png",
     "zones": [
       "Akwadala"
-    ]
+    ],
+    "areas": {
+      "Île de Pandala": [
+        "Akwadala"
+      ]
+    }
   },
   {
     "id": 514,
@@ -2560,7 +3613,12 @@
     "img": "img/monsters/588.png",
     "zones": [
       "Plage de Corail"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Plage de Corail"
+      ]
+    }
   },
   {
     "id": 515,
@@ -2572,7 +3630,12 @@
     "img": "img/monsters/239.png",
     "zones": [
       "Cloaque d'Amakna"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Cloaque d'Amakna"
+      ]
+    }
   },
   {
     "id": 516,
@@ -2585,7 +3648,15 @@
     "zones": [
       "Cimetière des Héros",
       "Cimetière des Torturés"
-    ]
+    ],
+    "areas": {
+      "Bonta": [
+        "Cimetière des Héros"
+      ],
+      "Brâkmar": [
+        "Cimetière des Torturés"
+      ]
+    }
   },
   {
     "id": 517,
@@ -2597,7 +3668,12 @@
     "img": "img/monsters/560.png",
     "zones": [
       "Plage de Corail"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Plage de Corail"
+      ]
+    }
   },
   {
     "id": 518,
@@ -2609,7 +3685,12 @@
     "img": "img/monsters/34.png",
     "zones": [
       "Montagne des Craqueleurs"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Montagne des Craqueleurs"
+      ]
+    }
   },
   {
     "id": 519,
@@ -2621,7 +3702,12 @@
     "img": "img/monsters/37.png",
     "zones": [
       "Montagne des Craqueleurs"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Montagne des Craqueleurs"
+      ]
+    }
   },
   {
     "id": 521,
@@ -2633,7 +3719,12 @@
     "img": "img/monsters/130.png",
     "zones": [
       "Montagne des Craqueleurs"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Montagne des Craqueleurs"
+      ]
+    }
   },
   {
     "id": 520,
@@ -2645,7 +3736,12 @@
     "img": "img/monsters/36.png",
     "zones": [
       "Montagne des Craqueleurs"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Montagne des Craqueleurs"
+      ]
+    }
   },
   {
     "id": 522,
@@ -2658,7 +3754,15 @@
     "zones": [
       "Labyrinthe du Dragon Cochon",
       "Territoire des Porcos"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Territoire des Porcos"
+      ],
+      "Labyrinthe du Dragon Cochon": [
+        "Labyrinthe du Dragon Cochon"
+      ]
+    }
   },
   {
     "id": 523,
@@ -2670,7 +3774,12 @@
     "img": "img/monsters/678.png",
     "zones": [
       "Sanctuaire des Dragoeufs"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Sanctuaire des Dragoeufs"
+      ]
+    }
   },
   {
     "id": 524,
@@ -2682,7 +3791,12 @@
     "img": "img/monsters/677.png",
     "zones": [
       "Routes Rocailleuses"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Routes Rocailleuses"
+      ]
+    }
   },
   {
     "id": 525,
@@ -2694,7 +3808,12 @@
     "img": "img/monsters/529.png",
     "zones": [
       "Rivage sufokien"
-    ]
+    ],
+    "areas": {
+      "Baie de Sufokia": [
+        "Rivage sufokien"
+      ]
+    }
   },
   {
     "id": 526,
@@ -2706,7 +3825,12 @@
     "img": "img/monsters/693.png",
     "zones": [
       "Terrdala"
-    ]
+    ],
+    "areas": {
+      "Île de Pandala": [
+        "Terrdala"
+      ]
+    }
   },
   {
     "id": 528,
@@ -2719,7 +3843,13 @@
     "zones": [
       "Île du Minotoror",
       "Labyrinthe du Minotoror"
-    ]
+    ],
+    "areas": {
+      "Île du Minotoror": [
+        "Île du Minotoror",
+        "Labyrinthe du Minotoror"
+      ]
+    }
   },
   {
     "id": 527,
@@ -2731,7 +3861,12 @@
     "img": "img/monsters/689.png",
     "zones": [
       "Akwadala"
-    ]
+    ],
+    "areas": {
+      "Île de Pandala": [
+        "Akwadala"
+      ]
+    }
   },
   {
     "id": 529,
@@ -2743,7 +3878,12 @@
     "img": "img/monsters/699.png",
     "zones": [
       "Akwadala"
-    ]
+    ],
+    "areas": {
+      "Île de Pandala": [
+        "Akwadala"
+      ]
+    }
   },
   {
     "id": 530,
@@ -2755,7 +3895,12 @@
     "img": "img/monsters/511.png",
     "zones": [
       "Rivage sufokien"
-    ]
+    ],
+    "areas": {
+      "Baie de Sufokia": [
+        "Rivage sufokien"
+      ]
+    }
   },
   {
     "id": 532,
@@ -2767,7 +3912,12 @@
     "img": "img/monsters/127.png",
     "zones": [
       "Chemin du Crâne"
-    ]
+    ],
+    "areas": {
+      "Île de Moon": [
+        "Chemin du Crâne"
+      ]
+    }
   },
   {
     "id": 531,
@@ -2779,7 +3929,12 @@
     "img": "img/monsters/672.png",
     "zones": [
       "Terrdala"
-    ]
+    ],
+    "areas": {
+      "Île de Pandala": [
+        "Terrdala"
+      ]
+    }
   },
   {
     "id": 533,
@@ -2791,7 +3946,12 @@
     "img": "img/monsters/125.png",
     "zones": [
       "Chemin du Crâne"
-    ]
+    ],
+    "areas": {
+      "Île de Moon": [
+        "Chemin du Crâne"
+      ]
+    }
   },
   {
     "id": 544,
@@ -2803,7 +3963,12 @@
     "img": "img/monsters/600.png",
     "zones": [
       "Jungle obscure"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Jungle obscure"
+      ]
+    }
   },
   {
     "id": 534,
@@ -2815,7 +3980,12 @@
     "img": "img/monsters/31.png",
     "zones": [
       "Presqu'île des Dragoeufs"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Presqu'île des Dragoeufs"
+      ]
+    }
   },
   {
     "id": 535,
@@ -2827,7 +3997,12 @@
     "img": "img/monsters/41.png",
     "zones": [
       "Presqu'île des Dragoeufs"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Presqu'île des Dragoeufs"
+      ]
+    }
   },
   {
     "id": 536,
@@ -2839,7 +4014,12 @@
     "img": "img/monsters/40.png",
     "zones": [
       "Presqu'île des Dragoeufs"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Presqu'île des Dragoeufs"
+      ]
+    }
   },
   {
     "id": 537,
@@ -2851,7 +4031,12 @@
     "img": "img/monsters/42.png",
     "zones": [
       "Presqu'île des Dragoeufs"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Presqu'île des Dragoeufs"
+      ]
+    }
   },
   {
     "id": 538,
@@ -2863,7 +4048,12 @@
     "img": "img/monsters/418.png",
     "zones": [
       "Canyon sauvage"
-    ]
+    ],
+    "areas": {
+      "Montagne des Koalaks": [
+        "Canyon sauvage"
+      ]
+    }
   },
   {
     "id": 539,
@@ -2875,7 +4065,12 @@
     "img": "img/monsters/419.png",
     "zones": [
       "Canyon sauvage"
-    ]
+    ],
+    "areas": {
+      "Montagne des Koalaks": [
+        "Canyon sauvage"
+      ]
+    }
   },
   {
     "id": 540,
@@ -2887,7 +4082,12 @@
     "img": "img/monsters/417.png",
     "zones": [
       "Canyon sauvage"
-    ]
+    ],
+    "areas": {
+      "Montagne des Koalaks": [
+        "Canyon sauvage"
+      ]
+    }
   },
   {
     "id": 541,
@@ -2899,7 +4099,12 @@
     "img": "img/monsters/420.png",
     "zones": [
       "Canyon sauvage"
-    ]
+    ],
+    "areas": {
+      "Montagne des Koalaks": [
+        "Canyon sauvage"
+      ]
+    }
   },
   {
     "id": 542,
@@ -2911,7 +4116,12 @@
     "img": "img/monsters/243.png",
     "zones": [
       "Cloaque d'Amakna"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Cloaque d'Amakna"
+      ]
+    }
   },
   {
     "id": 543,
@@ -2923,7 +4133,12 @@
     "img": "img/monsters/572.png",
     "zones": [
       "Arche d'Otomaï"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Arche d'Otomaï"
+      ]
+    }
   },
   {
     "id": 545,
@@ -2935,7 +4150,12 @@
     "img": "img/monsters/514.png",
     "zones": [
       "Bordure de Brâkmar"
-    ]
+    ],
+    "areas": {
+      "Brâkmar": [
+        "Bordure de Brâkmar"
+      ]
+    }
   },
   {
     "id": 546,
@@ -2947,7 +4167,12 @@
     "img": "img/monsters/201.png",
     "zones": [
       "Bordure de Brâkmar"
-    ]
+    ],
+    "areas": {
+      "Brâkmar": [
+        "Bordure de Brâkmar"
+      ]
+    }
   },
   {
     "id": 547,
@@ -2959,7 +4184,12 @@
     "img": "img/monsters/203.png",
     "zones": [
       "Bordure de Brâkmar"
-    ]
+    ],
+    "areas": {
+      "Brâkmar": [
+        "Bordure de Brâkmar"
+      ]
+    }
   },
   {
     "id": 548,
@@ -2971,7 +4201,12 @@
     "img": "img/monsters/202.png",
     "zones": [
       "Bordure de Brâkmar"
-    ]
+    ],
+    "areas": {
+      "Brâkmar": [
+        "Bordure de Brâkmar"
+      ]
+    }
   },
   {
     "id": 549,
@@ -2983,7 +4218,12 @@
     "img": "img/monsters/573.png",
     "zones": [
       "Arche d'Otomaï"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Arche d'Otomaï"
+      ]
+    }
   },
   {
     "id": 550,
@@ -2995,7 +4235,12 @@
     "img": "img/monsters/598.png",
     "zones": [
       "Jungle obscure"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Jungle obscure"
+      ]
+    }
   },
   {
     "id": 553,
@@ -3009,7 +4254,16 @@
       "Marécages d'Amakna",
       "Marécages nauséabonds",
       "Marécages sans fond"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Marécages d'Amakna"
+      ],
+      "Montagne des Koalaks": [
+        "Marécages nauséabonds",
+        "Marécages sans fond"
+      ]
+    }
   },
   {
     "id": 552,
@@ -3021,7 +4275,12 @@
     "img": "img/monsters/558.png",
     "zones": [
       "Plaines herbeuses"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Plaines herbeuses"
+      ]
+    }
   },
   {
     "id": 551,
@@ -3033,7 +4292,12 @@
     "img": "img/monsters/561.png",
     "zones": [
       "Plaines herbeuses"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Plaines herbeuses"
+      ]
+    }
   },
   {
     "id": 554,
@@ -3046,7 +4310,13 @@
     "zones": [
       "Dents de Pierre",
       "Village des Kanigs"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Dents de Pierre",
+        "Village des Kanigs"
+      ]
+    }
   },
   {
     "id": 555,
@@ -3059,7 +4329,13 @@
     "zones": [
       "Dents de Pierre",
       "Village des Kanigs"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Dents de Pierre",
+        "Village des Kanigs"
+      ]
+    }
   },
   {
     "id": 556,
@@ -3072,7 +4348,13 @@
     "zones": [
       "Dents de Pierre",
       "Village des Kanigs"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Dents de Pierre",
+        "Village des Kanigs"
+      ]
+    }
   },
   {
     "id": 557,
@@ -3085,7 +4367,13 @@
     "zones": [
       "Dents de Pierre",
       "Village des Kanigs"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Dents de Pierre",
+        "Village des Kanigs"
+      ]
+    }
   },
   {
     "id": 558,
@@ -3098,7 +4386,13 @@
     "zones": [
       "Dents de Pierre",
       "Village des Kanigs"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Dents de Pierre",
+        "Village des Kanigs"
+      ]
+    }
   },
   {
     "id": 559,
@@ -3110,7 +4404,12 @@
     "img": "img/monsters/175.png",
     "zones": [
       "Routes Rocailleuses"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Routes Rocailleuses"
+      ]
+    }
   },
   {
     "id": 560,
@@ -3122,7 +4421,12 @@
     "img": "img/monsters/592.png",
     "zones": [
       "Plaines herbeuses"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Plaines herbeuses"
+      ]
+    }
   },
   {
     "id": 561,
@@ -3134,7 +4438,12 @@
     "img": "img/monsters/52.png",
     "zones": [
       "Hauts des Hurlements"
-    ]
+    ],
+    "areas": {
+      "Landes de Sidimote": [
+        "Hauts des Hurlements"
+      ]
+    }
   },
   {
     "id": 562,
@@ -3146,7 +4455,12 @@
     "img": "img/monsters/703.png",
     "zones": [
       "Terrdala"
-    ]
+    ],
+    "areas": {
+      "Île de Pandala": [
+        "Terrdala"
+      ]
+    }
   },
   {
     "id": 563,
@@ -3158,7 +4472,12 @@
     "img": "img/monsters/593.png",
     "zones": [
       "Plaines herbeuses"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Plaines herbeuses"
+      ]
+    }
   },
   {
     "id": 564,
@@ -3170,7 +4489,12 @@
     "img": "img/monsters/594.png",
     "zones": [
       "Plaines herbeuses"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Plaines herbeuses"
+      ]
+    }
   },
   {
     "id": 565,
@@ -3182,7 +4506,12 @@
     "img": "img/monsters/676.png",
     "zones": [
       "Champs de Cania"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Champs de Cania"
+      ]
+    }
   },
   {
     "id": 566,
@@ -3194,7 +4523,12 @@
     "img": "img/monsters/182.png",
     "zones": [
       "Champs de Cania"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Champs de Cania"
+      ]
+    }
   },
   {
     "id": 567,
@@ -3206,7 +4540,12 @@
     "img": "img/monsters/675.png",
     "zones": [
       "Champs de Cania"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Champs de Cania"
+      ]
+    }
   },
   {
     "id": 568,
@@ -3218,7 +4557,12 @@
     "img": "img/monsters/674.png",
     "zones": [
       "Routes Rocailleuses"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Routes Rocailleuses"
+      ]
+    }
   },
   {
     "id": 569,
@@ -3230,7 +4574,12 @@
     "img": "img/monsters/480.png",
     "zones": [
       "Sanctuaire des Dragoeufs"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Sanctuaire des Dragoeufs"
+      ]
+    }
   },
   {
     "id": 570,
@@ -3242,7 +4591,12 @@
     "img": "img/monsters/416.png",
     "zones": [
       "Vallée de la Morh'Kitu"
-    ]
+    ],
+    "areas": {
+      "Montagne des Koalaks": [
+        "Vallée de la Morh'Kitu"
+      ]
+    }
   },
   {
     "id": 571,
@@ -3254,7 +4608,12 @@
     "img": "img/monsters/669.png",
     "zones": [
       "Aerdala"
-    ]
+    ],
+    "areas": {
+      "Île de Pandala": [
+        "Aerdala"
+      ]
+    }
   },
   {
     "id": 572,
@@ -3267,7 +4626,15 @@
     "zones": [
       "Montagne basse des Craqueleurs",
       "Plaines Rocheuses"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Montagne basse des Craqueleurs"
+      ],
+      "Plaines de Cania": [
+        "Plaines Rocheuses"
+      ]
+    }
   },
   {
     "id": 573,
@@ -3280,7 +4647,13 @@
     "zones": [
       "Canyon sauvage",
       "Forêt de Kaliptus"
-    ]
+    ],
+    "areas": {
+      "Montagne des Koalaks": [
+        "Canyon sauvage",
+        "Forêt de Kaliptus"
+      ]
+    }
   },
   {
     "id": 574,
@@ -3292,7 +4665,12 @@
     "img": "img/monsters/690.png",
     "zones": [
       "Aerdala"
-    ]
+    ],
+    "areas": {
+      "Île de Pandala": [
+        "Aerdala"
+      ]
+    }
   },
   {
     "id": 575,
@@ -3304,7 +4682,12 @@
     "img": "img/monsters/144.png",
     "zones": [
       "Forêt Sombre"
-    ]
+    ],
+    "areas": {
+      "Forêt des Abraknydes": [
+        "Forêt Sombre"
+      ]
+    }
   },
   {
     "id": 576,
@@ -3316,7 +4699,12 @@
     "img": "img/monsters/670.png",
     "zones": [
       "Terrdala"
-    ]
+    ],
+    "areas": {
+      "Île de Pandala": [
+        "Terrdala"
+      ]
+    }
   },
   {
     "id": 577,
@@ -3328,7 +4716,12 @@
     "img": "img/monsters/426.png",
     "zones": [
       "Cimetière primitif"
-    ]
+    ],
+    "areas": {
+      "Montagne des Koalaks": [
+        "Cimetière primitif"
+      ]
+    }
   },
   {
     "id": 578,
@@ -3340,7 +4733,12 @@
     "img": "img/monsters/115.png",
     "zones": [
       "Jungle Interdite"
-    ]
+    ],
+    "areas": {
+      "Île de Moon": [
+        "Jungle Interdite"
+      ]
+    }
   },
   {
     "id": 579,
@@ -3352,7 +4750,12 @@
     "img": "img/monsters/435.png",
     "zones": [
       "Forêt de Kaliptus"
-    ]
+    ],
+    "areas": {
+      "Montagne des Koalaks": [
+        "Forêt de Kaliptus"
+      ]
+    }
   },
   {
     "id": 580,
@@ -3364,7 +4767,12 @@
     "img": "img/monsters/436.png",
     "zones": [
       "Lacs enchantés"
-    ]
+    ],
+    "areas": {
+      "Montagne des Koalaks": [
+        "Lacs enchantés"
+      ]
+    }
   },
   {
     "id": 581,
@@ -3376,7 +4784,12 @@
     "img": "img/monsters/434.png",
     "zones": [
       "Lacs enchantés"
-    ]
+    ],
+    "areas": {
+      "Montagne des Koalaks": [
+        "Lacs enchantés"
+      ]
+    }
   },
   {
     "id": 582,
@@ -3388,7 +4801,12 @@
     "img": "img/monsters/346.png",
     "zones": [
       "Forêt Sombre"
-    ]
+    ],
+    "areas": {
+      "Forêt des Abraknydes": [
+        "Forêt Sombre"
+      ]
+    }
   },
   {
     "id": 583,
@@ -3400,7 +4818,12 @@
     "img": "img/monsters/424.png",
     "zones": [
       "Cimetière primitif"
-    ]
+    ],
+    "areas": {
+      "Montagne des Koalaks": [
+        "Cimetière primitif"
+      ]
+    }
   },
   {
     "id": 584,
@@ -3412,7 +4835,12 @@
     "img": "img/monsters/570.png",
     "zones": [
       "Tronc de l'arbre Hakam"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Tronc de l'arbre Hakam"
+      ]
+    }
   },
   {
     "id": 585,
@@ -3424,7 +4852,12 @@
     "img": "img/monsters/667.png",
     "zones": [
       "Aerdala"
-    ]
+    ],
+    "areas": {
+      "Île de Pandala": [
+        "Aerdala"
+      ]
+    }
   },
   {
     "id": 586,
@@ -3436,7 +4869,12 @@
     "img": "img/monsters/478.png",
     "zones": [
       "Sanctuaire des Dragoeufs"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Sanctuaire des Dragoeufs"
+      ]
+    }
   },
   {
     "id": 587,
@@ -3448,7 +4886,12 @@
     "img": "img/monsters/482.png",
     "zones": [
       "Sanctuaire des Dragoeufs"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Sanctuaire des Dragoeufs"
+      ]
+    }
   },
   {
     "id": 588,
@@ -3461,7 +4904,13 @@
     "zones": [
       "Village de la Canopée",
       "Village des Zoths"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Village de la Canopée",
+        "Village des Zoths"
+      ]
+    }
   },
   {
     "id": 589,
@@ -3473,7 +4922,12 @@
     "img": "img/monsters/597.png",
     "zones": [
       "Jungle obscure"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Jungle obscure"
+      ]
+    }
   },
   {
     "id": 590,
@@ -3485,7 +4939,12 @@
     "img": "img/monsters/566.png",
     "zones": [
       "Jungle obscure"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Jungle obscure"
+      ]
+    }
   },
   {
     "id": 591,
@@ -3497,7 +4956,12 @@
     "img": "img/monsters/599.png",
     "zones": [
       "Jungle obscure"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Jungle obscure"
+      ]
+    }
   },
   {
     "id": 592,
@@ -3509,7 +4973,12 @@
     "img": "img/monsters/564.png",
     "zones": [
       "Jungle obscure"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Jungle obscure"
+      ]
+    }
   },
   {
     "id": 593,
@@ -3521,7 +4990,12 @@
     "img": "img/monsters/411.png",
     "zones": [
       "Vallée de la Morh'Kitu"
-    ]
+    ],
+    "areas": {
+      "Montagne des Koalaks": [
+        "Vallée de la Morh'Kitu"
+      ]
+    }
   },
   {
     "id": 594,
@@ -3533,7 +5007,12 @@
     "img": "img/monsters/422.png",
     "zones": [
       "Vallée de la Morh'Kitu"
-    ]
+    ],
+    "areas": {
+      "Montagne des Koalaks": [
+        "Vallée de la Morh'Kitu"
+      ]
+    }
   },
   {
     "id": 595,
@@ -3545,7 +5024,12 @@
     "img": "img/monsters/421.png",
     "zones": [
       "Canyon sauvage"
-    ]
+    ],
+    "areas": {
+      "Montagne des Koalaks": [
+        "Canyon sauvage"
+      ]
+    }
   },
   {
     "id": 596,
@@ -3557,7 +5041,12 @@
     "img": "img/monsters/425.png",
     "zones": [
       "Cimetière primitif"
-    ]
+    ],
+    "areas": {
+      "Montagne des Koalaks": [
+        "Cimetière primitif"
+      ]
+    }
   },
   {
     "id": 597,
@@ -3570,7 +5059,13 @@
     "zones": [
       "Tourbière nauséabonde",
       "Tourbière sans fond"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Tourbière nauséabonde",
+        "Tourbière sans fond"
+      ]
+    }
   },
   {
     "id": 598,
@@ -3582,7 +5077,12 @@
     "img": "img/monsters/412.png",
     "zones": [
       "Vallée de la Morh'Kitu"
-    ]
+    ],
+    "areas": {
+      "Montagne des Koalaks": [
+        "Vallée de la Morh'Kitu"
+      ]
+    }
   },
   {
     "id": 599,
@@ -3595,7 +5095,13 @@
     "zones": [
       "Village de la Canopée",
       "Village des Zoths"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Village de la Canopée",
+        "Village des Zoths"
+      ]
+    }
   },
   {
     "id": 600,
@@ -3608,7 +5114,13 @@
     "zones": [
       "Village de la Canopée",
       "Village des Zoths"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Village de la Canopée",
+        "Village des Zoths"
+      ]
+    }
   },
   {
     "id": 601,
@@ -3621,7 +5133,13 @@
     "zones": [
       "Tourbière nauséabonde",
       "Tourbière sans fond"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Tourbière nauséabonde",
+        "Tourbière sans fond"
+      ]
+    }
   },
   {
     "id": 602,
@@ -3633,7 +5151,12 @@
     "img": "img/monsters/601.png",
     "zones": [
       "Jungle obscure"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Jungle obscure"
+      ]
+    }
   },
   {
     "id": 603,
@@ -3646,7 +5169,13 @@
     "zones": [
       "Souterrains des Dragoeufs",
       "Village des Dragoeufs"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Souterrains des Dragoeufs",
+        "Village des Dragoeufs"
+      ]
+    }
   },
   {
     "id": 606,
@@ -3659,7 +5188,13 @@
     "zones": [
       "Souterrains des Dragoeufs",
       "Village des Dragoeufs"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Souterrains des Dragoeufs",
+        "Village des Dragoeufs"
+      ]
+    }
   },
   {
     "id": 604,
@@ -3672,7 +5207,13 @@
     "zones": [
       "Souterrains des Dragoeufs",
       "Village des Dragoeufs"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Souterrains des Dragoeufs",
+        "Village des Dragoeufs"
+      ]
+    }
   },
   {
     "id": 605,
@@ -3685,7 +5226,13 @@
     "zones": [
       "Souterrains des Dragoeufs",
       "Village des Dragoeufs"
-    ]
+    ],
+    "areas": {
+      "Amakna": [
+        "Souterrains des Dragoeufs",
+        "Village des Dragoeufs"
+      ]
+    }
   },
   {
     "id": 608,
@@ -3697,7 +5244,12 @@
     "img": "img/monsters/691.png",
     "zones": [
       "Aerdala"
-    ]
+    ],
+    "areas": {
+      "Île de Pandala": [
+        "Aerdala"
+      ]
+    }
   },
   {
     "id": 607,
@@ -3709,7 +5261,12 @@
     "img": "img/monsters/659.png",
     "zones": [
       "Feudala"
-    ]
+    ],
+    "areas": {
+      "Île de Pandala": [
+        "Feudala"
+      ]
+    }
   },
   {
     "id": 610,
@@ -3721,7 +5278,12 @@
     "img": "img/monsters/427.png",
     "zones": [
       "Canyon sauvage"
-    ]
+    ],
+    "areas": {
+      "Montagne des Koalaks": [
+        "Canyon sauvage"
+      ]
+    }
   },
   {
     "id": 611,
@@ -3733,7 +5295,12 @@
     "img": "img/monsters/433.png",
     "zones": [
       "Vallée de la Morh'Kitu"
-    ]
+    ],
+    "areas": {
+      "Montagne des Koalaks": [
+        "Vallée de la Morh'Kitu"
+      ]
+    }
   },
   {
     "id": 609,
@@ -3745,7 +5312,12 @@
     "img": "img/monsters/692.png",
     "zones": [
       "Feudala"
-    ]
+    ],
+    "areas": {
+      "Île de Pandala": [
+        "Feudala"
+      ]
+    }
   },
   {
     "id": 612,
@@ -3757,7 +5329,12 @@
     "img": "img/monsters/423.png",
     "zones": [
       "Cimetière primitif"
-    ]
+    ],
+    "areas": {
+      "Montagne des Koalaks": [
+        "Cimetière primitif"
+      ]
+    }
   },
   {
     "id": 613,
@@ -3770,7 +5347,13 @@
     "zones": [
       "Feuillage de l'arbre Hakam",
       "Tronc de l'arbre Hakam"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Feuillage de l'arbre Hakam",
+        "Tronc de l'arbre Hakam"
+      ]
+    }
   },
   {
     "id": 614,
@@ -3782,7 +5365,12 @@
     "img": "img/monsters/129.png",
     "zones": [
       "Bois de Litneg"
-    ]
+    ],
+    "areas": {
+      "Plaines de Cania": [
+        "Bois de Litneg"
+      ]
+    }
   },
   {
     "id": 615,
@@ -3795,7 +5383,13 @@
     "zones": [
       "Village de la Canopée",
       "Village des Zoths"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Village de la Canopée",
+        "Village des Zoths"
+      ]
+    }
   },
   {
     "id": 616,
@@ -3808,7 +5402,13 @@
     "zones": [
       "Feuillage de l'arbre Hakam",
       "Tronc de l'arbre Hakam"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Feuillage de l'arbre Hakam",
+        "Tronc de l'arbre Hakam"
+      ]
+    }
   },
   {
     "id": 617,
@@ -3821,7 +5421,13 @@
     "zones": [
       "Feuillage de l'arbre Hakam",
       "Tronc de l'arbre Hakam"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Feuillage de l'arbre Hakam",
+        "Tronc de l'arbre Hakam"
+      ]
+    }
   },
   {
     "id": 618,
@@ -3833,7 +5439,12 @@
     "img": "img/monsters/571.png",
     "zones": [
       "Tronc de l'arbre Hakam"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Tronc de l'arbre Hakam"
+      ]
+    }
   },
   {
     "id": 619,
@@ -3846,7 +5457,13 @@
     "zones": [
       "Village de la Canopée",
       "Village des Zoths"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Village de la Canopée",
+        "Village des Zoths"
+      ]
+    }
   },
   {
     "id": 620,
@@ -3858,7 +5475,12 @@
     "img": "img/monsters/635.png",
     "zones": [
       "Domaine des Fungus"
-    ]
+    ],
+    "areas": {
+      "Landes de Sidimote": [
+        "Domaine des Fungus"
+      ]
+    }
   },
   {
     "id": 621,
@@ -3870,7 +5492,12 @@
     "img": "img/monsters/660.png",
     "zones": [
       "Feudala"
-    ]
+    ],
+    "areas": {
+      "Île de Pandala": [
+        "Feudala"
+      ]
+    }
   },
   {
     "id": 622,
@@ -3882,7 +5509,12 @@
     "img": "img/monsters/634.png",
     "zones": [
       "Domaine des Fungus"
-    ]
+    ],
+    "areas": {
+      "Landes de Sidimote": [
+        "Domaine des Fungus"
+      ]
+    }
   },
   {
     "id": 623,
@@ -3894,7 +5526,12 @@
     "img": "img/monsters/636.png",
     "zones": [
       "Caverne des Fungus"
-    ]
+    ],
+    "areas": {
+      "Landes de Sidimote": [
+        "Caverne des Fungus"
+      ]
+    }
   },
   {
     "id": 630,
@@ -3906,7 +5543,12 @@
     "img": "img/monsters/664.png",
     "zones": [
       "Cimetière de Grobe"
-    ]
+    ],
+    "areas": {
+      "Île de Grobe": [
+        "Cimetière de Grobe"
+      ]
+    }
   },
   {
     "id": 629,
@@ -3918,7 +5560,12 @@
     "img": "img/monsters/679.png",
     "zones": [
       "Cimetière de Grobe"
-    ]
+    ],
+    "areas": {
+      "Île de Grobe": [
+        "Cimetière de Grobe"
+      ]
+    }
   },
   {
     "id": 626,
@@ -3930,7 +5577,12 @@
     "img": "img/monsters/638.png",
     "zones": [
       "Caverne des Fungus"
-    ]
+    ],
+    "areas": {
+      "Landes de Sidimote": [
+        "Caverne des Fungus"
+      ]
+    }
   },
   {
     "id": 627,
@@ -3943,7 +5595,13 @@
     "zones": [
       "Caverne des Fungus",
       "Domaine des Fungus"
-    ]
+    ],
+    "areas": {
+      "Landes de Sidimote": [
+        "Caverne des Fungus",
+        "Domaine des Fungus"
+      ]
+    }
   },
   {
     "id": 628,
@@ -3956,7 +5614,13 @@
     "zones": [
       "Caverne des Fungus",
       "Domaine des Fungus"
-    ]
+    ],
+    "areas": {
+      "Landes de Sidimote": [
+        "Caverne des Fungus",
+        "Domaine des Fungus"
+      ]
+    }
   },
   {
     "id": 625,
@@ -3968,7 +5632,12 @@
     "img": "img/monsters/681.png",
     "zones": [
       "Cimetière de Grobe"
-    ]
+    ],
+    "areas": {
+      "Île de Grobe": [
+        "Cimetière de Grobe"
+      ]
+    }
   },
   {
     "id": 624,
@@ -3980,7 +5649,12 @@
     "img": "img/monsters/665.png",
     "zones": [
       "Cimetière de Grobe"
-    ]
+    ],
+    "areas": {
+      "Île de Grobe": [
+        "Cimetière de Grobe"
+      ]
+    }
   },
   {
     "id": 631,
@@ -3992,7 +5666,12 @@
     "img": "img/monsters/702.png",
     "zones": [
       "Feudala"
-    ]
+    ],
+    "areas": {
+      "Île de Pandala": [
+        "Feudala"
+      ]
+    }
   },
   {
     "id": 632,
@@ -4005,7 +5684,13 @@
     "zones": [
       "Tourbière nauséabonde",
       "Tourbière sans fond"
-    ]
+    ],
+    "areas": {
+      "Île d'Otomaï": [
+        "Tourbière nauséabonde",
+        "Tourbière sans fond"
+      ]
+    }
   },
   {
     "id": 635,
@@ -4017,7 +5702,12 @@
     "img": "img/monsters/696.png",
     "zones": [
       "Mont des Tombeaux"
-    ]
+    ],
+    "areas": {
+      "Île de Grobe": [
+        "Mont des Tombeaux"
+      ]
+    }
   },
   {
     "id": 633,
@@ -4029,7 +5719,12 @@
     "img": "img/monsters/688.png",
     "zones": [
       "Mont des Tombeaux"
-    ]
+    ],
+    "areas": {
+      "Île de Grobe": [
+        "Mont des Tombeaux"
+      ]
+    }
   },
   {
     "id": 634,
@@ -4041,7 +5736,12 @@
     "img": "img/monsters/680.png",
     "zones": [
       "Mont des Tombeaux"
-    ]
+    ],
+    "areas": {
+      "Île de Grobe": [
+        "Mont des Tombeaux"
+      ]
+    }
   },
   {
     "id": 636,
@@ -4053,6 +5753,11 @@
     "img": "img/monsters/687.png",
     "zones": [
       "Mont des Tombeaux"
-    ]
+    ],
+    "areas": {
+      "Île de Grobe": [
+        "Mont des Tombeaux"
+      ]
+    }
   }
 ]

@@ -48,7 +48,7 @@ jobs:
             --game dofus --release dofus3 --platform linux --output "$temp/client" --debug \
             --select 'Dofus_Data/level0' 'Dofus_Data/StreamingAssets/version' 'Dofus_Data/StreamingAssets/aa/catalog.hash' \
             "$content/I18n/fr.bin" "$content/Data/catalog*.bin" \
-            "$content/Data/data_assets_"{quests,queststeps,questobjectives,monsters,subareas,items}"dataroot.asset.bundle" \
+            "$content/Data/data_assets_"{quests,queststeps,questobjectives,monsters,areas,subareas,items}"dataroot.asset.bundle" \
             "$content/Picto/Monsters/catalog*.bin" "$content/Picto/Monsters/monster_assets_1x.bundle" \
             "$content/Picto/Items/catalog*.bin" "$content/Picto/Items/item_assets_1x.bundle"
 

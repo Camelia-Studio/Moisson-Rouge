@@ -50,8 +50,19 @@ describe('trackedMonsters / sortByName', () => {
 describe('groupMonsters', () => {
     const tracked = trackedMonsters(monsters);
 
-    it('regroupe par zone dans l\'ordre d\'apparition, un monstre pouvant être dans plusieurs zones', () => {
-        const zones = groupMonsters(tracked, 'zone');
+    it('regroupe les sous-zones par zone principale sans fusionner les homonymes', () => {
+        const zones = groupMonsters([
+            { id: 1, areas: { Bonta: ['Plaine', 'Forêt'], Amakna: ['Plaine'] } },
+            { id: 2, areas: { Bonta: ['Plaine'] } },
+        ], 'zone');
+        assert.deepEqual([...zones.keys()], ['Amakna', 'Bonta']);
+        assert.deepEqual([...zones.get('Bonta').keys()], ['Forêt', 'Plaine']);
+        assert.deepEqual(zones.get('Bonta').get('Plaine').map((m) => m.id), [1, 2]);
+        assert.deepEqual(zones.get('Amakna').get('Plaine').map((m) => m.id), [1]);
+    });
+
+    it('conserve les sous-zones d’un ancien catalogue même sans zone principale', () => {
+        const zones = groupMonsters(tracked, 'zone').get('Zone principale inconnue');
         assert.deepEqual([...zones.keys()], ['Forêt', 'Plaine']);
         assert.deepEqual(zones.get('Plaine').map((m) => m.id), [1, 3]);
     });
@@ -149,6 +160,11 @@ describe('monsters.json', () => {
         assert.equal(new Set(data.map((m) => m.id)).size, data.length, 'identifiants en double');
         for (const monster of tracked) {
             assert.ok(Number.isInteger(monster.step) && monster.step > 0, `étape invalide : ${monster.name}`);
+            if (monster.zones?.length) {
+                const locations = Object.entries(monster.areas);
+                assert.ok(locations.every(([area, zones]) => area && zones.length), `zone principale invalide : ${monster.name}`);
+                assert.deepEqual(new Set(locations.flatMap(([, zones]) => zones)), new Set(monster.zones), monster.name);
+            }
         }
     });
 });
