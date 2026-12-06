@@ -33,6 +33,7 @@
     <link rel="stylesheet" href="css/pages.css">
     <script type="module" src="js/theme.js"></script>
     <script type="module" src="js/pages.js"></script>
+    <script type="module" src="js/back-to-top.js"></script>
 </head>
 <body class="content-layout">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -65,7 +66,7 @@
     <main id="contenu" class="page content-page">
         <section class="hero content-hero">
             <div>
-                <h1>À propos de <em>Moisson Rouge</em></h1>
+                <h1 tabindex="-1">À propos de <em>Moisson Rouge</em></h1>
                 <p class="lead">Un outil communautaire pour suivre tes captures de L’Éternelle Moisson et préparer ton Dofus Ocre.</p>
             </div>
         </section>
@@ -115,6 +116,10 @@
                     <div><h3>Ankama</h3><p>Studio à l’origine de Dofus. Les noms et les illustrations du jeu lui appartiennent. Moisson Rouge est un projet de fans.</p></div>
                     <a href="https://www.ankama.com/" target="_blank" rel="noopener">Site d’Ankama</a>
                 </li>
+                <li>
+                    <div><h3>Illustration d’Otomaï et Ogrest</h3><p>Merci à 疯猫596 pour l’illustration du cercle de progression.</p></div>
+                    <a href="https://www.pixiv.net/artworks/63319599" target="_blank" rel="noopener">Illustration sur Pixiv</a>
+                </li>
             </ul>
         </section>
 
@@ -135,5 +140,10 @@
         </nav>
         <p>Dofus est la propriété d’Ankama.</p>
     </footer>
+
+    <button class="btn btn--dark back-to-top" type="button" data-back-to-top aria-label="Retour en haut de page" title="Retour en haut de page" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Haut de page</span>
+    </button>
 </body>
 </html>

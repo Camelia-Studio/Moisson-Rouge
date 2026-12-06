@@ -65,6 +65,7 @@
 
     <script type="module" src="js/main.js"></script>
     <script type="module" src="js/theme.js"></script>
+    <script type="module" src="js/back-to-top.js"></script>
     <!-- Tous les modules demandés d'un coup, sans attendre de découvrir les imports en cascade.
          Les pages Infos et Soutenir utilisent leur propre point d'entrée. -->
     <link rel="modulepreload" href="js/app.js">
@@ -135,7 +136,7 @@
         <section class="hero">
             <div class="hero-copy">
                 <p class="eyebrow">Dofus Ocre · L'Éternelle Moisson</p>
-                <h1>Moisson <em>Rouge</em></h1>
+                <h1 tabindex="-1">Moisson <em>Rouge</em></h1>
                 <p class="lead">Suis tes captures de gardiens de donjon et d'archimonstres, étape par étape, zone par zone.</p>
 
                 <div class="hunts">
@@ -151,6 +152,7 @@
             <div class="hero-total">
                 <div class="ring" data-ref="ring" role="img" aria-label="Progression totale">
                     <div class="ring-inner">
+                        <img class="ring-illustration" src="assets/illustrations/otomai-ogrest.webp" alt="" width="512" height="724" decoding="async">
                         <span class="ring-value" data-ref="ringValue">0<small>%</small></span>
                         <span class="ring-sub" data-ref="ringSub"></span>
                     </div>
@@ -289,6 +291,11 @@
         </nav>
         <p class="footer-muted">Dofus est la propriété d'Ankama.</p>
     </footer>
+
+    <button class="btn btn--dark back-to-top" type="button" data-back-to-top aria-label="Retour en haut de page" title="Retour en haut de page" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Haut de page</span>
+    </button>
 
     <!-- Sauvegarde -->
     <dialog id="saveModal" class="dialog" aria-labelledby="saveModalLabel">
