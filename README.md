@@ -72,3 +72,14 @@ npm run import:check -- "/chemin/vers/Dofus-dofus3"
 `DOFUS_PATH` peut aussi fournir le chemin du client. L’import extrait les images manquantes. `import:check` vérifie le catalogue et la présence des images sans écrire dans le dépôt.
 
 Le [workflow Gitea `import-dofus`](.gitea/workflows/import-dofus.yml) exécute l’import et les tests chaque lundi à 4 h UTC ou à la demande. Il télécharge les fichiers requis du client Linux depuis le CDN d’Ankama avec `cytrus-v6`. Sur `master`, il ouvre une pull request brouillon ou met sa branche à jour si le catalogue ou les images ont changé.
+
+### Carte des archimonstres
+
+L’onglet **Carte** affiche les sous-zones de chasse et partage la progression des captures avec les listes. Les tuiles WebP de 512 px sont dérivées des fonds du client à l’échelle 1. Le navigateur demande le niveau de détail adapté au zoom et à l’écran pour le cadre visible. Le mode hors ligne retrouve les fonds et les tuiles déjà chargés.
+
+Pour régénérer `map.json` et `img/map/`, utilisez le dossier `Dofus_Data/StreamingAssets/Content` extrait avec PyDofus3 comme dans le PoC. L’export doit contenir les tables `WorldMaps`, `Areas`, `SuperAreas`, `SubAreas` et `Monsters`, le dictionnaire `I18n/i18n.json` et les JPEG numérotés de `Picto/Worldmaps/worldmaps/<id>/1/` issus du bundle `worldmap_assets_.bundle`.
+
+```bash
+python3 -m pip install Pillow # dans un environnement virtuel
+python3 scripts/import-map.py /chemin/vers/export/Dofus_Data/StreamingAssets/Content
+```

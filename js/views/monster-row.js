@@ -14,9 +14,9 @@ export class MonsterRow {
 
     /**
      * @param {object} monster
-     * @param {{ showStep: boolean }} options afficher la puce « Étape n » (inutile dans la vue Étapes)
+     * @param {{ showStep: boolean, showZones?: boolean }} options afficher les puces de l'étape et des zones
      */
-    constructor(monster, { showStep }) {
+    constructor(monster, { showStep, showZones = true }) {
         this.monster = monster;
         this.element = cloneTemplate('monster-row-template');
         this.element.dataset.id = monster.id;
@@ -42,7 +42,7 @@ export class MonsterRow {
 
         if (showStep) tags.append(element('span', 'chip chip--step', `Étape ${monster.step}`));
         if (monster.type === 'boss') tags.append(element('span', 'chip chip--boss', 'Gardien'));
-        (monster.zones ?? []).forEach((zone) => tags.append(element('span', 'chip', zone)));
+        if (showZones) (monster.zones ?? []).forEach((zone) => tags.append(element('span', 'chip', zone)));
     }
 
     update(count, simultaneous) {

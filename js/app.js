@@ -1,5 +1,6 @@
 import { groupMonsters, sortByName } from './model.js';
 import { GroupedList } from './views/grouped-list.js';
+import { HuntMap } from './views/hunt-map.js';
 import { MonsterList } from './views/monster-list.js';
 import { SaveDialog } from './views/save-dialog.js';
 import { Summary } from './views/summary.js';
@@ -18,9 +19,9 @@ export class App {
     #store;
     /** @type {Record<string, HTMLElement>} section de chaque vue */
     #sections = {};
-    /** @type {Record<string, () => MonsterList | GroupedList>} */
+    /** @type {Record<string, () => MonsterList | GroupedList | HuntMap>} */
     #factories;
-    /** @type {Record<string, MonsterList | GroupedList>} vues déjà construites */
+    /** @type {Record<string, MonsterList | GroupedList | HuntMap>} vues déjà construites */
     #views = {};
     #panels;
 
@@ -33,13 +34,14 @@ export class App {
         this.#store = store;
         const steps = groupMonsters(monsters, 'step');
 
-        for (const view of ['name', 'zone', 'step']) {
+        for (const view of ['name', 'zone', 'step', 'map']) {
             this.#sections[view] = doc.querySelector(`[data-view="${view}"]`);
         }
         this.#factories = {
             name: () => new MonsterList(this.#sections.name, sortByName(monsters), store),
             zone: () => new GroupedList(this.#sections.zone, 'zone', groupMonsters(monsters, 'zone'), store),
             step: () => new GroupedList(this.#sections.step, 'step', steps, store),
+            map: () => new HuntMap(this.#sections.map, monsters, store),
         };
 
         this.#panels = [

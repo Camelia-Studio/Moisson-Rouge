@@ -7,6 +7,7 @@
 //   d'abord. La page envoie la liste de ses images (message « cache-images »)
 //   pour qu'elles soient toutes disponibles hors ligne, même celles pas encore
 //   affichées (chargement paresseux).
+// - Tuiles de carte : cache d'abord, à la demande. L'URL change si le fond est réimporté.
 //
 // tests/pwa.test.mjs vérifie que PRECACHE couvre chaque fichier chargé par la page.
 
@@ -42,6 +43,7 @@ const PRECACHE = [
     'js/back-to-top.js',
     'js/dialogs.js',
     'js/dom.js',
+    'js/map-viewport.js',
     'js/main.js',
     'js/model.js',
     'js/offline.js',
@@ -50,6 +52,7 @@ const PRECACHE = [
     'js/store.js',
     'js/theme.js',
     'js/views/grouped-list.js',
+    'js/views/hunt-map.js',
     'js/views/monster-list.js',
     'js/views/monster-row.js',
     'js/views/save-dialog.js',

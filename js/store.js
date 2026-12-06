@@ -9,7 +9,7 @@
 import { serializeSave } from './save.js';
 
 /** Vues de la liste. Leur position est la valeur enregistrée sous `sorting`. */
-export const VIEWS = ['name', 'zone', 'step'];
+export const VIEWS = ['name', 'zone', 'step', 'map'];
 
 /**
  * Clés de stockage. Ce sont celles d'angular-locker (préfixe « locker. »,
@@ -25,6 +25,7 @@ const KEYS = {
         name: 'locker.displayOwnedMonsters',
         zone: 'locker.displayFinishedZones',
         step: 'locker.displayFinishedSteps',
+        map: 'locker.displayOwnedOnMap',
     },
     collapsed: {
         zone: 'locker.collapsedZones',
@@ -210,7 +211,7 @@ export class ProgressStore extends EventTarget {
 
         this.#hideCompleted = {};
         for (const [view, key] of Object.entries(KEYS.hideCompleted)) {
-            this.#hideCompleted[view] = this.#read(key, true) !== false;
+            this.#hideCompleted[view] = this.#read(key, view !== 'map') !== false;
         }
 
         this.#collapsed = {};
