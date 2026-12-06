@@ -33,6 +33,7 @@
     <link rel="stylesheet" href="css/pages.css">
     <script type="module" src="js/theme.js"></script>
     <script type="module" src="js/pages.js"></script>
+    <script type="module" src="js/back-to-top.js"></script>
 </head>
 <body class="content-layout">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -65,7 +66,7 @@
     <main id="contenu" class="page content-page">
         <section class="hero content-hero content-hero--support">
             <div>
-                <h1>Soutenir <em>Moisson Rouge</em></h1>
+                <h1 tabindex="-1">Soutenir <em>Moisson Rouge</em></h1>
                 <p class="lead">Moisson Rouge est libre et gratuit. Un don à Camélia Studio aide l’association à héberger ses projets et à faire vivre ses outils.</p>
                 <div class="content-actions">
                     <a class="btn btn--rose" href="https://fr.tipeee.com/asso-camelia" target="_blank" rel="noopener">
@@ -123,5 +124,10 @@
         </nav>
         <p>Dofus est la propriété d’Ankama.</p>
     </footer>
+
+    <button class="btn btn--dark back-to-top" type="button" data-back-to-top aria-label="Retour en haut de page" title="Retour en haut de page" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Haut de page</span>
+    </button>
 </body>
 </html>
