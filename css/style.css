@@ -475,37 +475,18 @@ button:disabled {
 }
 
 .ring-inner {
-    position: relative;
-    isolation: isolate;
     display: grid;
     place-items: center;
     align-content: end;
     width: calc(100% - 1.75rem);
     aspect-ratio: 1;
-    overflow: hidden;
     padding-bottom: clamp(0.75rem, 1.5vw, 1.25rem);
     border-radius: 50%;
     color: #fffaf4;
-    background: #241813;
-}
-
-.ring-illustration,
-.ring-inner::after {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-}
-
-.ring-illustration {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 54%;
-}
-
-.ring-inner::after {
-    content: "";
-    background: linear-gradient(transparent 30%, rgb(28 17 12 / 0.72) 54%, rgb(28 17 12 / 0.94));
+    /* Découper le dégradé et l’illustration ensemble évite un liseré au bord du cercle. */
+    background:
+        linear-gradient(transparent 30%, rgb(28 17 12 / 0.72) 54%, rgb(28 17 12 / 0.94)),
+        url("../assets/illustrations/otomai-ogrest.webp") center 54% / cover no-repeat #241813;
 }
 
 .ring-value {
