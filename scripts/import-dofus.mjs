@@ -1,0 +1,218 @@
+#!/usr/bin/env node
+// Extrait les cibles de L'Éternelle Moisson et leurs images du client Dofus Unity.
+
+import { execFile } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
+import { constants } from 'node:fs';
+import { access, copyFile, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseArgs, promisify } from 'node:util';
+
+import { normalize, SOUL_STONES } from '../js/model.js';
+
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
+const OUTPUT = join(ROOT, 'monsters.json');
+const CONTENT = 'Dofus_Data/StreamingAssets/Content';
+const TABLES = ['Quests', 'QuestSteps', 'QuestObjectives', 'Monsters', 'SubAreas', 'Items'];
+const QUEST_ID = 439;
+const OBJECTIVE_BRING_SOUL = 12;
+// Valeurs de MonsterFlags dans le client Unity.
+const IS_BOSS = 4;
+const IS_MINI_BOSS = 8;
+// Les nouvelles cibles ont un ID stable dans une plage distincte des anciens IDs de sauvegarde.
+const SAVE_ID_OFFSET = 1_000_000;
+const run = promisify(execFile);
+
+async function exists(path) {
+    try {
+        await access(path);
+        return true;
+    } catch (error) {
+        if (error.code === 'ENOENT') return false;
+        throw error;
+    }
+}
+
+async function readJson(path) {
+    return JSON.parse(await readFile(path, 'utf8'));
+}
+
+async function extract(temp, ...args) {
+    try {
+        await run('pydofus3', args, { cwd: temp });
+    } catch (error) {
+        if (error.code === 'ENOENT') throw new Error('PyDofus3 est introuvable dans le PATH. Voir le README.');
+        throw new Error(`PyDofus3 (${args[0]}) : ${error.stderr?.trim() || error.message}`);
+    }
+}
+
+async function readClient(client, content, temp) {
+    const bundles = TABLES.map((table) => `${content}/Data/data_assets_${table.toLowerCase()}dataroot.asset.bundle`);
+    const manifest = join(temp, 'tables.json');
+    await writeFile(manifest, JSON.stringify(bundles));
+    await extract(temp, 'data', '--output', temp, '--process-reference', 'json', manifest, client);
+    await extract(temp, 'i18n', client, temp);
+    await extract(temp, 'version', temp, client);
+
+    const tables = await Promise.all(TABLES.map(async (table) => {
+        const { objectsById } = await readJson(join(temp, CONTENT, 'Data', `${table}DataRoot.asset`));
+        if (!objectsById || !Object.keys(objectsById).length) throw new Error(`Table PyDofus3 vide : ${table}.`);
+        return [table, objectsById];
+    }));
+    const texts = await readJson(join(temp, CONTENT, 'I18n', 'i18n.json'));
+    const { Version: version } = await readJson(join(temp, CONTENT, '..', 'version.json'));
+    if (!version) throw new Error('Version du client Dofus introuvable.');
+    return { ...Object.fromEntries(tables), texts, version };
+}
+
+function nameOf(row, texts, label) {
+    const name = texts[row?.nameId]?.fr;
+    if (!name || name.startsWith('UNKNOWN_TEXT_ID_')) throw new Error(`Nom français introuvable : ${label}.`);
+    return name;
+}
+
+function monsterType(flags) {
+    if (flags & IS_BOSS) return 'boss';
+    if (flags & IS_MINI_BOSS) return 'archi';
+    return 'monstre';
+}
+
+function makeCatalog(game, previous) {
+    const quest = game.Quests[QUEST_ID];
+    if (!quest?.stepIds?.length) throw new Error(`Étapes introuvables pour la quête ${QUEST_ID}.`);
+
+    const knownByMonster = new Map();
+    const knownByName = new Map();
+    for (const entry of previous) {
+        const monsterId = entry.monsterId ?? entry.dofusdbId;
+        if (monsterId) knownByMonster.set(monsterId, entry.id);
+        else knownByName.set(normalize(entry.name).trim(), entry.id);
+    }
+
+    const ids = new Set();
+    const monsters = [];
+    const images = new Map();
+    for (const [index, stepId] of quest.stepIds.entries()) {
+        const step = game.QuestSteps[stepId];
+        if (!step || step.questId !== QUEST_ID) throw new Error(`Étape ${stepId} absente de la quête ${QUEST_ID}.`);
+        for (const objectiveId of step.objectiveIds) {
+            const objective = game.QuestObjectives[objectiveId];
+            if (!objective || objective.stepId !== stepId) throw new Error(`Objectif ${objectiveId} absent de l’étape ${stepId}.`);
+            if (objective.typeId !== OBJECTIVE_BRING_SOUL) continue;
+
+            const monsterId = objective.parameters.parameter1;
+            const monster = game.Monsters[monsterId];
+            const name = nameOf(monster, game.texts, `monstre ${monsterId}`);
+            const id = knownByMonster.get(monsterId) ?? knownByName.get(normalize(name).trim()) ?? SAVE_ID_OFFSET + monsterId;
+            if (ids.has(id)) throw new Error(`Identifiant de sauvegarde en double : ${id} (${name}).`);
+            ids.add(id);
+
+            const type = monsterType(monster.m_flags);
+            const level = Math.max(...monster.grades.map((grade) => grade.level));
+            const gfxId = monster.gfxId;
+            if (!Number.isInteger(level) || !Number.isInteger(gfxId) || !Number.isInteger(monster.m_flags)) {
+                throw new Error(`Fiche incomplète pour ${name} (${monsterId}).`);
+            }
+            const img = `img/monsters/${gfxId}.png`;
+            const entry = { id, monsterId, name, step: index + 1, type, level, img };
+            if (type === 'archi' && monster.subareas.length) {
+                const zones = monster.subareas.map((areaId) => nameOf(game.SubAreas[areaId], game.texts, `sous-zone ${areaId}`));
+                entry.zones = [...new Set(zones)].sort((a, b) => a.localeCompare(b, 'fr'));
+            }
+            monsters.push(entry);
+            images.set(img, `Monsters/monsters/1x/${gfxId}.png`);
+        }
+    }
+
+    if (!monsters.length || monsters.length < previous.length * 0.8) {
+        throw new Error(`Extraction incomplète : ${monsters.length} monstres contre ${previous.length} auparavant.`);
+    }
+
+    for (const { itemId, icon } of SOUL_STONES) {
+        const iconId = game.Items[itemId]?.iconId;
+        if (!Number.isInteger(iconId)) throw new Error(`Icône introuvable pour la pierre d’âme ${itemId}.`);
+        images.set(icon, `Items/items/1x/${iconId}.png`);
+    }
+    return { monsters, images, ids, steps: quest.stepIds.length };
+}
+
+async function copyImages(missing, temp, client, content) {
+    const manifest = join(temp, 'pictos.json');
+    const bundles = ['Monsters/monster_assets_1x.bundle', 'Items/item_assets_1x.bundle'];
+    await writeFile(manifest, JSON.stringify(bundles.map((bundle) => `${content}/Picto/${bundle}`)));
+    await extract(temp, 'data', '--output', temp, '--force-texture2d', 'json', manifest, client);
+
+    for (const [, source] of missing) {
+        if (!(await exists(join(temp, CONTENT, 'Picto', source)))) {
+            throw new Error(`Image introuvable dans le client Dofus : ${source}.`);
+        }
+    }
+    for (const [target, source] of missing) {
+        const path = join(ROOT, target);
+        await mkdir(dirname(path), { recursive: true });
+        await copyFile(join(temp, CONTENT, 'Picto', source), path, constants.COPYFILE_EXCL).catch((error) => {
+            if (error.code !== 'EEXIST') throw error;
+        });
+    }
+}
+
+async function main() {
+    const { values, positionals } = parseArgs({ options: { check: { type: 'boolean' } }, allowPositionals: true });
+    const clientPath = positionals[0] ?? process.env.DOFUS_PATH;
+    if (!clientPath || positionals.length > 1) {
+        throw new Error('Indiquez le dossier du client avec npm run import -- <dossier> ou DOFUS_PATH.');
+    }
+    const client = resolve(clientPath);
+    const content = await exists(join(client, CONTENT, 'Data')) ? CONTENT : 'DofusContent/Content';
+    if (!(await exists(join(client, content, 'Data')))) throw new Error(`Client Dofus incomplet ou introuvable : ${client}`);
+
+    const current = await readFile(OUTPUT, 'utf8');
+    const previous = JSON.parse(current);
+    const temp = await mkdtemp(join(tmpdir(), 'moisson-dofus-'));
+    try {
+        const game = await readClient(client, content, temp);
+        const { monsters, images, ids, steps } = makeCatalog(game, previous);
+        const json = JSON.stringify(monsters, null, 2) + '\n';
+        const missing = [];
+        for (const [target, source] of images) {
+            if (!(await exists(join(ROOT, target)))) missing.push([target, source]);
+        }
+
+        const previousIds = new Set(previous.map((entry) => entry.id));
+        console.log(`Dofus ${game.version} via PyDofus3 : ${monsters.length} cibles sur ${steps} étapes.`);
+        for (const entry of monsters) {
+            if (!previousIds.has(entry.id)) console.log(`  + ${entry.name} (étape ${entry.step})`);
+            if (entry.type === 'monstre') console.log(`  ? ${entry.name} n’est ni gardien ni archimonstre.`);
+        }
+        for (const entry of previous) {
+            if (!ids.has(entry.id)) console.log(`  - ${entry.name} (étape ${entry.step})`);
+        }
+        if (missing.length) console.log(`${missing.length} image(s) à extraire.`);
+
+        if (json === current && !missing.length) {
+            console.log('Le catalogue et les images sont à jour.');
+            return;
+        }
+        if (values.check) throw new Error('Le catalogue ou les images doivent être régénérés.');
+        if (missing.length) await copyImages(missing, temp, client, content);
+        if (json !== current) {
+            const staged = `${OUTPUT}.${randomUUID()}.tmp`;
+            try {
+                await writeFile(staged, json);
+                await rename(staged, OUTPUT);
+            } finally {
+                await rm(staged, { force: true });
+            }
+        }
+        console.log('Catalogue et images mis à jour.');
+    } finally {
+        await rm(temp, { recursive: true, force: true });
+    }
+}
+
+main().catch((error) => {
+    console.error(error.message);
+    process.exitCode = 1;
+});

@@ -35,7 +35,7 @@ export class MonsterRow {
         if (monster.img) {
             const image = element('img', 'row-img');
             Object.assign(image, { src: monster.img, alt: '', width: 40, height: 40, loading: 'lazy', decoding: 'async' });
-            // Image indisponible (hors ligne, DofusDB injoignable) : on la retire plutôt que d'afficher un cadre cassé.
+            // Masquer le cadre cassé si l'image est indisponible.
             image.addEventListener('error', () => image.remove(), { once: true });
             name.before(image);
         }

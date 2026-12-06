@@ -2,6 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir, stat } from 'node:fs/promises';
 
+import { localPortrait, SOUL_STONES } from '../js/model.js';
 import { precacheList } from '../scripts/precache.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -37,6 +38,28 @@ describe('mode hors ligne', () => {
     it('ne met en cache que des fichiers qui existent (hors polices, téléchargées au build)', async () => {
         for (const path of precache.filter((p) => p !== './' && !p.startsWith('fonts/'))) {
             await stat(new URL(path, root));
+        }
+    });
+
+    it('dispose de PNG locaux pour tous les portraits et les pierres après l’import', async () => {
+        const monsters = JSON.parse(await readFile(new URL('monsters.json', root), 'utf8'));
+        assert.ok(monsters.length);
+        // Le catalogue de départ reste utilisable pendant que la CI prépare sa première mise à jour.
+        if (monsters.every(({ monsterId }) => monsterId === undefined)) {
+            assert.ok(monsters.every(({ dofusdbId, img }) => Number.isInteger(dofusdbId) && !localPortrait(img)));
+            return;
+        }
+
+        for (const { monsterId, img } of monsters) {
+            assert.ok(Number.isInteger(monsterId), 'Identifiant de monstre PyDofus3 manquant');
+            assert.ok(localPortrait(img), `Portrait local introuvable pour le monstre ${monsterId}`);
+        }
+        for (const { icon } of SOUL_STONES) assert.match(icon, /^img\/stones\/\d+\.png$/);
+
+        const paths = new Set([...monsters.map(({ img }) => img), ...SOUL_STONES.map(({ icon }) => icon)]);
+        for (const path of paths) {
+            const image = await readFile(new URL(path, root));
+            assert.equal(image.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', path);
         }
     });
 

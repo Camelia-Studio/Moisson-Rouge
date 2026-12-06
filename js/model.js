@@ -2,7 +2,7 @@
  * Calculs sur les monstres de la quête, sans état ni accès au DOM.
  *
  * Un monstre vient tel quel de monsters.json :
- *   { id, dofusdbId, name, step, type: 'boss' | 'archi', level?: number, img?: string, zones?: string[] }
+ *   { id, monsterId?, name, step, type: 'boss' | 'archi' | 'monstre', level, img?, zones?: string[] }
  * La progression est une Map « id du monstre -> nombre de captures ».
  * `simultaneous` est le nombre de quêtes menées en parallèle : un monstre est
  * complet quand il a été capturé autant de fois.
@@ -27,6 +27,11 @@ export function matches(text, query) {
 /** Ne garde que les monstres suivis, dans l'ordre de monsters.json (celui des vues groupées). */
 export function trackedMonsters(monsters) {
     return monsters.filter((monster) => TRACKED_TYPES.includes(monster.type));
+}
+
+/** Chemin d'un portrait publié avec le catalogue PyDofus3. */
+export function localPortrait(path) {
+    return typeof path === 'string' && /^img\/monsters\/\d+\.png$/.test(path) ? path : undefined;
 }
 
 /** Copie triée par nom, pour la vue « A → Z ». */
@@ -100,15 +105,15 @@ export function summarize(monsters, progress, simultaneous) {
 
 /**
  * Pierres d'âme du jeu, de la plus faible à la plus forte. Une pierre capture
- * un monstre dont le niveau ne dépasse pas sa puissance. Icônes servies par DofusDB.
+ * un monstre dont le niveau ne dépasse pas sa puissance.
  */
 export const SOUL_STONES = [
-    { id: 'petite', name: "Petite pierre d'âme", power: 50, icon: 'https://api.dofusdb.fr/img/items/83019.png' },
-    { id: 'moyenne', name: "Moyenne pierre d'âme", power: 100, icon: 'https://api.dofusdb.fr/img/items/83020.png' },
-    { id: 'grande', name: "Grande pierre d'âme", power: 150, icon: 'https://api.dofusdb.fr/img/items/83021.png' },
-    { id: 'enorme', name: "Énorme pierre d'âme", power: 190, icon: 'https://api.dofusdb.fr/img/items/83022.png' },
-    { id: 'gigantesque', name: "Gigantesque pierre d'âme", power: 1000, icon: 'https://api.dofusdb.fr/img/items/83023.png' },
-];
+    { id: 'petite', itemId: 9686, name: "Petite pierre d'âme", power: 50 },
+    { id: 'moyenne', itemId: 9687, name: "Moyenne pierre d'âme", power: 100 },
+    { id: 'grande', itemId: 9688, name: "Grande pierre d'âme", power: 150 },
+    { id: 'enorme', itemId: 9689, name: "Énorme pierre d'âme", power: 190 },
+    { id: 'gigantesque', itemId: 9690, name: "Gigantesque pierre d'âme", power: 1000 },
+].map((stone) => ({ ...stone, icon: `img/stones/${stone.itemId}.png` }));
 
 /** La plus petite pierre capable de capturer un monstre de ce niveau, ou null si le niveau est inconnu. */
 export function soulStoneFor(level) {
