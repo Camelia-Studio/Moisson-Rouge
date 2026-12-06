@@ -67,8 +67,10 @@ export const GROUPINGS = {
 
 /** Un bloc repliable : en-tête avec progression, puis les lignes de ses monstres. */
 class Group {
-    constructor(key, monsters, grouping) {
+    constructor(key, name, monsters, grouping, area) {
         this.key = key;
+        this.name = name;
+        this.area = area;
         this.monsters = monsters;
         this.ids = monsters.map((monster) => monster.id);
         this.element = cloneTemplate('group-template');
@@ -77,7 +79,7 @@ class Group {
         this.rows = monsters.map((monster) => new MonsterRow(monster, { showStep: grouping.showStep }));
 
         this.stones = new SoulStones(this.refs.stones, monsters.some((monster) => monster.img));
-        grouping.renderName(this.refs.name, key);
+        grouping.renderName(this.refs.name, name);
         this.refs.list.append(...this.rows.map((row) => row.element));
     }
 }
@@ -88,13 +90,14 @@ export class GroupedList {
     #view;
     #grouping;
     /** @type {Map<string, Group>} */
-    #groups;
+    #groups = new Map();
+    #regions = [];
     #empty;
 
     /**
      * @param {HTMLElement} root section des groupes, contenant le message `data-ref="empty"`
      * @param {'zone' | 'step'} view
-     * @param {Map<string, object[]>} groups monstres par clé de groupe (voir groupMonsters)
+     * @param {ReturnType<import('../model.js').groupMonsters>} groups
      */
     constructor(root, view, groups, store) {
         this.root = root;
@@ -103,14 +106,43 @@ export class GroupedList {
         this.#grouping = GROUPINGS[view];
 
         this.#empty = refs(root, 'empty').empty;
-        this.#groups = new Map([...groups].map(([key, monsters]) => [key, new Group(key, monsters, this.#grouping)]));
-        this.#empty.before(...[...this.#groups.values()].map((group) => group.element));
+        if (view === 'zone') {
+            this.#addRegions(groups);
+        } else {
+            for (const [step, monsters] of groups) {
+                const group = new Group(step, step, monsters, this.#grouping);
+                this.#groups.set(step, group);
+                this.#empty.before(group.element);
+            }
+        }
 
         bindRowActions(root, store);
         onAction(root, {
             collapse: (button) => store.toggleCollapsed(view, this.#groupOf(button).key),
             fill: (button) => this.#fill(this.#groupOf(button)),
         });
+    }
+
+    #addRegions(areas) {
+        const occurrences = new Map();
+        for (const zones of areas.values()) {
+            for (const name of zones.keys()) occurrences.set(name, (occurrences.get(name) ?? 0) + 1);
+        }
+
+        for (const [area, zones] of areas) {
+            const region = element('div', 'zone-region');
+            const list = element('div', 'groups');
+            region.append(element('h2', 'zone-region-title', area), list);
+            for (const [name, monsters] of zones) {
+                // Garder les clés historiques, en distinguant les sous-zones homonymes.
+                const key = occurrences.get(name) === 1 ? name : JSON.stringify([area, name]);
+                const group = new Group(key, name, monsters, this.#grouping, area);
+                this.#groups.set(key, group);
+                list.append(group.element);
+            }
+            this.#regions.push({ region, list });
+            this.#empty.before(region);
+        }
     }
 
     /** Clés de tous les groupes, pour « Tout replier ». */
@@ -128,8 +160,7 @@ export class GroupedList {
         for (const group of this.#groups.values()) {
             const summary = summarize(group.monsters, progress, simultaneous);
             const collapsed = store.isCollapsed(this.#view, group.key);
-            const groupMatch = matches(group.key, groupQuery);
-            groupFound ||= groupMatch;
+            const groupMatch = matches(group.name, groupQuery) || matches(group.area, groupQuery);
 
             let rowFound = false;
             for (const row of group.rows) {
@@ -140,6 +171,7 @@ export class GroupedList {
             }
 
             group.element.hidden = !groupMatch || !rowFound || (hideCompleted && summary.complete);
+            groupFound ||= !group.element.hidden;
             group.element.classList.toggle('is-complete', summary.complete);
             group.element.classList.toggle('is-collapsed', collapsed);
             group.refs.toggle.setAttribute('aria-expanded', String(!collapsed));
@@ -150,8 +182,11 @@ export class GroupedList {
             group.refs.fill.textContent = summary.complete ? 'Tout décocher' : 'Tout cocher';
         }
 
+        for (const { region, list } of this.#regions) {
+            region.hidden = [...list.children].every((group) => group.hidden);
+        }
         this.#empty.hidden = groupFound;
-        this.#empty.textContent = `Aucune zone ne correspond à « ${groupQuery} ».`;
+        this.#empty.textContent = this.#view === 'zone' ? 'Aucune zone à afficher.' : 'Aucune étape à afficher.';
     }
 
     /** « Tout cocher » remplit le groupe ; s'il l'est déjà, « Tout décocher » le vide. */

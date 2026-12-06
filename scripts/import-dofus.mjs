@@ -15,7 +15,7 @@ import { normalize, SOUL_STONES } from '../js/model.js';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const OUTPUT = join(ROOT, 'monsters.json');
 const CONTENT = 'Dofus_Data/StreamingAssets/Content';
-const TABLES = ['Quests', 'QuestSteps', 'QuestObjectives', 'Monsters', 'SubAreas', 'Items'];
+const TABLES = ['Quests', 'QuestSteps', 'QuestObjectives', 'Monsters', 'Areas', 'SubAreas', 'Items'];
 const QUEST_ID = 439;
 const OBJECTIVE_BRING_SOUL = 12;
 // Valeurs de MonsterFlags dans le client Unity.
@@ -118,8 +118,20 @@ function makeCatalog(game, previous) {
             const img = `img/monsters/${gfxId}.png`;
             const entry = { id, monsterId, name, step: index + 1, type, level, img };
             if (type === 'archi' && monster.subareas.length) {
-                const zones = monster.subareas.map((areaId) => nameOf(game.SubAreas[areaId], game.texts, `sous-zone ${areaId}`));
-                entry.zones = [...new Set(zones)].sort((a, b) => a.localeCompare(b, 'fr'));
+                const zones = new Set();
+                const areas = new Map();
+                for (const subareaId of monster.subareas) {
+                    const subarea = game.SubAreas[subareaId];
+                    const zone = nameOf(subarea, game.texts, `sous-zone ${subareaId}`);
+                    const area = nameOf(game.Areas[subarea.areaId], game.texts, `zone principale ${subarea.areaId}`);
+                    if (!areas.has(area)) areas.set(area, new Set());
+                    areas.get(area).add(zone);
+                    zones.add(zone);
+                }
+                const byName = (a, b) => a.localeCompare(b, 'fr');
+                entry.zones = [...zones].sort(byName);
+                entry.areas = Object.fromEntries([...areas.keys()].sort(byName)
+                    .map((area) => [area, [...areas.get(area)].sort(byName)]));
             }
             monsters.push(entry);
             images.set(img, `Monsters/monsters/1x/${gfxId}.png`);

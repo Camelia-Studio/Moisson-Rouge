@@ -620,6 +620,64 @@ button:disabled {
     height: 0.35rem;
 }
 
+.stone-summary {
+    margin-top: 0.75rem;
+}
+
+.stone-summary-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+}
+
+.stone-summary-head h2,
+.zone-region-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.stone-summary-head p {
+    color: var(--rose-text);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.stone-bands {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+    gap: 0.5rem 1rem;
+}
+
+.stone-band {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0 0.4rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--line);
+}
+
+.stone-band strong {
+    font-size: 1.15rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.stone-band-label {
+    grid-column: 1 / -1;
+    font-size: 0.875rem;
+    font-weight: 800;
+}
+
+.stone-band-level {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
 /* ---------- Barre d'outils ---------- */
 
 .toolbar {
@@ -970,6 +1028,15 @@ button:disabled {
 }
 
 /* ---------- Groupes (zones / étapes) ---------- */
+
+.zone-region {
+    display: grid;
+    gap: 0.65rem;
+}
+
+.zone-region + .zone-region {
+    margin-top: 0.5rem;
+}
 
 .group-head {
     display: grid;

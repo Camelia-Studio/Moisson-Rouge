@@ -2,7 +2,7 @@
  * Calculs sur les monstres de la quête, sans état ni accès au DOM.
  *
  * Un monstre vient tel quel de monsters.json :
- *   { id, monsterId?, name, step, type: 'boss' | 'archi' | 'monstre', level, img?, zones?: string[] }
+ *   { id, monsterId?, name, step, type: 'boss' | 'archi' | 'monstre', level, img?, zones?: string[], areas?: Record<string, string[]> }
  * La progression est une Map « id du monstre -> nombre de captures ».
  * `simultaneous` est le nombre de quêtes menées en parallèle : un monstre est
  * complet quand il a été capturé autant de fois.
@@ -39,35 +39,42 @@ export function sortByName(monsters) {
     return [...monsters].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
 }
 
-/**
- * Regroupe les monstres par zone ou par étape.
- * Les zones gardent l'ordre de première apparition, les étapes l'ordre numérique.
- * Les clés sont toujours des chaînes, comme celles mémorisées pour le repli.
- *
- * @returns {Map<string, object[]>}
- */
-export function groupMonsters(monsters, by) {
-    const groups = new Map();
-    const add = (key, monster) => {
-        const list = groups.get(key) ?? [];
-        list.push(monster);
-        groups.set(key, list);
-    };
-
+/** Les clés des zones principales et des sous-zones suivent l'ordre alphabétique. */
+function groupZones(monsters) {
+    const areas = new Map();
     for (const monster of monsters) {
-        if (by === 'zone') {
-            (monster.zones ?? []).forEach((zone) => add(zone, monster));
-        } else if (by === 'step') {
-            if (monster.step > 0) add(String(monster.step), monster);
-        } else {
-            throw new Error(`Regroupement inconnu : ${by}`);
+        // Les anciens catalogues en cache ne contiennent que les noms des sous-zones.
+        const locations = monster.areas ?? { 'Zone principale inconnue': monster.zones ?? [] };
+        for (const [area, zones] of Object.entries(locations)) {
+            for (const zone of zones) {
+                if (!areas.has(area)) areas.set(area, new Map());
+                const groups = areas.get(area);
+                if (!groups.has(zone)) groups.set(zone, []);
+                groups.get(zone).push(monster);
+            }
         }
     }
 
-    if (by === 'step') {
-        return new Map([...groups].sort(([a], [b]) => a - b));
+    const byName = ([a], [b]) => a.localeCompare(b, 'fr');
+    return new Map([...areas].sort(byName).map(([area, zones]) => [area, new Map([...zones].sort(byName))]));
+}
+
+/**
+ * Regroupe les monstres par zone principale puis sous-zone, ou par étape en ordre numérique.
+ * @returns {Map<string, Map<string, object[]>> | Map<string, object[]>}
+ */
+export function groupMonsters(monsters, by) {
+    if (by === 'zone') return groupZones(monsters);
+    if (by !== 'step') throw new Error(`Regroupement inconnu : ${by}`);
+
+    const groups = new Map();
+    for (const monster of monsters) {
+        if (!(monster.step > 0)) continue;
+        const step = String(monster.step);
+        if (!groups.has(step)) groups.set(step, []);
+        groups.get(step).push(monster);
     }
-    return groups;
+    return new Map([...groups].sort(([a], [b]) => a - b));
 }
 
 /** Captures d'un monstre (0 s'il n'apparaît pas dans la progression). */
