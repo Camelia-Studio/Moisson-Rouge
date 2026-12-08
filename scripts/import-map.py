@@ -52,13 +52,54 @@ def decode_shape(shape):
     return rings
 
 
+def outline_cells(cells):
+    """Contour d’un ensemble de maps, chacune couvrant le carré [x, x + 1] × [y, y + 1]."""
+    # Comme dans les contours, une map parasite en [0, 0] accompagne parfois les sous-zones éloignées.
+    if any(max(abs(x), abs(y)) > 5 for x, y in cells):
+        cells = cells - {(0, 0)}
+    edges = set()
+    for x, y in cells:
+        corners = [(x, y), (x + 1, y), (x + 1, y + 1), (x, y + 1)]
+        for edge in zip(corners, corners[1:] + corners[:1]):
+            # Un côté partagé par deux maps voisines est parcouru dans les deux sens et disparaît.
+            if edge[::-1] in edges:
+                edges.remove(edge[::-1])
+            else:
+                edges.add(edge)
+
+    following = defaultdict(list)
+    for start, end in sorted(edges):
+        following[start].append(end)
+    rings = []
+    while following:
+        start = point = min(following)
+        ring = []
+        while True:
+            ring.append(point)
+            ends = following[point]
+            following_point = ends.pop()
+            if not ends:
+                del following[point]
+            point = following_point
+            if point == start:
+                break
+        rings.append(ring)
+    return rings
+
+
 def collect_zones(content, catalog):
     worlds = read_table(content, "WorldMaps")
     areas = read_table(content, "Areas")
     superareas = read_table(content, "SuperAreas")
     subareas = read_table(content, "SubAreas")
     monsters = read_table(content, "Monsters")
+    maps = read_table(content, "MapsInformation")
     texts = read_json(content / "I18n" / "i18n.json")
+
+    # Une map sans fond de carte (worldMap = -1) est un intérieur, rattaché à la carte de sa sous-zone.
+    cells = defaultdict(set)
+    for map_info in maps.values():
+        cells[map_info["subAreaId"], map_info["worldMap"]].add((map_info["posX"], map_info["posY"]))
 
     def name(row):
         text = row["nameId"]
@@ -85,12 +126,15 @@ def collect_zones(content, catalog):
         custom = zone["customWorldMapId"]
         world_id = custom if custom > 0 else area["worldmapId"] or superareas[area["superAreaId"]]["worldmapId"]
         world = worlds.get(world_id)
-        if not world or not (zone["displayOnWorldMap"] or custom > 0):
+        # Les souterrains d’archimonstres sont masqués sur la carte du jeu (displayOnWorldMap = 0),
+        # mais leurs maps sont bien placées sur le fond de carte : on les affiche quand même.
+        if not world:
             continue
+        shape = decode_shape(zone["shape"]) or outline_cells(cells[zone_id, world_id] | cells[zone_id, -1])
         rings = [
             [[round(world["origineX"] + x * world["mapWidth"], 1),
               round(world["origineY"] + y * world["mapHeight"], 1)] for x, y in ring]
-            for ring in decode_shape(zone["shape"])
+            for ring in shape
         ]
         # Le datacenter contient aussi des contours de salles hors du fond de carte.
         rings = [ring for ring in rings if max(x for x, _ in ring) > 0 and max(y for _, y in ring) > 0

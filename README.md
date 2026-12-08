@@ -79,7 +79,7 @@ Le [workflow Gitea `import-dofus`](.gitea/workflows/import-dofus.yml) exécute l
 
 L’onglet **Carte** affiche les sous-zones de chasse et partage la progression des captures avec les listes. Les tuiles WebP de 512 px sont dérivées des fonds du client à l’échelle 1. Le navigateur demande le niveau de détail adapté au zoom et à l’écran pour le cadre visible. Le mode hors ligne retrouve les fonds et les tuiles déjà chargés.
 
-Pour régénérer uniquement la carte à partir d’un export PyDofus3, utilisez le dossier `Dofus_Data/StreamingAssets/Content` et le catalogue du même client. L’export contient les tables `WorldMaps`, `Areas`, `SuperAreas`, `SubAreas` et `Monsters`, le dictionnaire `I18n/i18n.json` et les JPEG numérotés de `Picto/Worldmaps/worldmaps/<id>/1/` issus du bundle `worldmap_assets_.bundle`.
+Pour régénérer uniquement la carte à partir d’un export PyDofus3, utilisez le dossier `Dofus_Data/StreamingAssets/Content` et le catalogue du même client. L’export contient les tables `WorldMaps`, `Areas`, `SuperAreas`, `SubAreas`, `MapsInformation` et `Monsters`, le dictionnaire `I18n/i18n.json` et les JPEG numérotés de `Picto/Worldmaps/worldmaps/<id>/1/` issus du bundle `worldmap_assets_.bundle`.
 
 ```bash
 python3 scripts/import-map.py /chemin/vers/export/Dofus_Data/StreamingAssets/Content --catalog /chemin/vers/monsters.json
