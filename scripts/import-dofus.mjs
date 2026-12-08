@@ -49,7 +49,7 @@ async function extract(temp, ...args) {
 }
 
 async function readClient(client, content, temp) {
-    const bundles = [...TABLES, 'SuperAreas', 'WorldMaps']
+    const bundles = [...TABLES, 'SuperAreas', 'WorldMaps', 'MapsInformation']
         .map((table) => `${content}/Data/data_assets_${table.toLowerCase()}dataroot.asset.bundle`);
     const manifest = join(temp, 'tables.json');
     await writeFile(manifest, JSON.stringify(bundles));
